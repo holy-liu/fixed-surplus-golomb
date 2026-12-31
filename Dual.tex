@@ -1,0 +1,737 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Analytic formulas for the fixed-surplus Golomb constant},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small\scshape Analytic formulas for the fixed-surplus Golomb constant}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Analytic formulas for the\\[3pt] fixed-surplus Golomb constant\par}
+\vspace{9pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+We give an attained Fourier minimization principle and an absolutely
+convergent series of elementary integrals for the square-root correction
+in the fixed-surplus Golomb problem. The series has an explicit geometric
+tail bound and contains no unknown optimizers. Tracking the size of a
+finite profile through the construction gives a power saving in the
+remainder. Two signed windows improve the upper certificate. For the
+exact finite problem we give a quartic volume formula and a rational
+polynomial moment test. The formulas have polynomial description size.
+Their high-dimensional integrals may be expensive to evaluate.
+\end{abstract}
+
+\section{The problem and the results}
+For an integer set $A$ let $r_A(d)$ count the $i\in A$ with $i+d\in A$.
+Let $G(g,n)$ be the smallest diameter of $n$ marks with $r_A(d)\le g$
+for all $d>0$. Problem 1 of \cite[Section 7]{GO} asks for
+$D(b)=\min_{g\ge1}G(g,g+b)$. Define
+\[
+ B(N)=\max_{A\subseteq\{0,\ldots,N-1\}}\big(|A|-\max_{d>0}r_A(d)\big).
+\]
+For $b\ge2$, $D(b)+1$ is the first $N$ with $B(N)\ge b$.
+
+\begin{thm}\label{main}
+With $\kappa=2c$ as in the companion paper \cite{L}, one has
+\[
+ D(b)=4b-\kappa\sqrt b+O\big(b^{3/7}\sqrt{\log b}\big),\qquad
+ 3.098433<\kappa<3.099268 .
+\]
+The constant is given by the integral series \eqref{series} and
+the minimum \eqref{minimum}.
+\end{thm}
+
+The series in Section~\ref{seriessec} gives one way to specify the
+number without optimization. The Fourier formula in Sections~\ref{dualsec}--\ref{attain}
+describes the structure of the optimum. Section~\ref{rate} gives the
+remainder estimate and Section~\ref{numeric} the numerical bounds.
+Section~\ref{finite} is independent of the asymptotic results.
+We make no claim of an elementary closed form for $\kappa$ or a
+polynomial-time algorithm for $D(b)$.
+
+\newpage
+\section{Finite profiles and a dimension reduction}\label{profiles}
+We recall the precise inputs from \cite{L}. For any finite real vector
+$a$ extend it by zeros and put $R_j(a)=\sum_{i\ge0}a_i a_{i+j}$.
+Take a width $\delta>0$, two vectors $f,g$ in the unit box
+(entries in $[-1,1]$), and finitely many unrestricted vectors $v^\nu$.
+The scores are
+\begin{equation}\label{scores}
+ L_j=j\delta+\delta\sum_{0\le i<j}(f_i+g_i)
+ +\frac{\ind_{j=0}}{\delta}
+ -\delta\left(R_j(f)+R_j(g)+\sum_\nu R_j(v^\nu)\right),\quad j\ge0 .
+\end{equation}
+By \cite[Sections 2--6]{L}, $c=\sup\min_j L_j$ over all such profiles.
+For $m\ge2$ set
+\[
+ \delta=1/m,\qquad K=16m^2,\quad L=3m^2K,\quad h=2L=96m^4 .
+\]
+Section 6 of \cite{L} constructs a profile of length at most $h$ with
+$\min_j L_j\ge c-6/m$, the sum of the squared norms of all its vectors
+at most $m^2$, and the same upper bound on each individual norm squared.
+Indeed the diagonal $H_0$ there is at most $m$, and the two errors
+are $1/m$ and $5/m$.
+
+\begin{lem}\label{compress}
+One may take identical end vectors and just one unrestricted vector,
+preserving every score and the sum of the squared norms. This does not
+increase the largest vector length.
+\end{lem}
+\begin{proof}
+Replace both ends by $(f+g)/2$. To keep the sum of correlations
+unchanged, add $(f-g)/\sqrt2$ to the list of auxiliary vectors.
+For each auxiliary vector $v$ form $V(z)=\sum_i v_i z^i$.
+The Laurent polynomial $Q(z)=\sum_\nu V^\nu(z)V^\nu(1/z)$ is real
+and nonnegative on the unit circle. It factors as $U(z)U(1/z)$
+with $U$ a real polynomial of degree at most the largest input degree.
+
+Here is the scalar factorization argument. Ignore the zero polynomial
+case, for which $U=0$. If $r$ is the largest nonnegative exponent of
+$Q$ with nonzero coefficient, the ordinary polynomial $z^rQ(z)$ has
+degree $2r$ and no zero at the origin. Roots occur in reciprocal
+pairs and conjugate pairs. Every unit-circle root has even multiplicity
+by nonnegativity along the circle. Choose the inside roots and half of
+each unit-circle multiplicity. This conjugation-invariant list defines a
+real monic polynomial of degree $r$. The remaining constant multiplier
+is positive by evaluation on the circle off the zeros. Absorb its square
+root. Comparing coefficients gives all the asserted identities.
+\end{proof}
+
+\newpage
+\section{An absolutely convergent series}\label{seriessec}
+For each $m\ge2$ use $h=96m^4$ and write $x,y\in[-1,1]^h$.
+Define the following $h+1$ quadratic polynomials,
+\[
+ p_j(x,y)=\frac{j+2\sum_{i<j}x_i-2R_j(x)-m^2R_j(y)}m
+             +m\ind_{j=0},\qquad 0\le j\le h.
+\]
+All coordinates start at zero. These are \eqref{scores} with end
+vectors $x,x$ and auxiliary vector $my$. Subsequent scores increase
+linearly. By Lemma~\ref{compress} and the preceding bounds,
+\begin{equation}\label{gap}
+ c-6/m\le M_m:=\max_{x,y}\min_{0\le j\le h}p_j(x,y)\le c .
+\end{equation}
+
+We can remove both extrema from the expression for the constant. Put
+\[
+ r_m=(8m^2h)^{-1},\qquad
+ t_m=2m\big[\log(h+1)+2h\log(2/r_m)\big],
+\]
+\[
+ Z_m=\frac1{t_m}\log\left[
+ 2^{-2h}\int_{[-1,1]^{2h}}
+ \frac{dx\,dy}{\sum_{j=0}^{h}\exp(-t_m p_j(x,y))}
+ \right].
+\]
+Then
+\begin{equation}\label{series}
+ \boxed{\displaystyle
+ \kappa=2 Z_2+2\sum_{k=1}^\infty\left(Z_{2^{k+1}}-Z_{2^k}\right).}
+\end{equation}
+Stopping with $2Z_{2^k}$ gives a lower bound with error at most
+$14/2^k$. The dimension and exponent sizes make this a theoretical
+expression. Section~\ref{numeric} uses smaller certificates.
+
+\begin{proof}
+On the box every $p_j$ is $4mh$-Lipschitz in the maximum norm,
+since changing one product costs at most twice the coordinate error
+and $(6+2m^2)/m\le4m$. The integrand is at most $\exp(t_mM_m)$.
+Within maximum distance $r_m$ of a maximizer every score is at least
+$M_m-1/(2m)$. This neighborhood has normalized volume at least
+$(r_m/2)^{2h}$ even at a corner. The integrand there is at least
+$\exp(t_m(M_m-1/(2m)))/(h+1)$. Taking logarithms gives
+$M_m-1/m\le Z_m\le M_m$. Hence $0\le c-Z_m\le7/m$.
+The series telescopes, and its absolute convergence follows by
+bounding the successive differences by $7/2^k$.
+\end{proof}
+
+\newpage
+\section{An attained Fourier minimum}\label{dualsec}
+Use $\widehat K(\xi)=\int_{\R}e^{-it\xi}K(t)\,dt$. Let $\KK$ consist
+of even continuous probability densities $K\ge0$ on $\R$ with finite
+first absolute moment $\mu_K$ and nonnegative integrable Fourier
+transform. Write
+\[
+ T_K(s)=\int_s^\infty K(t)\,dt\quad(s\ge0),\qquad
+ \HH=L^2(\R,d\xi/(2\pi),\R^2).
+\]
+In this real Hilbert space put
+\[
+ \Phi_K(s)(\xi)=\sqrt{\widehat K(\xi)}\,
+   (\cos(s\xi),\sin(s\xi)).
+\]
+By Fourier inversion $\langle\Phi_K(s),\Phi_K(t)\rangle=K(s-t)$.
+In particular $K(t)\le K(0)$. The map $s\mapsto\Phi_K(s)$ is
+norm-continuous. For $y\in\HH$ define
+\[
+ J(K,y)=\mu_K+2\|y\|^2+
+ 4\int_0^\infty\big|T_K(s)-\langle y,\Phi_K(s)\rangle\big|\,ds .
+\]
+We allow infinite values. The second formula for the constant is
+\begin{equation}\label{minimum}
+ \boxed{\displaystyle \kappa=2\min_{K\in\KK,\ y\in\HH}
+        [K(0)+J(K,y)]=4\min_{K\in\KK,\ y\in\HH}\sqrt{K(0)J(K,y)}.}
+\end{equation}
+In the first minimum every optimizing $K$ satisfies $K(0)=\kappa/4$.
+This gives an optimality condition without a uniqueness assumption.
+
+\paragraph{Eliminating the end profiles.}
+For real measurable $|a|\le1$ of bounded support in $[0,\infty)$ let
+\[
+ F_a(t)=\int_0^t a(s)\,ds,\qquad
+ R_a(t)=\int_0^\infty a(s)a(s+t)\,ds\quad(t\ge0).
+\]
+Define
+\[
+ S_K=\sup_a \int_{\R}\big(F_a(|t|)-R_a(|t|)\big)K(t)\,dt.
+\]
+Put $G_a=\int_0^\infty a(s)\Phi_K(s)\,ds$. By Fubini the quantity
+being maximized is $2\int aT_K-\|G_a\|^2$. Thus $0\le S_K\le\mu_K$.
+We claim
+\begin{equation}\label{enddual}
+ S_K=\min_{y\in\HH}
+ \left(\|y\|^2+2\int_0^\infty
+    |T_K(s)-\langle y,\Phi_K(s)\rangle|\,ds\right).
+\end{equation}
+The inequality from left to right follows by completing the square.
+
+\newpage
+For the reverse inequality, separate the convex set of pairs
+$(G_a,2\int aT_K)$ from the disjoint open convex set
+$\{(w,t):t>S_K+\|w\|^2\}$ in $\HH\times\R$ by a continuous
+linear functional. Its coefficient of $t$ can be taken positive.
+Indeed the open set extends upwards and projects onto all of $\HH$.
+After normalization the functional has the form
+$t-2\langle y,w\rangle$. Its infimum on the open set is
+$S_K-\|y\|^2$. Hence
+\[
+ 2\int a(s)(T_K(s)-\langle y,\Phi_K(s)\rangle)\,ds
+ \le S_K-\|y\|^2 .
+\]
+Take the sign of the integrand's coefficient on increasing bounded
+intervals. This proves \eqref{enddual}, including attainment.
+
+\paragraph{An upper bound from every kernel.}
+Interpolate the scores in \eqref{scores} linearly at $t=j\delta$
+and reflect evenly. If a vector is made into a step function of width
+$\delta$ starting at zero, the correlations of this function give the
+linear interpolation of $\delta R_j$ exactly. The end prefix sums
+interpolate in the same way. Thus averaging the interpolant against
+$K$ yields
+\[
+ \min_j L_j\le K(0)+\mu_K+2S_K .
+\]
+Here the origin term interpolates to
+$\delta^{-1}(1-|t|/\delta)_+$ of integral one. All auxiliary
+autocorrelations integrate to squared norms, so their subtractions
+can only decrease the result. Taking the supremum gives
+$c\le K(0)+\mu_K+2S_K$.
+
+\section{Constructing an optimal kernel}\label{attain}
+Set $\delta=1/m$ and $n=m^2$. Restrict the profile vectors to length
+$n$. Only lags $0,\ldots,n$ need be tested since the scores increase
+thereafter. Let $\mathcal T$ be the set of these score vectors, allowing
+any finite list of auxiliary vectors. It is convex. For example, when
+mixing two end vectors $a,b$ with proportions $\theta,1-\theta$, use
+the mean end vector and add the auxiliary vector
+$\sqrt{\theta(1-\theta)}(a-b)$. This restores their mixed correlation
+at every lag. Scale each original auxiliary list by the square root
+of its weight and combine the lists.
+
+The open orthant where every score exceeds $c$ is disjoint from
+$\mathcal T$. Separation gives nonnegative numbers
+$\lambda_0,\ldots,\lambda_n$ of sum one such that
+$\sum_j\lambda_j L_j\le c$ for every profile in this restriction.
+Indeed any negative coordinate would make the functional unbounded
+below on the orthant. The infimum there after normalization is $c$.
+
+\newpage
+Set $\nu_m=\lambda_0\delta_0+
+\sum_{j=1}^n\lambda_j(\delta_{j/m}+\delta_{-j/m})/2$, where
+$\delta_x$ denotes a point mass. Testing zero vectors shows
+\begin{equation}\label{tight}
+ m\lambda_0+\int |t|\,d\nu_m(t)\le c .
+\end{equation}
+Scaling any auxiliary vector gives
+$\sum_j\lambda_j R_j(v)\ge0$ for all length-$n$ vectors $v$.
+Apply this to the cosine and sine vectors with successive arguments
+$k\xi/m$ and add. We obtain
+\[
+ 0\le q_m(\xi)=\sum_{j=0}^n\lambda_j(1-j/n)\cos(j\xi/m),
+ \qquad |q_m-\widehat\nu_m|\le c/m .
+\]
+The second inequality follows from \eqref{tight}. The integral of
+$q_m$ over $[-\pi m,\pi m]$ divided by $2\pi$ is $m\lambda_0$.
+
+By \eqref{tight} the probabilities are tight. Take a weakly converging
+subsequence with limit $\nu$. The characteristic functions converge
+pointwise, hence $q_m\to\widehat\nu\ge0$. Fatou on the expanding
+frequency intervals gives
+\[
+ \int\widehat\nu(\xi)\,\frac{d\xi}{2\pi}
+ \le\liminf m\lambda_0 .
+\]
+Thus $\nu$ has a continuous density $K$ by Fourier inversion. It is
+even and nonnegative, $K(0)\le\liminf m\lambda_0$, and its first
+absolute moment is finite by lower semicontinuity. In particular
+$K\in\KK$. All limits here use the chosen subsequence.
+
+For any continuous compactly supported $a$ on $[0,\infty)$ with
+$|a|\le1$, use its cell averages at width $1/m$ for both ends and
+no auxiliary vectors. Eventually its support is covered. The
+corresponding step functions converge to $a$ in $L^1$. Their prefix
+integrals converge uniformly and so do their correlations, with error
+bounded by twice the $L^1$ error. The two limit functions are bounded
+and continuous. Passing to the limit in the separating inequality gives
+\[
+ K(0)+\mu_K+2\int_{\R}\big(F_a(|t|)-R_a(|t|)\big)K(t)\,dt\le c .
+\]
+Continuous compactly supported functions suffice by $L^1$ approximation
+and clipping. Taking the supremum and using \eqref{enddual} proves
+the first minimum in \eqref{minimum}.
+
+Finally replacing $K(t)$ by $K(t/u)/u$ for $u>0$ divides $K(0)$ by
+$u$ and multiplies $\mu_K$ and $S_K$ by $u$, by substitution.
+Minimizing in $u$ proves the second minimum and the stated balance
+condition.
+
+\newpage
+\section{A power saving for the remainder}\label{rate}
+Here we keep track of the uniformity in the proof of \cite[Sections
+3--6]{L}. We show that
+\begin{equation}\label{speed}
+ 4 B(N)=N+c\sqrt N+O(N^{3/7}\sqrt{\log N}).
+\end{equation}
+Let $P=\sqrt N$, $m=\lfloor P^{1/7}\rfloor$, $\delta=1/m$ and
+$c_N=(4B(N)-N)/P$. Thus $P\asymp m^7$. All constants in this section
+are independent of $N$.
+
+\paragraph{Upper estimate.}
+Use the smoothing of \cite[Section 6.1]{L} at this $m$.
+For clarity, define signs $z_i=2\ind_A(i)-1$ for a maximizing set,
+$C_z(d)=\sum_{i=0}^{N-d-1}z_i z_{i+d}$, and let $E_z(d)$ be the sum
+of the first and the last $d$ signs, with multiplicity. Then
+\[
+ F_z(d):=d+E_z(d)-C_z(d)=4(|A|-r_A(d))-N .
+\]
+View the word as a function on $[0,P)$ with site width $1/P$
+and zero extension. Its continuous correlation at $t=d/P$ is
+$C_z(d)/P$ and interpolates linearly. Except for the origin spike
+$(P+c_N)(1-P|t|)_+$ it is bounded above by the 3-Lipschitz
+function $|t|+E(|t|)-c_N$, where $E$ integrates the two ends.
+
+The averages of the word over length $\delta$ have Gram entries at
+shifts $j\delta$ obtained by smoothing this correlation with the
+triangular density $(\delta-|t|)_+/\delta^2$.
+The spike contributes at most $m+O(m/P)$ at zero since $c_N=O(1)$.
+At the first positive mesh point it contributes $O(m^2/P)$ by the
+slope of the density, and at subsequent mesh points it contributes
+zero. All shifts needed are $O(m^3)$, and the two strips of length
+$h\delta$ projected at the ends are disjoint since $m^3=o(P)$.
+Thus the projection and end-average comparisons in \cite{L} give
+\[
+ c_N\le A_m+5/m+O(m^2/P)\le c+O(1/m),
+\]
+where $A_m$ is the program of \cite[Section 6]{L}.
+
+\paragraph{Size of the construction.}
+For the lower estimate take the compressed profile of
+Lemma~\ref{compress} with scores at least $c-6/m$. Use even cell
+length $\ell=P/m+O(1)$. Replace its one unrestricted vector $v$ by
+$m^2$ copies of $v/m$. This leaves the correlations unchanged, and
+all entries now have magnitude at most one.
+
+\newpage
+Use gaps of length $D=\lceil Pm\log^3 P\rceil$ and a separate
+correction interval of length $M=\lceil P^2/m^2\rceil$.
+Place each vector as a piece of cell means, with the two ends measured
+inwards. Separate the pieces, the correction interval and one random
+interior by gaps filled with zero means. The pieces use
+$O(m^2h\ell)=O(Pm^5)=O(M)$ sites, while the gaps use
+$O(m^2D)=o(M)$. The sum of squares of all prescribed means is at
+most $\ell m^2=O(Pm)$. The interior length $n_0$ is rounded down to a
+multiple of $\ell$, so $n_0=N-O(M)$. In particular the number of signs
+requiring final rounding, including the correction interval, is $O(M)$.
+
+\paragraph{Interior errors.}
+Use independent balanced cells in the interior as in \cite[Section 3]{L}.
+Let $e_d$ denote its correlation minus its expectation. The proof
+there gives a choice satisfying
+\[
+ \max_{d>0}|e_d|=O(P\log P),\qquad
+ \sup_\theta\left|\sum_{d=1}^D e_d e^{id\theta}\right|
+       =O(P\sqrt D\log^4 P).
+\]
+Here are the uniformity details. A single transposition costs at most
+eight for one lag. Block length $\ell\lceil D/\ell\rceil$ is between
+$D$ and $2D$. By permutation concentration, the Fourier polynomials
+of a block and a pair of adjacent blocks have suprema
+$O(\sqrt D\log P)$ outside probability $O(P^{-30})$, using a grid
+of mesh $P^{-10}$ and the $O(D^2)$ derivative bound. Projecting the
+product onto positive frequencies through $D$ costs $O(\log P)$
+by the geometric sum formula. Truncate on the exceptional event.
+Same-parity starting blocks then give independent contributions
+bounded by $O(D\log^3 P)$ each. There are $O(P^2/D)$ of them, giving
+the displayed estimate on the grid with probability tending to one.
+The truncation changes each expectation by $O(D^2P^{-30})$.
+The centered polynomial has derivative $O(P^2D^2)$ so the grid suffices.
+
+\paragraph{Correction.}
+Use the off-diagonal covariances
+$\rho_d=\operatorname{arsinh}(-\mathrm e\,e_d/(M-d))$ through $D$
+and zero thereafter, with diagonal one. The Fourier norm of the
+off-diagonal part is bounded by a constant times
+\[
+ \frac{P\sqrt D\log^4 P}{M}+
+ \frac{D^2P\log P}{M^2}+D(P\log P/M)^3=o(1).
+\]
+After dropping logarithms these terms have orders $m^{-1},m^{-1}$
+and $m^{-7}$. The bounds follow respectively from the polynomial
+estimate, replacing $1/(M-d)$ by $1/M$ and the Taylor remainder.
+
+\newpage
+The Gaussian covariance matrix on the correction interval therefore
+has eigenvalues $1+o(1)$. For a Gaussian vector $Y$ with this covariance
+use conditional means $\sin Y_i$ as in \cite[Section 4]{L}.
+At each $1\le d\le D$ its expected contribution is exactly
+$(M-d)\mathrm e^{-1}\sinh(\rho_d)=-e_d$.
+For larger lags it vanishes. Conditional independent rounding and
+Gaussian concentration give a simultaneous error
+$O(\sqrt{M\log P})$ in every end sum and correlation. In detail,
+each individual sign change costs at most eight, and the gradient
+of either conditional mean statistic with respect to the underlying
+standard Gaussian has norm $O(\sqrt M)$. Both tails are bounded by
+$2\exp(-t^2/(C M))$ for an absolute $C$, by the two exponential
+estimates in \cite[Sections 3--4]{L}. Choose a sufficiently large
+constant before $\sqrt{M\log P}$ for the union over at most $2N$ tests.
+
+\paragraph{Interpolation and large lags.}
+At $1\le d\le D$ write $d/\ell=j+u$ with $0\le u<1$.
+Let $\gamma=m\ell/P=1+O(m/P)$. Apart from the origin contribution,
+the expected normalized score is exactly $\gamma$ times the linear
+interpolation of the corresponding terms of \eqref{scores}, since
+a lag crosses either $j$ or $j+1$ whole cells. The coefficient of
+$(1-d/\ell)_+$ from the balanced interior after correction is
+\[
+ \frac{n_0}{(\ell-1)P}
+ =\gamma m+O(1/m+m^2/P).
+\]
+Indeed the relative loss in $n_0$ is $O(M/N)=O(1/m^2)$.
+Thus the expected score divided by $P$ is at least $c-O(1/m)$
+throughout this range. Multiplying the entire interpolant by $\gamma$
+avoids accumulating a mesh error over many knots.
+
+For $d>D$ the interior correlation is $O(P\log P)$. Products of
+prescribed means cost $O(Pm)$ by Cauchy--Schwarz. Cross products
+between those means and the fixed balanced interior require a separate
+bound. For each prescribed cell the overlapping interior interval
+has length at most $\ell$, so the total cost is bounded by the sum of
+absolute means. By Cauchy--Schwarz this is $O(\sqrt{MPm})$, which
+alone need not be $o(D)$. We address these products next.
+
+\newpage
+At the time the interior is selected, impose one more family of
+high-probability events. For each lag, the sum of all these cross
+products is a linear statistic of the balanced interior signs,
+with deterministic coefficients of magnitude at most two. It is
+centered and a swap costs at most eight. Permutation concentration
+and a union bound give $O(P\log P)$ simultaneously. We can thus
+make this choice along with the two interior bounds above.
+The end sums of the prescribed means have magnitude $O(\sqrt{dPm})$
+by the energy bound. The balanced interior adds at most $2\ell$ to
+the end sums. Thus at $d>D$ the expected score after the choice of
+the interior is at least
+\[
+ d-O(P\log P+Pm+\sqrt{dPm}+\ell)=(1-o(1))d .
+\]
+This completes the large-lag check.
+
+Combining the bounds and the rounding error gives
+$c_N\ge c-O(m^{-1}\sqrt{\log P})$. This proves \eqref{speed}.
+Testing $N=4b-2c\sqrt b\pm C b^{3/7}\sqrt{\log b}$ rounded to
+integers, for a sufficiently large fixed $C$, proves the remainder
+in Theorem~\ref{main}, since $\sqrt N=2\sqrt b+O(1)$.
+
+\section{Smaller numerical certificates}\label{numeric}
+All numbers in the supplied lists are integers. Write $Q=10^{11}$.
+The lower certificate \texttt{profile.json} has two length-280
+vectors $f,v$. In \eqref{scores} take $\delta=1/40$, both ends $f/Q$
+and two auxiliary vectors $v/Q$. The integers
+\[
+ z_j=Q^2(40^2\ind_{j=0}+j)+2Q\sum_{i<j}f_i
+       -2R_j(f)-2R_j(v)
+\]
+give $40Q^2 L_j$ for $0\le j\le280$. At $j=16$ the minimum equals
+$619686663963521092208690$. This gives the strict bound
+$\kappa\ge 2\min z_j/(40Q^2)>3.098433$.
+
+\paragraph{Two signed windows.}
+A single nonnegative window was used in \cite[Section 7]{L}.
+We now use two simultaneous windows, the second antisymmetric.
+Take two step functions $u,v$ on $[0,h]$ with unit cells, symmetric
+and antisymmetric respectively under reflection in the midpoint.
+Let $\int u=1$, so $\int v=0$, and extend by zero.
+Require only
+\begin{equation}\label{joint}
+ R_j(u)+R_j(v)\ge0\qquad(0\le j<h)
+\end{equation}
+on their lists of values. The continuous sum of autocorrelations
+is nonnegative too, by linear interpolation.
+Put $J=\int(u^2+v^2)$.
+
+\newpage
+Use step functions $p,r$ on $[0,H]$ of the same mesh, extended by zero.
+Define
+\[
+ l(s)=\int_\R (u(t)p(t+s)+v(t)r(t+s))\,dt,\qquad
+ B_*=-\int(p^2+r^2+2p)+4\int_0^\infty\min(0,l(s))\,ds .
+\]
+For every $\lambda>0$,
+\begin{equation}\label{twowindow}
+ c\le J/\lambda+\lambda(h-2B_*).
+\end{equation}
+
+To verify this, take $w=\lfloor\lambda\sqrt N\rfloor$, repeat each
+cell $w$ times and divide each of its weights by $w$. Write the new
+arrays as $u_i,v_i$. For an optimizing set of marks let
+\[
+ W_j=2\sum_i u_i\ind_A(j-i)-1,\qquad
+ V_j=2\sum_i v_i\ind_A(j-i).
+\]
+Summing $W_j^2+V_j^2$ over $0\le j<N+hw-1$, the constant term
+after grouping by differences is $N+hw-1$. For each positive
+difference $d$ the subtracted term is
+$8(R_d(u_\bullet)+R_d(v_\bullet))(|A|-r_A(d))$.
+Indeed the squared window masses sum to one. The combined correlation
+is nonnegative at every lag by \eqref{joint} and interpolation, and
+the diagonal sum is $J/w$. Therefore
+\[
+ \sum_j(W_j^2+V_j^2)\le N+hw-1-4B(N)(1-J/w).
+\]
+
+On the first $Hw$ sites bound the squares below by
+$2p(j/w)W_j+2r(j/w)V_j-p(j/w)^2-r(j/w)^2$. Summing and
+dividing by $w$, the nonconstant part is
+$4w^{-1}\sum_{k=0}^{Hw-1}\ind_A(k) l(k/w)$.
+Use the pointwise lower bound $\min(0,l(k/w))$ for the product.
+The limiting lower bound is $B_*$. At the opposite end, reverse
+the set and take the test functions $p,-r$, since reversal negates
+the second window. The ends are disjoint for large $N$.
+Dividing the full sum by $\sqrt N$ proves \eqref{twowindow}.
+
+\paragraph{Integer evaluation.}
+In \texttt{pair.json}, let $a,b$ denote the symmetric and
+antisymmetric lists of length $h=192$. Let $p',r'$ be the lists
+\texttt{left} and \texttt{odd} of length $H=576$.
+Take $s=\sum a_i$, $u=a/s$, $v=b/s$, $p=p'/Q$ and $r=r'/Q$.
+The smallest numerator in \eqref{joint} is $766094691251409$.
+To lower-bound $B_*$, use the trapezoidal rule on the negative
+part $\min(0,l)$, which is concave on each cell since $l$ is
+piecewise linear.
+
+\newpage
+Explicitly, let $t_j=\min(0,\sum_i(a_i p'_{i+j}+b_i r'_{i+j}))$
+and define
+\begin{align*}
+ e&=-s\sum_i((p'_i)^2+(r'_i)^2+2Qp'_i)
+     +2Q\left(2\sum_{j=0}^{H-1}t_j-t_0\right),\\
+ W&=hsQ^2-2e .
+\end{align*}
+Then $B_*\ge e/(sQ^2)$ and $W>0$.
+Optimizing the resulting upper bound over $\lambda$ gives
+\[
+ \kappa^2\le\frac{16(R_0(a)+R_0(b))W}{s^3Q^2}
+          < (3.099268)^2 .
+\]
+This finishes Theorem~\ref{main}. The numerical search only produced
+the lists. Lean and the independent integer verifier check the
+certificate inequalities on these same lists.
+
+\section{Exact finite diameters from a quartic volume}\label{finite}
+This part does not use the limiting argument or any numerical
+certificate. Let $b\ge1$, $s\ge0$, $n=s+1$. For real vectors $x,y$
+of length $n$ take $x_i=0$ outside $0\le i<n$ and set
+\[
+ S_d(x)=\sum_{i=0}^{n-1}x_i-
+ \begin{cases}
+ 1 & d=0,\\
+ \sum_{i=0}^{n-1} x_i x_{i+d} & 0<d<n .
+ \end{cases}
+\]
+At a Boolean vector, $S_0\ge b$ enforces at least $b+1$ marks.
+For other lags $S_d$ is the number of marks minus the number of
+pairs at distance $d$. Define the quartic
+\[
+ E_{b,s}(x,y)=\sum_{d=0}^{n-1}\left[
+  (x_d(1-x_d))^2+\big(S_d(x)-b-y_d^2\big)^2\right],
+ \qquad \tau_n=(32n)^{-2}.
+\]
+
+\begin{thm}\label{finiteT}
+Write $V_{b,s}$ for the $2n$-dimensional Lebesgue volume of
+$\{(x,y):E_{b,s}(x,y)<\tau_n\}$. Then for every $b\ge1$,
+\[
+ D(b)\le s\quad\Longleftrightarrow\quad V_{b,s}>0,\qquad
+ \boxed{\displaystyle D(b)=\sum_{s=0}^{b^2-1}\ind_{V_{b,s}=0}.}
+\]
+\end{thm}
+The theorem, including the universal cutoff, is formalized in
+\texttt{Volume.lean} and \texttt{Exact.lean}.
+
+\newpage
+\begin{proof}
+A feasible set in $[0,s]$ gives a Boolean vector $x$ and
+$y_d=\sqrt{S_d(x)-b}$ with zero energy. By continuity the strict
+sublevel set is open, so a single such point ensures positive volume.
+
+Conversely take a point of the sublevel set. With $\eps=1/(32n)$
+we have $|x_i(1-x_i)|<\eps$. At least one of $|x_i|,|1-x_i|$
+is at least $1/2$. Round at $1/2$ to obtain Boolean values $a_i$
+with $|a_i-x_i|\le2\eps$, including when $x_i$ is outside the unit
+interval. Hence $|x_i|\le2$ and each product changes by at most
+$6\eps$. This gives $|S_d(x)-S_d(a)|\le8n\eps=1/4$.
+As $S_d(x)>b-\eps$ and the rounded score is integral, it is at least
+$b$ at every lag, including zero. This proves the equivalence.
+
+For the cutoff take marks $0,\ldots,b-1$ and $b,2b,\ldots,b^2$.
+For differences less than $b$ the start must belong to the first group,
+and for larger or equal differences the target belongs to the second.
+Thus $g=b$ suffices. Feasibility persists when $s$ increases, which
+proves the sum formula.
+\end{proof}
+
+\subsection*{A rational moment without a volume oracle}
+One can instead use the exact integral of a polynomial on a fixed box.
+Cases $n\le b$ are automatically infeasible. For $n>b$ put
+$H=16n^7$, $A=H/\tau_n=16384n^9$ and $k=64n^2 A$. Use the normalized
+moment
+\[
+ I_{b,s}=\frac{1}{(2n)^{2n}}\int_{[-n,n]^{2n}}
+ \left(\frac{H-E_{b,s}(x,y)}{H-\tau_n}\right)^k dx\,dy .
+\]
+If infeasible, $I_{b,s}\le1$. If feasible, $I_{b,s}>2$.
+
+Indeed $n\ge2$ and $|S_d-b-y_d^2|\le n^3+2n^2+n\le3n^3$ on the
+box. Also $|x_i(1-x_i)|\le2n^2$, so $E_{b,s}\le H$.
+In the infeasible case Theorem~\ref{finiteT} and openness give
+$E_{b,s}\ge\tau_n$ everywhere. In the feasible case the zero-energy
+point in the proof has $|x_i|\le1$ and $|y_i|\le\sqrt n$.
+In a box of maximum radius $\rho=1/(1024n^4)$ about that point,
+the first residuals are at most $2\rho$ in magnitude and the second
+at most $7n\rho$ by product expansion. Hence
+$E_{b,s}\le53n^3\rho^2\le\tau_n/4$ there.
+
+\newpage
+This smaller box lies inside the integration domain.
+Its relative volume is $(\rho/n)^{2n}\ge2^{-30n^2}$ since
+$1024 n^5\le2^{15n}$. On it the base of the power is at least
+$1+1/(2A)$. By Bernoulli's inequality the integrand there is at
+least $2^{32n^2}$, proving the gap.
+
+\subsection*{A lower degree formula that also counts witnesses}
+A signed integral reduces the degree substantially. For $1\le r\le n$
+define the polynomial
+\[
+ H_r(t)=\sum_{k=r}^n \prod_{\substack{0\le j\le n\\j\ne k}}
+             \frac{t-j}{k-j}.
+\]
+At the integers $0,\ldots,n$ this equals $\ind_{t\ge r}$.
+Set $H_{n+1}=0$. For $n>b$ form
+\[
+ P(x)=H_{b+1}\left(\sum_i x_i\right)
+             \prod_{d=1}^{n-1}H_b(S_d(x)).
+\]
+This has total degree at most $2n^2$ and degree at most $n^2$ in
+each coordinate, since no $S_d$ with $d>0$ contains a square.
+Write $X(t)=(1+\cos t)/2$ and
+$W(t)=1+2\sum_{j=1}^{n^2}\cos(2jt)$. Then the number of feasible
+sets on these $n$ sites is
+\begin{equation}\label{count}
+ \frac{2^n}{(2\pi)^n}\int_{[0,2\pi]^n}
+ P\big(X(t_1),\ldots,X(t_n)\big)\prod_{j=1}^n W(t_j)\,dt.
+\end{equation}
+Indeed, for any polynomial $p$ of degree at most $n^2$,
+$p(X(t))$ has only frequencies through $n^2$. Integrating against
+$W(t)$ with normalized measure sums exactly its even Fourier
+coefficients. This equals the average of the values at $t=0,\pi$,
+namely $(p(1)+p(0))/2$. Iterating proves \eqref{count}, since
+$P$ is the feasibility indicator on the Boolean cube.
+
+In the diameter formula one can replace the zero-volume indicator by
+the test $I_{b,s}\le1$ or by vanishing of \eqref{count}, counting
+$n\le b$ as rejected. The sum can also stop at
+$\min(b^2,2^{\lceil\log_2(8b)\rceil}-1)$ by \cite[Section 9]{L}.
+These formulas avoid listing subsets in their descriptions. They do
+not establish a subexponential bit bound. In particular polynomial
+expansion or tensor quadrature can still have exponential cost.
+
+\newpage
+\section{Verification and dependencies}
+This paper builds on the companion paper \cite{L}. The asymptotic
+results depend on its finite profile bounds and probability arguments.
+The Fourier minimum uses separation, weak compactness of tight
+probability measures on the line, and Fourier inversion for an
+integrable characteristic function. The power saving in
+Section~\ref{rate} tracks the changing parameters throughout that
+construction. Neither the numerical optimization nor conjectured
+regularity of a minimizing kernel is needed for the formulas.
+
+\paragraph{Formal verification.}
+The accompanying repository contains the following Lean developments.
+\begin{itemize}
+ \item \texttt{Volume.lean}, with \texttt{Exact.lean}, proves
+ Theorem~\ref{finiteT} for every positive surplus, including both the
+ rounding and lifting directions and the minimum over all diameters.
+ \item \texttt{LagDual.lean} verifies separation into probabilities
+ under the convexity and cap hypotheses, positivity under auxiliary
+ directions, the finite trigonometric test, and the scalar balance
+ identity. It does not prove the weak limit or the continuous
+ extremal principle.
+ \item \texttt{SignedWindows.lean} proves the combined energy bound
+ from row inner products and nonnegative aggregate lag weights.
+ \item \texttt{Knots.lean} and \texttt{TwoWindows.lean} certify the
+ finite integer inequalities in Section~\ref{numeric}. In particular
+ the nonnegative combined correlations are checked separately from
+ the estimate with the test functions. The files use kernel reduction
+ in batches. \texttt{audit.py} compares all vector entries to the two
+ JSON files and recomputes the inequalities independently.
+\end{itemize}
+The preceding list describes the scope of the formal results. The
+analytic reductions, dimension compression, series and rate estimates,
+and both alternative integrals in Section~\ref{finite} are mathematical
+arguments in this paper. The full asymptotic theorem has not been
+formalized. This is a preprint developed with OpenAI Codex, pending
+independent review.
+
+\begin{thebibliography}{9}
+\bibitem{GO}
+A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229} (2026).
+Section 7, Problem 1.
+\bibitem{L}
+holy-liu.
+\emph{The limiting constant for fixed-surplus Golomb rulers}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/ebf1b04b86130f0d411d64e6747f142ca89faff1/Limit.pdf}{Companion preprint, version ebf1b04} (2026).
+\end{thebibliography}
+\end{document}

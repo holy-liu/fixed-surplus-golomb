@@ -1,0 +1,2 @@
+'Knots.shape' does not depend on any axioms
+'Knots.checked' depends on axioms: [propext]

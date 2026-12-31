@@ -1,0 +1,4 @@
+'LagDual.fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LagDual.probabilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LagDual.separateScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LagDual.balance' depends on axioms: [propext, Classical.choice, Quot.sound]

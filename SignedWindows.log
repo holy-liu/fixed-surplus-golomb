@@ -1,0 +1,3 @@
+'SignedWindows.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWindows.groupByLag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedWindows.signedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
