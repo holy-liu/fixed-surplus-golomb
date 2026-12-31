@@ -1,0 +1,422 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A common measure on the zeros of optimal Golomb densities},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small A common measure on the zeros of optimal Golomb densities}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A common measure on the zeros\\[4pt] of optimal Golomb densities\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+We pass the nonnegative excess of nearly optimal finite profiles
+to a measure common to all minimizing densities in the Fourier
+formula. Its atoms have total mass at most one. Its nonatomic
+part forces uncountably many simultaneous zeros in every interval
+$(h-1,h+1)$ for $h\ge2.89$. No optimizing density can be real
+analytic even at the origin. We give a quantitative restriction on
+the spectral moments and a uniform estimate for the distribution
+of common zeros modulo arbitrary frequencies.
+\end{abstract}
+
+\section{Result}
+For the minimum diameter of $g+b$ integer marks, optimized over
+$g\ge1$ with at most $g$ pairs at each positive distance, we write
+$\kappa$ for the coefficient in $4b-\kappa\sqrt b+o(\sqrt b)$.
+See \cite{GO,M} for the problem and previous work.
+This note concerns the Fourier minimization in \cite{A}.
+It strengthens the common-zero estimate in \cite{O}.
+We use the same normalization $c=\kappa/2$.
+
+Let $K$ range over even continuous probability densities of
+finite first absolute moment $\mu$ with nonnegative integrable
+Fourier transform $k(\xi)=\int e^{-is\xi}K(s)\dd s$.
+Write $\dd\sigma=\dd\xi/(2\pi)$ and put
+\[
+ \Phi(s)=\sqrt k\,(\cos(s\xi),\sin(s\xi)),\quad
+ T(s)=\int_s^\infty K,\quad R(s)=T(s)-\langle y,\Phi(s)\rangle
+\]
+for $y\in L^2(\dd\sigma,\R^2)$. The minimum is attained in
+\[
+ c=\min_{K,y}\left(K(0)+\mu+2\norm y_2^2+4\int_0^\infty|R|\right).
+\]
+Call a density optimal if it occurs in a minimizing pair. Let
+$Z$ be the closed set of simultaneous zeros of all optimal densities.
+\newpage
+\begin{thm}\label{main}
+There is an even nonnegative locally finite, nonatomic
+measure $\eta$ supported on $Z$ such that for $h\ge v>0$,
+\begin{equation}\label{mass}
+ \eta((h-v,h+v))>v(h-0.39-v)-3/2.
+\end{equation}
+Consequently $Z\cap(h-1,h+1)$ is uncountable for every $h\ge2.89$.
+For each $\epsilon>0$ and all sufficiently large $h$, the same
+is true in $(h-(1+\epsilon)/h,h+(1+\epsilon)/h)$.
+\end{thm}
+
+For example, the open interval $(1.89,3.89)$ contains uncountably
+many common zeros. The conclusion is stronger than the lower
+bound of cubic order for the number of distinct zeros in \cite{O}.
+The proof uses that all the off-origin atoms of a certain positive
+definite measure are nonpositive.
+
+\begin{thm}\label{tails}
+For every optimal density, put
+$M_j=\int|\xi|^j k(\xi)\dd\sigma$.
+Whenever $M_N<\infty$,
+\begin{equation}\label{bang}
+ \sum_{j=1}^N M_{j-1}/M_j<3.89e .
+\end{equation}
+For every $a>0$,
+\begin{equation}\label{exp}
+ \int \exp\left(\frac{a|\xi|}{\log(2+|\xi|)}\right)k(\xi)\dd\sigma
+ =\infty .
+\end{equation}
+In particular $K$ cannot be real analytic at zero.
+\end{thm}
+
+The moment estimate uses a finite version of Bang's argument
+for the Denjoy--Carleman theorem \cite{NSV}. The only numerical
+inputs for the two theorems are $1.54<c<1.55$ from \cite{Q} and
+the uniform prefix bound from \cite{C}. Section~\ref{freq}
+also locates uncountably many common zeros subject to any one
+of a family of modular constraints.
+\newpage
+\section{A common limit of the excess measures}
+Here are the profile facts used from \cite{C,O}. There exist
+compactly supported step functions $a_n,b_n$ on $[0,\infty)$,
+extended by zero on the left, with $|a_n|\le1$. For some
+$m_n\to\infty$, $t_n\to c$, we have
+\[
+ E_n(u)=2C_{a_n}(u)+C_{b_n}(u),\qquad
+ C_z(u)=\int_\R z(s)z(s+u)\dd s,
+\]
+\begin{align*}
+ d\nu_n(u)&=\big(m_n(1-m_n|u|)_++f_n(u)-E_n(u)\big)\dd u\ge0,\\
+ f_n(u)&=|u|+2\int_0^{|u|}a_n(s)\dd s-t_n.
+\end{align*}
+The functions $a_n$ converge weak-star to $a$, so $f_n$ tends
+locally uniformly to $f(u)=|u|+2F(|u|)-c$ with
+$F(s)=\int_0^s a$. For \emph{every} optimal $K$ the exact
+profile gap gives $\int K\dd\nu_n\to0$. We have
+\begin{equation}\label{f}
+ F(s)>-0.195\quad(s\ge0),\qquad f(u)\le3|u|-c .
+\end{equation}
+
+For $v>0$ let $\psi_v(u)=(v-|u|)_+/v^2$, the autocorrelation of
+the uniform density on $[0,v]$. The convolution of two
+autocorrelations is again an autocorrelation. Hence
+\begin{equation}\label{triangle}
+ |(E_n*\psi_v)(h)|\le (E_n*\psi_v)(0)\le 1/v+v-t_n .
+\end{equation}
+The upper bound uses $\nu_n\ge0$, $f_n(u)\le3|u|-t_n$ and
+$\int |u|\psi_v(u)\dd u=v/3$.
+
+For each compact interval, take $v$ large enough that $\psi_v$ has
+a positive minimum on it. The formula for $\nu_n$ and
+\eqref{triangle} bound $\int\psi_v\dd\nu_n$ uniformly.
+Thus the measures have uniformly bounded mass on compact sets.
+By vague compactness and a diagonal subsequence they converge
+against continuous compactly supported tests to a nonnegative
+locally finite even measure $\nu$. It is supported on $Z$. Indeed,
+near any point where some optimal $K$ is positive, its lower bound
+on a neighborhood forces the limiting mass there to be zero.
+\newpage
+In particular
+\begin{equation}\label{E}
+ E_n(u)\dd u\longrightarrow E=\delta_0+f(u)\dd u-\nu
+\end{equation}
+vaguely, and \eqref{triangle} passes to $E$ with $c$ in place of
+$t_n$. We will use positivity in two specific forms. First,
+$E*\psi_v$ is positive definite, since the matrix of its values
+on any finite set of differences is a limit of Gram matrices.
+Second, for any real $\xi$, writing $dE_\xi(u)=e^{i\xi u}dE(u)$,
+\begin{equation}\label{modulated}
+ |(E_\xi*\psi_v)(h)|\le (E_\xi*\psi_v)(0).
+\end{equation}
+This follows by the same argument applied to complex modulations
+of the original rows, with complex conjugation in autocorrelations.
+
+\section{How much mass can be atomic?}
+Write $p(x)=\nu(\{x\})$. Since every $K(0)=c/2$, the support
+condition implies $p(0)=0$. Multiplication of $E*\psi_v$ by $v$
+and passage to the pointwise limit as $v\downarrow0$ give a
+positive definite function
+\[
+ b(x)=E(\{x\})=\ind_{\{x=0\}}-p(x).
+\]
+Indeed $v\psi_v(x-u)\to\ind_{\{u=x\}}$ and dominated convergence
+applies on compact neighborhoods. In particular
+\begin{equation}\label{finite}
+ \sum_{u,w\in A}p(u-w)\le |A|
+\end{equation}
+for any finite set $A\subset\R$, by testing the limiting matrix
+on the vector of ones.
+
+\begin{lem}\label{atoms}
+The total atomic mass of $\nu$ is at most one.
+\end{lem}
+\begin{proof}
+Fix a finite set $S\subset\R$, of size $r$, and let
+\[
+ A_n=\left\{\sum_{s\in S} j_s s : 0\le j_s<n,\ j_s\in\Z\right\}
+ \qquad(n\ge1).
+\]
+These are sets, so repeated representations are counted only once.
+For $w\in A_n$ and $s\in S$, both $w$ and $w+s$ belong to
+$A_{n+1}$. The ordered pairs $(w+s,w)$ are all distinct as
+$(s,w)$ varies.
+\newpage
+Consequently, \eqref{finite} and nonnegativity give
+\[
+ |A_n|\sum_{s\in S}p(s)\le |A_{n+1}|.
+\]
+If the sum exceeded one this would force exponential growth, although
+$|A_n|\le n^r$. Take the supremum over finite $S$.
+\end{proof}
+
+\section{Uncountably many nearby zeros}
+Let $\nu_{\rm at}$ be the atomic part and $\eta=\nu-\nu_{\rm at}$.
+By evenness the positive half-line carries at most $1/2$ in atoms.
+By \eqref{E}, \eqref{triangle} and \eqref{f}, whenever $h\ge v>0$,
+\begin{align*}
+ (\psi_v*\nu)(h)&\ge(\psi_v*f)(h)-(1/v+v-c)\\
+ &>h-0.39-1/v-v .
+\end{align*}
+Here the triangular average of $|u|$ is $h$ and the discarded point
+mass at zero is nonnegative. As $\psi_v$ vanishes at the endpoints
+and has maximum $1/v$,
+\begin{equation}\label{sharp}
+ \eta((h-v,h+v))>
+ v(h-0.39-v)-1-\nu_{\rm at}((h-v,h+v)).
+\end{equation}
+This proves \eqref{mass}. For $v=1$ the right side of
+\eqref{mass} is nonnegative as soon as $h\ge2.89$.
+For $v=(1+\epsilon)/h$, the final term in \eqref{sharp} tends to
+zero by finiteness of the atomic measure, and the rest tends to
+$\epsilon$. Positive nonatomic mass cannot be carried by a countable
+set. This proves Theorem~\ref{main}.
+
+\paragraph{Local analyticity away from zero.}
+For $h\ge2.89$ no optimizer can be analytic and nontrivial on
+$(h-1,h+1)$. If an optimizer is real analytic on any entire tail
+$(h_0,\infty)$, it vanishes on that tail by the identity theorem.
+Thus a piecewise real analytic candidate with only finitely many
+pieces must have compact support. We next consider regularity at
+zero, where $K$ is strictly positive.
+\newpage
+\section{An obstruction to spectral decay}
+Choose a point of accumulation $t_*$ of $Z$ strictly inside
+$(1.89,3.89)$, possible by Theorem~\ref{main} and compact
+exhaustion. Suppose $M_N$ is finite. Then $K$ is $C^N$ by Fourier
+inversion and $\norm{K^{(j)}}_\infty\le M_j$ for $0\le j\le N$.
+Repeated applications of Rolle's theorem and continuity give
+$K^{(j)}(t_*)=0$ for all those $j$. Also all moments in this range
+are positive since $k$ is continuous with $k(0)=1$.
+The ratios $\lambda_j=M_j/M_{j-1}$ increase weakly by
+Cauchy--Schwarz.
+
+We include the short derivative argument for \eqref{bang},
+following the method of Bang as presented in \cite{NSV}. Put
+\[
+ B(t)=\max_{0\le j\le N}\frac{|K^{(j)}(t)|}{e^j M_j}.
+\]
+Then $B(0)=1$, $B(t_*)=0$. For each $1\le q\le N$, on the open
+set $B>e^{-q}$ the maximum is achieved among $j<q$.
+For any such index the absolute derivative of the normalized
+function, wherever it exists, is bounded by
+\[
+ \frac{|K^{(j+1)}|}{e^j M_j}\le e\lambda_q B.
+\]
+The maximum is locally Lipschitz there, with
+$|(\log B)'|\le e\lambda_q$ almost everywhere.
+Let $t_q$ be the first time $B=e^{-q}$ on $[0,t_*]$, and $t_0=0$.
+Integrate the derivative bound on $[t_{q-1},t_q)$ and pass to
+the endpoint. It follows that $t_q-t_{q-1}\ge1/(e\lambda_q)$.
+Summing gives \eqref{bang}.
+
+\paragraph{A consequence for all the moments.}
+If every moment is finite put $u_j=1/\lambda_j$. By
+arithmetic--geometric means and $(n!)^{1/n}\ge n/e$,
+\[
+ (M_0/M_n)^{1/n}=(u_1\cdots u_n)^{1/n}
+ \le\frac{e}{n^2}\sum_{j=1}^n j u_j.
+\]
+Thus $\sum_{n\ge1}(M_0/M_n)^{1/n}\le2e\sum_{j\ge1}u_j<\infty$
+by $\sum_{n\ge j}n^{-2}\le2/j$.
+\newpage
+\paragraph{Proof of \eqref{exp}.}
+If its integral were finite, all moments would be finite.
+For $n\ge1$ let $X=n\log(2+n)$. For $r\ge1$,
+\[
+ \log(2+rX)\le \log(2+X)+\log r
+ \le C\sqrt r\,\log(2+n)
+\]
+with an absolute constant. Consequently
+\[
+ \sup_{t\ge0} t\exp\left(-\frac{at}{n\log(2+t)}\right)
+ \le X\max\left\{1,\sup_{r\ge1} r\exp(-a\sqrt r/C)\right\}
+ =O_a(X).
+\]
+Raise the pointwise estimate to power $n$ and integrate against
+$k\dd\sigma$. The assumed finite integral gives
+$(M_n/M_0)^{1/n}=O(n\log(2+n))$, contradicting convergence of
+the preceding series.
+
+\paragraph{Analyticity at the origin.}
+If $K$ has a convergent power series near zero, then
+$|K^{(2j)}(0)|\le C(2j)!\,r^{-2j}$ for some $r>0$.
+Let $\Delta_h K(t)=K(t+h)+K(t-h)-2K(t)$.
+By Fourier inversion
+\[
+ \int \left(\frac{2-2\cos(h\xi)}{h^2}\right)^j k\dd\sigma
+ =\frac{(-\Delta_h)^j K(0)}{h^{2j}}
+ \longrightarrow (-1)^j K^{(2j)}(0) .
+\]
+The difference limit follows by Taylor expansion or iterating
+the integral second-difference formula. By Fatou's lemma
+$M_{2j}\le C(2j)!\,r^{-2j}$. Summing the nonnegative terms for
+$\cosh(r\xi/2)$ gives a finite exponential moment, contrary to
+\eqref{exp}. This proves Theorem~\ref{tails}.
+
+\paragraph{Smooth densities.}
+The estimates allow smoothness with sufficiently fast growth of the
+moments. The existence of an accumulation point alone suffices for
+the derivative argument. The mass estimate additionally forces such
+points on short intervals throughout the tail.
+\newpage
+\section{Common zeros with a modular constraint}\label{freq}
+We give a quantitative refinement. Write $\dist{x}$ for the
+distance to the nearest integer.
+\begin{thm}\label{mod}
+Let $h\ge14$, $q$ be a positive integer and $\theta\in\R$.
+Uncountably many $t\in Z$ satisfy both
+\[
+ |t-h|<1/2,\qquad \dist{2q(t-h)-\theta}<7/h .
+\]
+\end{thm}
+To prove this, we bound the Fourier transform of a localized
+nonatomic measure at \emph{all} frequencies. We first record two
+estimates for the terms of \eqref{E}.
+
+By \cite{C}, $g(s)=\langle y,\Phi(s)\rangle=
+\int_0^\infty a(t)K(s-t)\dd t$. For $u\ge0$ this implies
+\[
+ \left|\int_0^u g(s)\dd s-F(u)\right|
+ \le3\int_0^u T .
+\]
+Indeed, for $0\le t\le u$ the kernel integrates to
+$1-T(t)-T(u-t)$ over $s\in[0,u]$. For $t>u$ the integral is
+$T(t-u)-T(t)$, with integral in $t$ equal to $\int_0^u T$.
+Since $g=T-R$ and $\int_0^\infty T=\mu/2$,
+\[
+ |F(u)|\le2\mu+\int_0^\infty|R|
+ \le2K(0)=c ,
+\]
+using $\mu+2\norm y_2^2+4\int_0^\infty|R|=K(0)$.
+Together with \eqref{f} this bounds $\big|f(u)-|u|\big|<2$.
+
+Next, \cite{Q} gives $A=\int\xi^2 k\dd\sigma<8K(0)$.
+Since $K(s)\ge K(0)-As^2/2$, the support of $\nu$ avoids
+$[-1/2,1/2]$. Put $\psi=\psi_{1/2}$. On this interval
+$|f(s)|\le c+|s|$ by $|F(|s|)|\le|s|$ and $c>1$.
+Thus \eqref{modulated} gives for every $\xi$
+\[
+ \left|\int e^{i\xi(t-h)}\psi(t-h)\dd E(t)\right|
+ \le2+c+1/6 .
+\]
+\newpage
+For $h\ge1$, the atom at zero is outside the test. Replacing
+$f(t)$ by $h$ in the integral against $\psi(t-h)$ costs at most
+$2+1/6$, including the factor of modulus one.
+Removing the atoms of $\nu$ costs at most
+$2\nu_{\rm at}((0,\infty))\le1$. As $5+c+1/3<7$, we obtain
+\begin{equation}\label{fourier}
+ \left|\int e^{i\xi(t-h)}\psi(t-h)\dd\eta(t)
+       -h\left(\frac{\sin(\xi/4)}{\xi/4}\right)^2\right|<7
+\end{equation}
+with the usual limiting value at zero.
+
+For $0<r\le1/2$, the circle function
+$P_r(x)=(1-\dist{x}/r)_+$ has nonnegative Fourier coefficients,
+constant coefficient $r$, and sum of coefficients one. This
+follows by taking the autocorrelation of the indicator of an arc
+of length $r$, divided by $r$. The expansion is absolutely
+convergent by Parseval. At $\xi=4\pi q n$ for $n\in\Z$, the
+main term of \eqref{fourier} vanishes unless $n=0$.
+Multiply by the translated Fourier coefficients and sum, obtaining
+\[
+ \int P_r(2q(t-h)-\theta)\psi(t-h)\dd\eta(t)>rh-7 .
+\]
+Taking $r=7/h$ gives positive mass on the indicated open set.
+Since $\eta$ has no atoms and is supported on $Z$, this proves
+Theorem~\ref{mod}.
+
+\paragraph{Limits of the argument.}
+The proof does not show that $Z$ contains an interval or even that
+it has positive Lebesgue measure. A continuous singular part of
+$\eta$ is not excluded. These conditions concern optimizers,
+and do not exclude a closed expression for the scalar $\kappa$.
+\newpage
+\section{Verification and dependencies}
+The arguments use the finite profile representation and existence
+of minimizing pairs in \cite{A}, the common limiting end and prefix
+estimate from \cite{C}, and the moment estimate from \cite{Q}
+for Section~\ref{freq}. The proof of Theorem~\ref{main}
+uses no estimate on higher derivatives. In particular no
+smoothness has to be assumed to obtain the common measure.
+
+The Lean file \texttt{AtomicMass.lean} verifies the discrete
+inequality in Lemma~\ref{atoms} for an arbitrary nonnegative
+function $p$ on $\R$ satisfying \eqref{finite}. Its theorem
+\texttt{AtomMass.atoms} bounds the sum on every finite set by
+one. No independence of atomic locations is assumed. The
+construction of $\nu$, the deduction of \eqref{finite} from
+positive definiteness, and the remaining analytic arguments
+are written proofs awaiting independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/a2d6c576c0fb17ce1fa97e7eda74a8139fe1bd0d/Quadratic.pdf}{Companion preprint}, 2026.
+\bibitem{C} holy-liu. \emph{Zeros and sign changes for the fixed-surplus
+Golomb optimizer}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/2c07cd788ed7244a3f3fa9f89b1ba99084a6feb9/Contact.pdf}{Companion preprint}, 2026.
+\bibitem{O} holy-liu. \emph{Common zeros in the fixed-surplus Golomb
+variational problem}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/6b3e66f8d27be27b092649e0c444adcea8d79b38/Oscillation.pdf}{Companion preprint}, 2026.
+\bibitem{NSV} F. Nazarov, M. Sodin and A. Volberg.
+\emph{Lower bounds for quasianalytic functions, I. How to control smooth
+functions?} Math. Scand. 95 (2004), 59--79.
+\href{https://arxiv.org/abs/math/0208233}{arXiv:math/0208233}.
+\end{thebibliography}
+\end{document}
