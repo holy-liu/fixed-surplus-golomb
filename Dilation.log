@@ -1,0 +1,4 @@
+'Lag.lag_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.inflate_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.inflate_expense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.dual' depends on axioms: [propext, Classical.choice, Quot.sound]

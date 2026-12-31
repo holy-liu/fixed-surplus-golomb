@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact algorithm](Subexponential.pdf) · [Python](subexp.py) · [Analytic formulas](Dual.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact algorithm](Subexponential.pdf) · [Python](subexp.py) · [Latest bounds](Quadratic.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -28,20 +28,31 @@ python -c "from subexp import minimum, divide; print(minimum(2, engine=divide))"
 
 ## Analytic formulas and bounds
 
-The [analytic paper](Dual.pdf) ([LaTeX](Dual.tex)) gives the expansion
+Write $F(b)=4b-\kappa\sqrt b$. The [remainder paper](Remainder.pdf) ([LaTeX](Remainder.tex)) gives absolute constants $C_1,C_2$ such that for $b\ge2$,
 
 $$
-D(b)=4b-\kappa\sqrt b+O\left(b^{3/7}\sqrt{\log b}\right),
-\qquad 3.098433<\kappa<3.099268 .
+F(b)-1-C_1 b^{-1/2}\le D(b)\le F(b)+C_2 b^{3/10}(\log b)^{4/5}.
 $$
 
-The numerical bounds follow from explicit integer lists and the mathematical reductions in the two papers. The proofs are preprints developed with OpenAI Codex, pending independent review.
+Two orthogonal projections extract both ends from the same word, giving the lower bound. For the upper bound, intervals of decreasing lengths correct the short correlations, including errors at earlier boundaries. The constants in this theorem have not been made explicit. The proof is mathematical and awaits independent review.
+
+The [quadratic approximation paper](Quadratic.pdf) ([LaTeX](Quadratic.tex)) proves that the best profile value $c_m$ at fixed mesh $1/m$ satisfies $c-c_m=\Theta(m^{-2})$ for $c=\kappa/2$. The upper estimate on the error already holds for the finite problem in $64m^2$ real variables. The lower estimate applies even when arbitrarily many sites are allowed. It follows by showing every minimizing Fourier kernel has a finite, strictly positive value of $-K''(0)$. The new integral series has truncation error at most $5.1\cdot 4^{-k}$ at its $2^k$ mesh rate. These estimates are written proofs.
+
+A separate [Lean theorem](VerifiedRange.lean) establishes the following interval directly for twice the full profile supremum, with the [four integer lists](bounds.json) checked by kernel reduction.
+
+$$
+3.0989400<\kappa<3.0991266.
+$$
+
+See the [independent integer check](verify_bounds.py) and [output](bounds.log). The identification of this variational value with the square-root coefficient in the integer problem uses a written proof. The research preprints in this repository were developed with OpenAI Codex.
 
 **Earlier work on the same question.** On 28 December 2026 Filip Majchrzak posted [Optimizing the multiplicity of a dense Golomb ruler, Theorem 1](https://doi.org/10.5281/zenodo.25709426). His preprint already gives the two-term asymptotic with remainder $o(\sqrt b)$, computability by finite semidefinite programs, and $1.54891<C<1.55162$ in the normalization $\kappa=2C$. The end decomposition and random correction on a separate interval also overlap. His paper additionally treats a prescribed limiting ratio of multiplicity to size. This reference came to our attention after the first three PDFs were posted. We make no priority claim for the two-term asymptotic or that construction. Here the quantitative remainder, smaller interval, analytic formulas and scope of formal verification should be assessed separately.
 
-**Two expressions for the constant.** Section 3 gives an absolutely convergent series of elementary integrals. Stopping at $2Z_{2^k}$ gives a lower approximation with error at most $14/2^k$. The dimension grows rapidly. Sections 4 and 5 give a Fourier minimization principle in which the minimum is attained. An optimizing density satisfies $K(0)=\kappa/4$ in the first normalization. An elementary closed form is still unknown here.
+### Earlier analytic paper
 
-**Sharper remainder.** Section 6 uses scalar spectral factorization to compress the auxiliary vectors to one. This controls their space cost as the grid is refined. The argument uses the finite profile construction and estimates in [the companion paper](Limit.pdf).
+**Two expressions for the constant.** Section 3 of [Analytic formulas](Dual.pdf) ([LaTeX](Dual.tex)) gives an absolutely convergent series of elementary integrals. Stopping at $2Z_{2^k}$ gives a lower approximation with error at most $14/2^k$. The dimension grows rapidly. Sections 4 and 5 give a Fourier minimization principle in which the minimum is attained. An optimizing density satisfies $K(0)=\kappa/4$ in the first normalization. An elementary closed form is still unknown here.
+
+**Earlier remainder.** Section 6 uses scalar spectral factorization to compress the auxiliary vectors to one. This gives the earlier error estimate $O(b^{3/7}\sqrt{\log b})$. The argument uses the finite profile construction and estimates in [the companion paper](Limit.pdf).
 
 **Volume criterion.** Section 8 defines a quartic on two real coordinates per site. A ruler of diameter at most $s$ exists exactly when the strict sublevel set has positive volume. There are also a rational polynomial moment test and a signed integral counting feasible sets. Exact integration may still cost exponential time. The algorithm above avoids high-dimensional integration.
 
@@ -52,19 +63,21 @@ The numerical bounds follow from explicit integer lists and the mathematical red
 | [Volume.lean](Volume.lean) and [Exact.lean](Exact.lean) | The exact quartic volume criterion and minimum formula for **all** positive integers $b$, from the translated ruler definition. The formal cutoff is $b^2$. |
 | [FullMesh.lean](FullMesh.lean), [Sharp.lean](Sharp.lean), [Series.lean](Series.lean) | The integrals in Section 3 approximate twice the supremum over all finite profiles at **arbitrary positive real rates** with error at most $14/2^k$. Their telescoping series converges absolutely to this value. |
 | [Scalar.lean](Scalar.lean), [Rows.lean](Rows.lean), [Refine.lean](Refine.lean), [Coarsen.lean](Coarsen.lean), [Windows.lean](Windows.lean) | Real spectral factorization by rotation, averaging, exact refinement, coarsening and finite truncation. |
+| [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both new numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
 | [LagDual.lean](LagDual.lean) | Separation into probabilities under the convexity and cap hypotheses, positivity for auxiliary directions, the finite Fourier test and the balance identity. |
 | [SignedWindows.lean](SignedWindows.lean) | The signed window energy inequality under the row and combined lag hypotheses. |
 | [Knots.lean](Knots.lean) and [TwoWindows.lean](TwoWindows.lean) | Integer tests for the lower and upper bounds. These use small batches to limit peak memory. |
 | [Approximation.lean](Approximation.lean) | Taper estimates and convergence assuming the companion paper's two-sided approximation estimates. |
 | [Weights.lean](Weights.lean) and [SquareRoot.lean](SquareRoot.lean) | Earlier numerical certificates and finite identities. |
 
-**Update since the paper.** The [proof outline](ProfileProof.md) explains how the Lean proof establishes both finite profile bounds directly. Thus `Lag.full_series` requires no profile approximation hypotheses. Identifying this variational value with the square-root coefficient for integer rulers still uses the written asymptotic proof in [Limit.pdf](Limit.pdf). The Fourier limit and the algorithmic time bound also rely on written proofs. Each Lean source has a corresponding .log and .replay file. The original checks used Lean 4.33.1 with one Lean thread and the pinned Mathlib revision.
+**Update since the paper.** The [proof outline](ProfileProof.md) explains how the Lean proof establishes both finite profile bounds directly. Thus `Lag.full_series` requires no profile approximation hypotheses. Identifying this variational value with the square-root coefficient for integer rulers still uses the written asymptotic proof in [Limit.pdf](Limit.pdf). The improved integral series, Fourier regularity, new remainder estimate and algorithmic time bound also rely on written proofs. Each Lean source has a corresponding .log and .replay file. The original checks used Lean 4.33.1 with one Lean thread and the pinned Mathlib revision.
 
 ## Reproduce the checks
 
 The standard-library [auditor](audit.py) checks that the actual Lean integers agree with [profile.json](profile.json) and [pair.json](pair.json). It verifies both numerical certificates by independent integer arithmetic. See [recorded output](audit.log). Run from the repository root with Python 3.10 or newer.
 
 ~~~sh
+python verify_bounds.py
 python audit.py
 python solve.py
 python solve.py 6
@@ -88,6 +101,11 @@ lake env leanchecker --verbose Coarsen
 lake env leanchecker --verbose Series
 lake env leanchecker --verbose Sharp
 lake env leanchecker --verbose FullMesh
+lake build VerifiedRange
+lake env leanchecker --verbose RowDual
+lake env leanchecker --verbose Dilation
+lake env leanchecker --verbose ExactBounds
+lake env leanchecker --verbose VerifiedRange
 lake build LagDual
 lake env leanchecker --verbose LagDual
 lake build SignedWindows

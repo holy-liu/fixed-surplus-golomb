@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A one-sided constant error and a smaller remainder for Golomb rulers},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Remainders for fixed-surplus Golomb rulers}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A one-sided constant error and a smaller\\[4pt] remainder for fixed-surplus Golomb rulers\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+For the least diameter $D(b)$ of an integer ruler with
+$b$ more marks than the allowed multiplicity at each positive
+distance, we bound the error on the short side by a constant.
+In the other direction we obtain a remainder of order
+$b^{3/10}(\log b)^{4/5}$. The lower bound on the diameter uses two
+orthogonal projections of a single windowed word. The construction
+for the upper bound corrects short correlations successively on
+intervals of decreasing lengths. Quadratic concentration controls
+the errors passed from one interval to the next.
+\end{abstract}
+
+\section{Result}
+For $A\subset\{0,\ldots,N-1\}$ write
+$r_A(d)=\#\{i\in A:i+d\in A\}$ and
+\[
+ B(N)=\max_A\big(|A|-\max_{d>0}r_A(d)\big).
+\]
+For integers $b\ge2$, $D(b)=\min\{N-1:B(N)\ge b\}$ is the
+minimum in Gupta and O'Bryant \cite[Section 7, Problem 1]{GO}.
+Indeed a set of surplus at least $b$ must have at least $b+1$
+marks and one may take $g=|A|-b$.
+
+\begin{thm}\label{main}
+With the profile constant $\kappa$ defined below and
+$F(b)=4b-\kappa\sqrt b$, there are absolute constants $C_1,C_2$
+such that for all $b\ge2$,
+\[
+ F(b)-1-C_1 b^{-1/2}
+ \ \le\ D(b)\ \le\
+ F(b)+C_2 b^{3/10}(\log b)^{4/5}.
+\]
+\end{thm}
+Majchrzak \cite{M} previously established the two-term formula
+with error $o(\sqrt b)$, using the normalization $\kappa=2C$.
+The profile construction in \cite{L} also uses balanced cells
+and a separate correction interval. The quantitative estimate of
+\cite{A} was $O(b^{3/7}\sqrt{\log b})$. We use sharper finite
+approximations from \cite{Q} and replace a single correction by a
+sequence of corrections.
+\newpage
+\section{From a word to a profile}
+For a finite row $x$ extended by zeros write $P_j(x)=\sum_{i<j}x_i$
+starting at $i=0$, $R_j(x)=\sum_{i\ge0}x_i x_{i+j}$.
+Use two end rows $f,g$ with entries in $[-1,1]$, finitely many
+arbitrary auxiliary rows $v^\nu$ and any real rate $r>0$. Put
+\[
+ E_j=R_j(f)+R_j(g)+\sum_\nu R_j(v^\nu),\qquad
+ c=\sup\ \min_{j\ge0}
+ \frac{j+P_j(f)+P_j(g)-E_j+r^2\ind_{j=0}}{r},\qquad \kappa=2c ,
+\]
+where the supremum is over these finite profiles. The expression is
+unchanged if the ends must agree and there is only one auxiliary
+row \cite{P}. In particular $1\le c\le4$.
+
+Let $z_i=2\ind_A(i)-1$ on $0\le i<N$ and let $\bar z$ denote
+the word in reverse order. Write
+\[
+ H_z(d)=d+P_d(z)+P_d(\bar z)-R_d(z)
+       =4(|A|-r_A(d))-N\quad(1\le d\le N).
+\]
+Suppose $B(N)\ge b$ and take the corresponding word. If $N>4b$
+the lower bound on $N$ we seek is immediate. Otherwise put
+\[
+ S=4b-N\ge0,\qquad r=2\sqrt b.
+\]
+We have $H_z(d)\ge S$, $R_0(z)+S=r^2$, and $b\le N\le4b$.
+
+\begin{lem}\label{prefix}
+Every interval sum of $z$ is $O(N^{3/4})$, uniformly in the interval.
+\end{lem}
+\begin{proof}
+Set $s=\lfloor\sqrt N\rfloor$. The sum of $s$ consecutive translates
+of the zero-extended word has squared Euclidean norm
+\[
+ sN+2\sum_{d=1}^{s-1}(s-d)R_d(z)
+ \le sN+6\sum_{d=1}^{s-1}(s-d)d=O(N^{3/2})
+\]
+since $R_d(z)\le3d$. Divide by $s$ and apply Cauchy--Schwarz on
+the given interval inside the word. Each translated interval sum
+differs from the original by at most $2s$, which suffices.
+\end{proof}
+\newpage
+\paragraph{Extracting both ends at once.}
+Take $H=\lfloor N/2\rfloor$ and the tent
+$a_i=(H-|i|)_+$ on $\Z$. Write
+\[
+ V=\sum_i a_i^2,\qquad
+ \rho_d=V^{-1}\sum_i a_i a_{i+d}.
+\]
+We claim that a finite profile exists with
+\[
+ f_i=\rho_{i+1}z_i,\quad g_i=\rho_{i+1}\bar z_i,\quad
+ E_j=\rho_j R_j(z).
+\]
+For each relevant integer shift $s$ form the row
+$a_{i-s}z_i/\sqrt V$ on $0\le i<N$. The total energy has the
+required autocorrelations. In the space of shifts, use the two
+unit vectors
+\[
+ (a_{-1-s}/\sqrt V)_s,\qquad (a_{N-s}/\sqrt V)_s.
+\]
+Their supports are disjoint since the centers differ by $N+1$.
+Include any needed zero rows. Complete to an orthonormal basis
+and apply the same change of rows at each site. This preserves
+all aggregate correlations. The first projection gives $f$,
+and reversing the second gives $g$ without changing its
+autocorrelation. The other rows are unrestricted.
+
+Apply the finite taper lemma of \cite[Section 4]{Q}, with original
+ends $z,\bar z$ and original energy the single correlation $R_j(z)$.
+That lemma needs only positive definiteness of the input energy
+and the inequalities $H_z(d)\ge S$ through the lag being tested.
+It gives
+\[
+ j+P_j(f)+P_j(g)-E_j\ge S-96r^3/H^2=S-O(b^{-1/2})
+ \qquad(1\le j\le H).
+\]
+The sequence $\rho_j$ is decreasing in the weak sense by writing
+the tent as a sum of centered interval indicators. Also
+$\rho_H=(H^3-H)/(6V)\le1/4$.
+For $j>H$ the two new prefix sums are $O(N^{3/4})$ by summation by
+parts and Lemma~\ref{prefix}. Since $|E_j|\le N/4$, the numerator
+is at least $N/4-O(N^{3/4})$. This exceeds $S$ for large $N$, since $S=O(\sqrt N)$ follows by multiplying
+$R_d(z)\le3d-S$ by $s-d$ in the nonnegative squared norm of
+Lemma~\ref{prefix}. At zero the numerator is exactly $S$.
+Thus $S\le cr+O(b^{-1/2})$. Substitution of $r=2\sqrt b$ proves
+the first bound in Theorem~\ref{main} after taking $D=N-1$.
+\newpage
+\section{Concentration estimates}
+We give details for uniform bounds during repeated correction. All
+implicit constants are absolute. For a matrix $A$ let $\norm A_\F$
+and $\norm A_\op$ denote its Frobenius and Euclidean operator norms.
+Call a centered vector $X$ subgaussian here if
+$\E\exp(v^TX)\le\exp(C\norm v_2^2)$ for every real $v$, with an
+absolute $C$. This permits dependent coordinates.
+
+\begin{lem}\label{mgf}
+For either random vector $X$ below, $X$ is subgaussian. For every
+symmetric real matrix $A$ with zero diagonal, and $u\ge1$,
+\[
+ \Prob\!\left\{\left|X^T A X-\E X^TA X\right|>
+ C\left(\norm A_\F\sqrt u+\norm A_\op u\right)\right\}
+ \le C e^{-u}.
+\]
+For case (i) assume also $|A_{ij}|\le1$ and add $C\sqrt{nu}$
+to the threshold, where $n$ is the length.
+\begin{enumerate}
+\item[(i)] On disjoint even cells take independent uniform balanced
+sign vectors. On other sites take independent centered variables
+of absolute value at most two, independent of these cells.
+\item[(ii)] Take a centered Gaussian $Y$ with covariance $\Sigma$,
+unit diagonal and $\norm\Sigma_\op\le2$. Conditional on $Y$, use
+independent signs of means $\sin Y_i$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For any subgaussian $Z$ and real matrix $T$ we have
+\begin{equation}\label{mgfnorm}
+ \E e^{v\norm{TZ}_2^2}\le e^{C'v\norm T_\F^2}
+ \quad\text{if } v\ge0,\quad v\norm T_\op^2\le c_0
+\end{equation}
+for a small absolute $c_0$. Insert an independent standard
+Gaussian $G$ to write the left side as
+$\E e^{\sqrt{2v}G^T TZ}\le \E e^{2Cv\norm{T^T G}_2^2}$.
+Diagonalizing the latter form gives a product
+$\prod_j(1-4Cv s_j^2)^{-1/2}$ over singular values $s_j$ of $T$,
+which gives \eqref{mgfnorm}.
+
+For independent centered bounded variables $\epsilon$,
+subgaussianity follows by convexity on a bounded interval and
+$\cosh t\le e^{t^2/2}$. For the off-diagonal form choose a random
+subset $I$ by independent fair coins.
+\newpage
+With $J=I^c$, the conditional mean of
+$4\epsilon_I^T A_{I,J}\epsilon_J$ over the coins equals
+$\epsilon^TA\epsilon$. Jensen, conditioning on $\epsilon_I$ and
+then \eqref{mgfnorm} give
+\begin{equation}\label{bern}
+ \E\exp(\lambda\epsilon^TA\epsilon)
+ \le e^{C\lambda^2\norm A_\F^2}
+ \quad\text{for }|\lambda|\norm A_\op\le c_1 .
+\end{equation}
+A diagonal part, after centering, satisfies this as well by
+independence and boundedness. Combine estimates by Cauchy--Schwarz.
+Exponential Markov bounds in both signs with $\lambda$ of size
+$\min(\sqrt u/\norm A_\F,1/\norm A_\op)$ times a small constant
+give the stated tails. The zero matrix needs no estimate.
+
+For (i) use independent uniform matchings within cells, then
+independent fair orientations giving opposite signs on each pair.
+This gives the uniform balanced law by symmetry. Conditional on
+matchings, $X=T\epsilon$ with $\norm T_\op\le\sqrt2$ for
+independent centered bounded variables. Apply the preceding
+argument to $T^T A T$, including its diagonal. The conditional
+expectation of the original form is $-2$ times the sum of $A_{ij}$
+over matched pairs. A transposition of a uniform permutation used
+to produce a matching changes this by at most eight. Revealing the
+permutations one entry at a time gives martingale differences of
+absolute value at most eight by coupling completions with that
+transposition. Applying the bounded exponential estimate
+conditionally at each step gives the extra $O(\sqrt{nu})$ term.
+
+For (ii) put $Y=\Sigma^{1/2}G$, $b=\sin Y$ coordinatewise.
+For a smooth real function $H$ of a standard Gaussian, rotation
+by an independent copy $G'$ gives
+\[
+ \E e^{\lambda(H(G)-\E H(G))}
+ \le \E e^{\pi^2\lambda^2\norm{\nabla H(G)}_2^2/8}.
+\]
+Indeed, apply Jensen first in $G'$ and then along the arc
+$G\cos t+G'\sin t$ for $0\le t\le\pi/2$. The velocity is standard
+Gaussian independent of the position, giving the displayed bound
+by conditional expectation. The derivative matrix of $b$ has norm
+at most $\sqrt2$, so $b$ is subgaussian by oddness. Apply rotation
+to $b^T A b$, whose gradient has norm at most $2\sqrt2\norm{Ab}_2$,
+and use \eqref{mgfnorm} to obtain \eqref{bern} for the centered form.
+\newpage
+Write $X=b+\epsilon$. Conditional on $G$, the entries of $\epsilon$
+are independent, centered and bounded by two. The form
+$\epsilon^T A\epsilon$ has conditional mean zero and satisfies
+\eqref{bern} uniformly. For $b^T A\epsilon$, condition on $G$
+and apply \eqref{mgfnorm} to $b$. This proves the result by a union
+bound, and the linear estimate follows by conditioning as well.
+\end{proof}
+
+\section{Errors on a band of distances}
+For large $N$ put $P=\sqrt N$, $L=\log P$. Use an integer distance
+cutoff $D$ with $1\le D\le N$. In this construction $D$ without an
+argument always denotes a cutoff. For $e=(e_1,\ldots,e_D)$ write
+\[
+ \mathcal B(e)=\sup_{|z|=1}\left|\sum_{d=1}^D e_d z^d\right|.
+\]
+Only vectors of length $n\le N$ occur. For a vector $X$ from
+Lemma~\ref{mgf}, let $e_d=R_d(X)-\E R_d(X)$. With probability
+at least $1-O(P^{-10})$ we have simultaneously
+\begin{align}
+ \max_{1\le d\le N}|R_d(X)-\E R_d(X)|&\le C\sqrt{nL},
+       \label{single}\\
+ \mathcal B(e)&\le C(\sqrt{nDL}+DL),\label{poly}\\
+ \sup_{\substack{|z|=1\\ I\ {\rm interval},\ |I|\le D}}
+ \left|\sum_{i\in I}X_i z^i\right|&\le C\sqrt{DL} .\label{local}
+\end{align}
+Here and below the lengths used for \eqref{single} are at least $L$.
+Use $u=C_0L$ in the lemma. For a single lag the matrix has at
+most two entries in each row of size at most one. For the real and
+imaginary parts of the polynomial at a fixed point, the matrix has
+at most $2D$ such entries per row, hence the Frobenius norm is
+$O(\sqrt{nD})$ and the operator norm $O(D)$. The last estimate is
+linear. For the two suprema use a uniform angular grid of mesh at
+most $P^{-10}$ and the elementary derivative bound $O(N^3)$.
+The number of grid points and intervals is polynomial in $P$.
+The same argument allows any fixed polynomial number of additional
+linear tests $a^TX$ with bounds $C\norm a_2\sqrt L$.
+\newpage
+\paragraph{Interactions with an earlier choice.}
+Suppose a new interval of length $n\ge D$ of type (ii) is filled
+after some earlier sites have been fixed. Other unfilled sites
+are temporarily zero. Suppose the preceding and following $D$
+sites, where already filled, satisfy \eqref{local}, including zeros
+at any unfilled sites. For $1\le d\le N$, let $b_d$ be the sum of
+the products at distance $d$ joining the new interval to earlier
+sites. These are centered conditional on the past. Uniformly,
+\begin{equation}\label{cross}
+ \max_{d\le D}|b_d|\le C\sqrt{DL},\quad
+ \max_{d\le N}|b_d|\le C\sqrt{nL},\quad
+ \mathcal B(b)\le C DL
+\end{equation}
+with the same high probability convention. The single-lag tests
+are linear with coefficients of magnitude at most two. Through
+distance $D$ they use at most $2D$ sites. At any frequency the
+coefficient of a new site in the polynomial is a sum from each
+adjacent side, each a phased interval sum of the old signs
+at that frequency or its conjugate. Its magnitude is at most
+$C\sqrt{DL}$ by \eqref{local}. There are at most $2D$ coefficients.
+The linear estimate and the same grid give the last bound.
+We use the fixed absolute constant in \eqref{local} for each fresh
+vector, so no repeated increase of constants is needed.
+
+\paragraph{Correcting a given error.}
+Let $n\ge2D$ and $\mathcal B(e)\le\eta n$ for a sufficiently small
+absolute $\eta>0$. Set
+\[
+ q_d=-\mathrm e\, e_d/(n-d),\qquad
+ \rho_d=\operatorname{arsinh}(q_d)\quad(1\le d\le D)
+\]
+and extend by zero for $d>D$. Here $\mathrm e=\exp(1)$. Then
+$\mathcal B(q)\le\mathrm e\,\mathcal B(e)/(n-D)$.
+Indeed, for $p(z)=\sum_{d=1}^D e_d z^d$ and $|z|=1$,
+\[
+ \sum_d\frac{e_d z^d}{n-d}=\int_0^1 t^{n-1}p(z/t)\,dt,
+ \qquad |p(z/t)|\le t^{-D}\mathcal B(e)
+\]
+by the maximum principle on the reversed polynomial.
+By Parseval, $\sum |q_d|^3\le\mathcal B(q)^3$.
+Thus $2\mathcal B(\rho)\le2\mathcal B(q)+O(\mathcal B(q)^3)<1$.
+\newpage
+Consequently, the matrix with diagonal one and off-diagonal
+entries $\rho_{|i-j|}$ has eigenvalues between zero and two.
+Indeed its quadratic form is the integral on the unit circle of
+the squared modulus of the input polynomial against
+$1+2\operatorname{Re}\sum \rho_d z^d$. Use it as $\Sigma$ in (ii).
+The Gaussian characteristic function gives, for $d>0$,
+\[
+ \E X_iX_{i+d}=\E\sin Y_i\sin Y_{i+d}
+             =\mathrm e^{-1}\sinh(\rho_d).
+\]
+Hence the expected new correlation inside the interval is exactly
+$-e_d$ at $1\le d\le D$ and zero at larger lags.
+This procedure is conditional on the earlier choices. Combining
+\eqref{single}--\eqref{cross} shows that if $n\ge DL$ the new
+error, including interactions with earlier sites, satisfies
+\begin{equation}\label{update}
+ \max_{d\le D}|e^{\rm new}_d|\le C\sqrt{nL},\qquad
+ \mathcal B(e^{\rm new})\le C\sqrt{nDL} .
+\end{equation}
+At $d>D$ the total change is at most $C\sqrt{nL}$. We may insist
+simultaneously on \eqref{local} and on the same $C\sqrt{nL}$ bound
+for every prefix and suffix sum of the new interval.
+
+\section{A sequence of shrinking intervals}
+We now give the parameters and the order of construction. Let
+\[
+ m=\floor{P^{1/5}L^{-2/5}},\qquad D=\ceil{100 P m}.
+\]
+In particular $m\to\infty$ and $m^5 L^2\le P$.
+We work throughout for sufficiently large $N$.
+Let $M_1=\lceil K P\sqrt{DL}\rceil$ for a large absolute $K$.
+Repeatedly take $M_{j+1}=\lfloor M_j/2\rfloor$ as long as the next
+length is at least $K^2 DL$. The last length $M_J$ satisfies
+\[
+ K^2 DL\le M_J\le 2 K^2 DL+1,\qquad
+ \sum_j M_j=O(P\sqrt{DL})=O(N/m^2) .
+\]
+Indeed $P/\sqrt{DL}\to\infty$, and
+$m^2\sqrt{DL}/P=O(\sqrt{m^5 L/P})$.
+Reserve these intervals consecutively inside the word,
+in order of decreasing length.
+\newpage
+\paragraph{Layout.}
+Take the finite profile from \cite[Theorem 1]{Q} at rate $m$,
+with both ends $x$, one auxiliary $y$, support length
+$h=32m^2$ and level $t\ge c-O(m^{-2})$. Use $m^2$ copies
+of $y/m$ for auxiliaries. Then all entries are in $[-1,1]$,
+the energy $E_j$ is unchanged and $E_0\le m^2$.
+
+Allocate $m^2+2$ slots of length $\lceil 40 Pm\rceil$, one per
+row, with the two end slots at the ends of the word. The other
+components are the contiguous group of reserved intervals and
+one interior. Separate the slots, the group and the interior
+from one another by gaps of $D$ sites. The slots and gaps together
+use $O(Pm^3)=O(N/m^2)$ sites. Let $n_*$ be the remaining length
+for the interior after the reservations. Choose an even integer
+$\ell=\sqrt{n_*}/m+O(1)$ and use
+$n_0=\ell\lfloor n_*/\ell\rfloor$ interior sites in balanced
+cells of length $\ell$. Any leftover sites join a gap. Then
+\begin{equation}\label{length}
+ n_*=N-O(N/m^2),\quad
+ \gamma=m\ell/P=1+O(m^{-2}),\quad
+ \frac{n_0}{(\ell-1)P}=\gamma m+O(m^2/P).
+\end{equation}
+The last equality follows from
+$n_0-m^2\ell(\ell-1)=O(m^2\ell)$.
+Choosing $\ell$ after the reservations keeps the diagonal
+coefficient aligned with the profile.
+
+In each slot, repeat each entry $\ell$ times as the prescribed
+mean, using the actual endpoints for $x$ and reversing at the right.
+This fits since $h\ell\le40Pm$. Prescribe zero on all other sites
+and denote the mean word by $a$. Its squared norm is
+$\ell E_0\le\ell m^2\le 2Pm$.
+
+\paragraph{First choice.}
+Fill the entire word outside the reserved group. Use independent
+balanced cells in the interior and independent signs of the
+prescribed means elsewhere. Write this temporary word as $a+X$,
+with zeros on the reserved sites. Then $X$ has law (i), and
+for $d\ge1$,
+\[
+ \E R_d(X)=-\frac{n_0}{\ell-1}(1-d/\ell)_+ .
+\]
+This follows from the covariance $-1/(\ell-1)$ in a balanced cell.
+\newpage
+Choose $X$ satisfying \eqref{single}--\eqref{local}. Require also
+\begin{align*}
+ |R_d(a+X)-R_d(a)-R_d(X)|&\le C\sqrt{Pm L} &&(d\ge1),\\
+ |P_d(X)|+|P_d(\bar X)|&\le C\sqrt{\min(d,N)L} &&(d\ge1).
+\end{align*}
+These are extra linear tests. For the first, the coefficient
+vector is a sum of two truncated translates of $a$. All requirements
+hold jointly with positive probability. Crucially, leave these
+linear errors outside the correction procedure. Only the centered
+quadratic error $e_d=R_d(X)-\E R_d(X)$ for $d\le D$ needs correction.
+This avoids a Fourier bound for the means.
+
+\paragraph{Induction.}
+Fill each reserved interval in order, taking the current $e$ as input.
+At the first stage $\mathcal B(e)\le C P\sqrt{DL}$ by \eqref{poly}.
+Thus $\mathcal B(e)\le\eta M_1$ for large enough $K$.
+For every subsequent stage the preceding bound \eqref{update} gives
+\[
+ \mathcal B(e)\le C\sqrt{M_{j-1}DL}\le C\sqrt{3 M_j DL}
+ \le(\sqrt3 C/K)M_j\le\eta M_j
+\]
+after the same absolute choice of $K$. At each stage both
+adjacent strips of length $D$ consist of zeros, an earlier
+correction, or original signs in a gap. These satisfy \eqref{local}
+because a gap has mean zero and every interval has length at
+least $D$. Thus \eqref{cross} applies. The new error includes
+all short products with previously filled sites. In particular
+the errors from earlier boundaries are corrected along with
+the rest and do not accumulate. Each conditional choice has
+positive probability.
+
+At the last step the remaining short error is
+\[
+ O(\sqrt{M_J L})=O(\sqrt D\,L)=O(P/m^2),
+\]
+by $m^5 L^2\le P$. The initial linear errors through $D$ are
+$O(\sqrt{DL})$ and the new intervals avoid both ends through $D$.
+For $d>D$ the changes in correlation, prefix and suffix sums total
+$O(\sum_j\sqrt{M_j L})=O(P\sqrt L)$ by geometric decrease.
+\newpage
+\section{Checking the completed word}
+Let $z$ now denote the final signs. For $1\le d\le D$ the preceding
+construction gives, uniformly,
+\begin{align*}
+ \frac{H_z(d)}P
+ &=\frac{d+P_d(a)+P_d(\bar a)-R_d(a)}P\\
+ &\quad+\frac{n_0}{(\ell-1)P}(1-d/\ell)_++O(m^{-2}).
+\end{align*}
+In this range there are no products between different slots of
+nonzero means, and each end sees only its own slot and zeros.
+Writing $d/\ell=j+v$, $0\le v<1$, the first term on the right is
+exactly $\gamma$ times the linear interpolation at $j+v$ of
+\[
+ \frac{j+2P_j(x)-E_j}{m}.
+\]
+Indeed, each whole cell has $\ell(1-v)$ sites whose translate is
+$j$ cells farther and $\ell v$ sites whose translate is $j+1$
+cells farther, with zero extension. The prefix identity is immediate
+from the same partition. By \eqref{length} the second term supplies
+the interpolated diagonal up to $O(m^2/P)=O(m^{-2})$.
+Consequently $H_z(d)/P\ge\gamma t-O(m^{-2})\ge c-O(m^{-2})$.
+
+For $D<d\le N$ the initial expected noise correlation vanishes
+since $D>\ell$. All noise and correction terms together cost
+$O(P\sqrt L)$ by \eqref{single} and the large-lag estimates.
+Cauchy--Schwarz on $a$ gives
+\[
+ H_z(d)\ge d-2\sqrt{2dPm}-2Pm-O(P\sqrt L)\ge d/2
+\]
+for large $N$ since $d>100Pm$. Hence in all cases
+\[
+ 4B(N)\ge N+c\sqrt N-O(P/m^2)
+       =N+c\sqrt N-O\big(N^{3/10}(\log N)^{4/5}\big).
+\]
+Take $N=\lceil 4b-2c\sqrt b+C b^{3/10}(\log b)^{4/5}\rceil$.
+Here $\sqrt N=2\sqrt b+O(1)$, so a sufficiently large fixed $C$
+gives $B(N)\ge b$. This proves the second bound, enlarging the
+constant for finitely many small $b$.
+\newpage
+\section{Consequences and limits}
+The one-sided estimate is uniform in the multiplicity.
+For example, if $\kappa\sqrt b$ stays a fixed positive distance
+from every integer along some sequence of $b$, then eventually
+\[
+ D(b)\ge 4b-\lfloor\kappa\sqrt b\rfloor-1
+\]
+along that sequence. The rounding qualification matters because
+the error in the lower estimate is small but positive.
+
+The proof also gives a shorter search interval for sufficiently
+large $b$ than the earlier two-sided estimate, although the
+constants and threshold here are not specified numerically.
+No exact rounding formula follows from these bounds. The separate
+algorithm \cite{S} computes the finite minimum without an asymptotic
+threshold.
+
+\paragraph{Dependencies.}
+The upper bound on the diameter used only the finite lower
+approximation to $c$ and the explicit support length in \cite{Q}.
+The lower bound used its finite taper lemma. Neither direction
+uses the Fourier optimizer or the numerical interval for $\kappa$.
+The concentration and realization arguments are written proofs
+pending independent review. They have not been formalized in Lean.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{L} holy-liu. \emph{The limiting constant for fixed-surplus
+Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/Limit.pdf}{Companion preprint}, 2026.
+\bibitem{P} holy-liu. \emph{An elementary proof of the profile bounds}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/ProfileProof.md}{Lean proof guide}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/Quadratic.pdf}{Companion preprint}, 2026.
+\bibitem{S} holy-liu. \emph{An exact subexponential algorithm for
+fixed-surplus Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/01fadbc5be3785527ba2d86290a28d8e54b909cb/Subexponential.pdf}{Companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

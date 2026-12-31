@@ -1,0 +1,4 @@
+'Lag.guard_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.gram_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.window' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Lag.Checked.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Checked.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Checked.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Checked.full_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

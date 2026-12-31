@@ -1,0 +1,533 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Quadratic approximation of the fixed-surplus Golomb constant},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Quadratic approximation of the Golomb constant}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Quadratic approximation of the\\[4pt] fixed-surplus Golomb constant\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+The supremum defining the second-order Golomb coefficient admits
+finite approximations of error $\Theta(m^{-2})$ at mesh $1/m$.
+For the upper bound on the error, randomize the treatment of one
+partial cell and taper the ends by a squared-norm identity.
+For the lower bound, a variation of the Fourier minimum forces a
+finite, strictly positive curvature at the origin. We also give finite
+integer certificates of $3.0989400<\kappa<3.0991266$ with a Lean
+proof for the variational value.
+\end{abstract}
+
+\section{The profile problem}
+Let $D(b)$ be the minimum diameter of $g+b$ distinct integer marks
+with at most $g$ pairs at each positive distance, minimized over
+positive integers $g$. This is Problem 1 in \cite[Section 7]{GO}.
+Majchrzak \cite{M} proved the two-term expansion, in the normalization
+$C=\kappa/2$. We use the profile formulation of \cite{L,A} for
+the same coefficient in
+\[
+ D(b)=4b-\kappa\sqrt b+o(\sqrt b).
+\]
+All the estimates on the profile problem below can be read
+independently of the integer asymptotic.
+
+Use finitely supported real sequences starting at index zero and write
+\[
+ P_j(x)=\sum_{i<j}x_i,\qquad R_j(x)=\sum_{i\ge0}x_ix_{i+j}.
+\]
+For a real rate $r>0$ and two such sequences with $|x_i|\le1$ and
+$y_i$ unrestricted, define
+\[
+ E_j=2R_j(x)+R_j(y),\qquad
+ L_j=\frac{j+2P_j(x)-E_j+r^2\ind_{j=0}}r .
+\]
+The level is $\min_{j\ge0}L_j$. Write $c_r$ for the supremum at rate
+$r$, $c=\sup_{r>0}c_r$ and $\kappa=2c$. In particular, $1\le c\le4$
+by the zero rows at rate one and the coarsening bound of \cite{P}.
+\newpage
+\section{Results and elementary operations}
+
+For integer $m\ge2$ let $M_m$ be the maximum at rate $m$ with both
+rows supported on the first $h=32m^2$ sites and $|y_i|\le m$. The
+maximum exists since only lags $0,\ldots,h$ matter.
+
+\begin{thm}\label{approx}
+For every such $m$ one has
+\[
+ c\sqrt{1-\frac4{3m^2}}-\frac{3}{8m^2}
+ \ \le\ M_m\ \le\ c_m\ \le\ c-D_m ,
+ \qquad m^2D_m\longrightarrow A/12>0 .
+\]
+Here $D_m$ is given in \eqref{obstruction} using any optimizing
+density $K$ from \cite[Sections 4--5]{A}, and $A=-K''(0)$.
+Every such density belongs to $C^2(\R)$ and $0<A<8K(0)$.
+\end{thm}
+
+Thus even unbounded lengths cannot improve the order of the mesh
+error. No finite profile at any real rate attains $c$. We also
+give a series of elementary integrals with a quadratic error bound
+in Section~\ref{integrals}. These results do not identify $K$
+or give an elementary closed form for $c$.
+
+\paragraph{Energy bookkeeping.}
+We recall three facts of \cite{P}. One may include any finite number
+of auxiliary correlations in $E_j$. They compress to one without
+increasing support length. For two rows minimize the first moment
+of their joint squared mass at fixed correlations, a compact problem.
+Rotate the rows to kill the second initial entry. Shifting that row
+one site left preserves the correlations and subtracts its squared
+norm from the objective. It must be zero. Iterate for more rows.
+
+One may also take finite probabilistic mixtures at a common rate.
+For the end use the mean row. The difference between the mean energy
+and its end energy is a sum of auxiliary correlations, using centered
+end rows and the original auxiliary rows with square-root weights.
+
+Finally, refine a profile by an integer factor $q$ by repeating each
+entry $q$ times and multiplying the rate by $q$. At lag $jq+a$ with
+$0\le a<q$ ordinary prefix sums and correlations are $q-a$ times
+their value at $j$ plus $a$ times their value at $j+1$. Include the
+$q$ auxiliary rows $r\sqrt q(e_i-q^{-1}\mathbf 1)$ on the initial
+block, one for each $i<q$. Their aggregate correlation at $d$ is
+$r^2(q^2\ind_{d=0}-(q-d)_+)$. The diagonal now interpolates too,
+so the level is unchanged.
+\newpage
+\section{The first partial cell}
+Take any profile of level $t>0$ at rate $sq$ with $s>0$ and $q$
+a positive integer. For $0\le b<q$ set
+\[
+ X_i^b=q^{-1}\sum_{a<q}x_{iq+a-b},\qquad
+ Y_i^b=q^{-1}\sum_{a<q}y_{iq+a-b},
+\]
+with zero extension to negative indices. Initially take these
+profiles with equal probabilities. The averaged energy is
+\begin{equation}\label{phases}
+ \frac1{q^3}\sum_{a,b<q} E_{|jq+a-b|}.
+\end{equation}
+Indeed, write the two offsets within a product as $a,a'$. As $i,b$
+vary, $iq-b$ runs through the integers from $1-q$ upwards.
+All earlier products vanish. Sum first over these integers, then over
+$a,a'$ and rename the offsets.
+
+\paragraph{Changing the endpoint.}
+Conditional on $b$, put $\theta_b=1-b/q$. With probability $\theta_b$
+keep $X^b$ but divide $X^b_0$ by $\theta_b$. Otherwise discard the
+first entry and shift all later entries left. Leave $Y^b$ unchanged
+in either case. This is allowed since $|X^b_0|\le\theta_b$.
+At every positive lag the expected end correlation is unchanged.
+Products between later entries persist, and the initial product
+has exactly the right mean.
+
+For $j\ge1$ the new mean prefix is
+\[
+ q^{-2}\sum_{b<q}P_{jq-b}(x)
+  + q^{-3}\sum_{a,b<q} b\,x_{jq+a-b}
+ = q^{-3}\sum_{a,b<q}P_{jq+a-b}(x).
+\]
+The first sum comes from the original block prefixes. The increase
+conditional on $b$ is $(1-\theta_b)X_j^b$. In the double sum,
+reverse the indices by $(a,b)\mapsto(q-1-b,q-1-a)$ to replace $b$
+by $q-1-a$. This is precisely the multiplicity in the difference
+of the prefix sums.
+
+Let $E'_j$ and $u$ denote the energy and end after mixing. At
+positive lags we now have
+\[
+ j+2P_j(u)-E'_j
+ =q^{-3}\sum_{a,b<q}
+   \big(jq+a-b+2P_{jq+a-b}(x)-E_{jq+a-b}\big)\ \ge\ st .
+\]
+Thus every positive-lag error cancels, including the one at $j=1$.
+\newpage
+\paragraph{The diagonal.}
+Before the change, \eqref{phases} at zero is at most
+$s^2-st+1-q^{-2}$. Indeed
+\[
+ E_d\le3d-sqt+(sq)^2\ind_{d=0},\qquad
+ \sum_{a,b<q}|a-b|=(q^3-q)/3 .
+\]
+The change adds at most
+\[
+ \frac2q\sum_{b<q}(X_0^b)^2(\theta_b^{-1}-1)
+ \le\frac2q\sum_{b<q}\theta_b(1-\theta_b)=\frac{1-q^{-2}}3 .
+\]
+Consequently, if $s^2\le m^2-4/3$, we have $m^2-E'_0\ge st$ too.
+The new level at rate $m$ is at least $st/m$.
+
+Starting with a profile at any rate $r>0$, refine it by
+$\lfloor q\sqrt{m^2-4/3}/r\rfloor$ and apply this construction for
+arbitrarily large $q$. The refined rate divided by $q$ approaches
+$\sqrt{m^2-4/3}$ from below. Taking suprema gives
+\begin{equation}\label{coarse}
+ c_m\ge c\sqrt{1-4/(3m^2)}.
+\end{equation}
+
+\section{A finite taper}\label{taper}
+We prove a version that also applies directly to a sign word.
+Let $-1\le f_i,g_i\le1$ be two end sequences. Write
+$u_k=2+f_{k-1}+g_{k-1}$ for $k\ge1$, $U_j=\sum_{k=1}^j u_k$.
+Suppose $E_j$ is a sum of real autocorrelations and
+\[
+ U_j-j-E_j\ge S\quad(j\ge1),\qquad S\ge0,\qquad E_0+S\le r^2 .
+\]
+The argument to lag $j$ needs these inequalities only through $j$.
+By summing squares of all consecutive length-$j$ sums with zero
+extension to both sides, $jE_0+2\sum_{d=1}^{j-1}(j-d)E_d\ge0$.
+Substitute $E_d\le U_d-d-S$ and interchange sums to obtain
+\begin{equation}\label{fejer}
+ \sum_{k=1}^j (j-k)(j-k+1)u_k
+ \ge (j^3-j)/3+Sj(j-1)-j E_0 .
+\end{equation}
+\newpage
+\begin{lem}\label{window}
+Let $H$ be a positive integer, $a_i=(H-|i|)_+$ for $i\in\Z$,
+$V=\sum_i a_i^2=(2H^3+H)/3$, and
+$\rho_j=V^{-1}\sum_i a_i a_{i+j}$. Replace $E_j$ by $\rho_j E_j$
+and the entries $f_{k-1},g_{k-1}$ by $\rho_k$ times their old
+values. At every $1\le j\le H$, the resulting numerator $N'_j$
+satisfies
+\[
+ N'_j\ge S-96r^3/H^2 .
+\]
+For $32r\le j\le H$ and $r\ge1$, one has $N'_j\ge S$.
+\end{lem}
+\begin{proof}
+Set $\lambda_j=1-\rho_j$. For $1\le j\le H$,
+\[
+ V\lambda_j=Hj^2-(j^3-j)/2.
+\]
+Indeed the first differences of $a$ are two successive blocks of
+$H$ entries equal to $1$ and $-1$. Their correlation at lag $j\le H$
+is $2H-3j$, the second difference of $V\lambda$ centered at $j$.
+Use $\lambda_0=0$, $V\lambda_1=H$. In particular
+$\lambda_j/j^2$ decreases and $\lambda_j/j$ increases through $H$.
+Since $0\le u_k\le4$,
+\begin{align*}
+ \frac{N'_j-S}{\lambda_j}
+ &\ge j-S+\sum_{k=1}^j (1-\lambda_k/\lambda_j)(u_k-2)\\
+ &\ge -j/3+1+1/(3j)-S+\sum_{k=1}^j(1-k/j)u_k\\
+ &\ge 1-\frac{r^2}{j}
+       +\frac1{j^2}\sum_{k=1}^j(j-k)(k-1)u_k .
+\end{align*}
+The last step is \eqref{fejer}. Since $\lambda_j\le3j^2/H^2$,
+the required loss bound follows for $j<32r$.
+
+For $j\ge32r$ and $r\ge1$, \eqref{fejer} gives
+$\sum(j-k)u_k\ge j^2/4$. Terms with $k\le\lfloor j/32\rfloor$
+use at most $j^2/8$. All others have $k-1\ge j/64$.
+Thus the last term is at least $j/512\ge r^2/j$.
+When $r<1$ the preceding display already suffices for all $j$.
+\end{proof}
+\newpage
+\paragraph{Realizing the window.}
+For a row $z$, form all the finite rows
+\[
+ z^{(s)}_i=V^{-1/2}a_{i-s}z_i,\qquad s\in\Z,\quad i\ge0.
+\]
+Only finitely many are nonzero. Their aggregate correlation is
+$\rho_j R_j(z)$. For an end row, project in the shift index onto
+the unit vector $(a_{-1-s}/\sqrt V)_s$. This gives exactly the new
+end $\rho_{i+1}z_i$. To see the support bound, first translate
+each row with window lying wholly to the right of the initial
+site back to start at zero. Such shifts have zero projection
+coefficient. The other rows already fit the first $2H$ sites.
+Complete the unit vector to an orthonormal basis on the finite
+index set including its support. Orthogonal changes preserve all
+aggregate correlations. The remaining rows serve as auxiliaries.
+For an auxiliary input simply translate each window to fit.
+
+Use the lemma with $f=g=x$, $S=mt$, $r=m$, and $H=16m^2$
+for a profile of nonnegative level $t$ at rate $m$.
+The lag-zero bound gives $E_0+S\le m^2$. Compress the new auxiliary
+rows. Both resulting rows fit $h=32m^2$ sites, and the auxiliary
+entries have absolute value at most $m$ by the energy bound.
+For $j>H$ use $2P_j(x')\ge-j/2-2R_0(x')$ by completing squares,
+and $|E'_j|\le E'_0$. This gives
+\[
+ j+2P_j(x')-E'_j\ge j/2-2m^2\ge S .
+\]
+The loss at smaller positive lags, divided by $m$, is at most
+$96m^2/H^2=3/(8m^2)$. Lag zero is preserved. Taking the supremum
+and using \eqref{coarse} proves the lower estimate in
+Theorem~\ref{approx}.
+
+\paragraph{Why finite support matters.}
+This argument reduces the number of real variables in the finite
+maximum from $192m^4$ in \cite{A} to $64m^2$, while improving the
+error by one power of $m$. Only $O(m^2)$ scores are required.
+In particular the dimension needed for an additive error $\epsilon$
+is $O(1/\epsilon)$ in this formulation.
+\newpage
+\section{A variation of the Fourier minimum}
+Here we use the following attained formula from \cite[Sections 4--5]{A}.
+Let $K$ range over even continuous probability densities with finite
+first absolute moment $\mu$ and nonnegative integrable Fourier
+transform $k(\xi)=\int e^{-it\xi}K(t)\,dt$. Write $d\sigma=d\xi/(2\pi)$.
+For $y=(y_1,y_2)\in L^2(d\sigma;\R^2)$ set
+\begin{align*}
+ T(s)&=\int_s^\infty K(t)\,dt,\\
+ g(s)&=\int\sqrt{k(\xi)}
+       \big(y_1(\xi)\cos(s\xi)+y_2(\xi)\sin(s\xi)\big)\,d\sigma,\\
+ R(s)&=T(s)-g(s) \qquad(s\in\R).
+\end{align*}
+Then
+\[
+ c=\min_{K,y}\left(K(0)+\mu+2\norm y_2^2+
+                4\int_0^\infty|R(s)|\,ds\right).
+\]
+Fix a minimizing pair and write $K_0=K(0)$. Scale balance gives
+$K_0=c/2$. Also $K(t)\le K_0$ by inversion, so
+$\mu\ge1/(4K_0)$ by integrating the tail bound
+$\int_{|t|>v} K(t)\,dt\ge(1-2vK_0)_+$. By Cauchy--Schwarz,
+\[
+ |g(s)|^2\le K_0\norm y_2^2\le(K_0^2-1/4)/2<1/4 ,
+\]
+using $c<\sqrt3$ from Section~\ref{numbers}. In particular $R(s)>0$
+for $s\le0$.
+
+For $h>0$ let $\tau=(\delta_{-h}+2\delta_0+\delta_h)/4$ and
+$B=1-\cos(h\xi)$. Compare with
+\[
+ K'=\tau*K,\qquad y'=\sqrt{\widehat\tau}\,y,\qquad
+ \widehat\tau=1-B/2.
+\]
+This is admissible and has new residual $\tau*R$. Put
+\[
+ I_h=\int_0^h(h-t)K(t)\,dt
+     =\int B\,k(\xi)/\xi^2\,d\sigma .
+\]
+The increments in the first three terms of the objective are
+$-(K_0-K(h))/2$, $I_h$ and $-\int B|y|^2\,d\sigma$, respectively.
+\newpage
+\paragraph{The boundary term.}
+By the triangle inequality and the sign on the negative half-line,
+\begin{align*}
+ 4\int_0^\infty\big(|\tau*R|-|R|\big)
+ &\le\int_0^h\big(|R(-t)|-|R(t)|\big)\,dt\\
+ &\le\int_0^h\big(R(-t)-R(t)\big)\,dt\\
+ &=2 I_h+2\int B\sqrt k\,y_2/\xi\,d\sigma .
+\end{align*}
+The integral exchanges follow from $k\in L^1$ and $\sqrt k\,y_i\in L^1$.
+By minimality, adding the increments and completing a square gives
+\begin{equation}\label{variation}
+ \frac{K_0-K(h)}{2}
+  +\int B\left[y_1^2+(y_2-\sqrt k/\xi)^2\right]d\sigma
+ \ \le\ 4 I_h .
+\end{equation}
+Values at $\xi=0$ in these integrands are immaterial. Divide by
+$h^2$, use $K_0-K(h)=\int Bk\,d\sigma$ and apply Fatou's lemma.
+Writing $A=\int\xi^2 k\,d\sigma$, we get
+\begin{equation}\label{curv}
+ A+2\int\left[(\xi y_1)^2+(\xi y_2-\sqrt k)^2\right]d\sigma
+ \le 8K_0 .
+\end{equation}
+In particular $K$ is twice continuously differentiable by dominated
+convergence, with $K''(0)=-A$. Since $k(0)=1$ and $k$ is continuous,
+$A>0$ and $\sqrt k/\xi$ fails to be square integrable near zero.
+The last integral is strictly positive. This rules out every
+piecewise linear density with a corner at the origin.
+
+\paragraph{An additional constraint at sign changes.}
+The residual is now $C^1$ by Cauchy--Schwarz. One can add
+$8\sum_{s>0:R(s)=0}|R'(s)|$ to the left of \eqref{curv}.
+Indeed, keep the slack $4\int_0^\infty(\tau*|R|-|\tau*R|)$
+in \eqref{variation}. On $[s-h,s+h]$ at each simple zero,
+replacing $R$ by its linearization changes this local integral
+by $o(h^2)$. For the linear function the slack is
+$2h^2|R'(s)|$, by integrating the triangle $(h-|t-s|)_+/2$
+with the factor $4|R'(s)|$. Take any finite set of distinct
+simple zeros, use disjoint intervals and pass to the supremum.
+\newpage
+\paragraph{The loss at every fixed rate.}
+For any real $m>0$, interpolate the scores linearly at sites $j/m$
+and reflect evenly. Average against $K$. For an input $x$ write
+$a(s)=x_{\lfloor ms\rfloor}$ for $s\ge0$ and
+$\Phi(s)=\sqrt k(\cos(s\xi),\sin(s\xi))$. The interpolated
+$P_j(x)/m$ and $R_j(x)/m$ are the integral of $a$ up to $|t|$
+and its continuous correlation at $|t|$. The average of their
+difference is
+\[
+ 2\int_0^\infty aT-\Big\|\int_0^\infty a(s)\Phi(s)\,ds\Big\|_2^2
+ \ \le\ \norm y_2^2+2\int_0^\infty |R|.
+\]
+Here $\langle\Phi(s),\Phi(t)\rangle=K(s-t)$, and the inequality
+just expands a squared distance to $y$. The auxiliary correlation
+has nonnegative average for the same reason. The diagonal
+contribution is the average of $K$ against a triangular density.
+Hence
+\begin{equation}\label{obstruction}
+ c_m\le c-D_m,\qquad
+ D_m=\int_{-1/m}^{1/m}m(1-m|t|)(K_0-K(t))\,dt .
+\end{equation}
+This is positive since $k$ is positive near zero. As $m$ tends
+to infinity the second moment of the triangle is $1/(6m^2)$,
+so $m^2 D_m\to A/12$. This proves Theorem~\ref{approx}.
+
+\section{A faster integral series}\label{integrals}
+For integer $m\ge2$ put $h=32m^2$, $v_m=(8m^3h)^{-1}$ and
+\[
+ t_m=2m^2\big[\log(h+1)+2h\log(2/v_m)\big].
+\]
+Use the uniform probability measure on $[-1,1]^{2h}$ for $(x,z)$
+and evaluate $L_j$ at $r=m$, $y=mz$. Define
+\[
+ \widetilde Z_m=\frac1{t_m}\log
+ \E\left[\left(\sum_{j=0}^h e^{-t_m L_j}\right)^{-1}\right].
+\]
+Each score changes by at most $2h/m+4h/m+2hm\le 8mh$
+times the maximum change in one coordinate. Thus within the domain and at coordinate
+distance at most $v_m$ from a maximizer the minimum drops by at most
+$1/(2m^2)$, even if the maximizer is on a face of the domain.
+\newpage
+The part of that small cube inside the domain has probability at
+least $(v_m/2)^{2h}$. On this part the reciprocal in the expectation
+is at least $e^{t_m(M_m-1/(2m^2))}/(h+1)$. Everywhere it is at
+most $e^{t_m M_m}$. The choice of $t_m$ gives
+\[
+ M_m-m^{-2}\le\widetilde Z_m\le M_m,\qquad
+ 2D_m\le\kappa-2\widetilde Z_m\le\frac{51}{10m^2}.
+\]
+For the upper error use Theorem~\ref{approx}, $\kappa<3.1$ below,
+and $1-\sqrt{1-v}=v/(1+\sqrt{1-v})$ with $v\le1/3$.
+In particular
+\[
+ \kappa=2\widetilde Z_2+
+   2\sum_{k\ge1}(\widetilde Z_{2^{k+1}}-\widetilde Z_{2^k})
+\]
+converges absolutely. Truncation at $2\widetilde Z_{2^k}$ has
+error at most $5.1\,4^{-k}$. This estimates the mathematical
+truncation error. Numerical integration in growing dimension may
+still be costly.
+
+\section{Two exact numerical certificates}\label{numbers}
+Here is an independent finite upper test without the Fourier minimum.
+Use a probability vector $w$ of length $h$ and a real vector $p$ of
+the same length, both extended by zeros. Write
+\[
+ l_j=\sum_i w_i p_{i+j},\quad
+ B(w,p)=\sum_i i w_i+\sum_i(p_i^2-2p_i)+4\sum_{j\ge0}(l_j)_+ .
+\]
+\begin{lem}\label{finiteupper}
+If $l_0\ge1/4$ and $m$ is a positive integer, then
+\[
+ c\le m\sum_i w_i^2+2B(w,p)/m .
+\]
+\end{lem}
+\begin{proof}
+First restrict to rate $m$. For each index $i$ put $X_i(t)=-1$
+for $t<i$ and $X_i(t)=x_{t-i}$ otherwise. For $d=|i-j|$ one has
+\[
+ i+j-2\langle X_i,X_j\rangle=d+2P_d(x)-2R_d(x).
+\]
+Average the lag inequalities for a level $a$ over independent
+$i,j$ of law $w$. The auxiliary term subtracts the squared norm
+of the mean of the corresponding shifts of $y$.
+\newpage
+Consequently, with $V=\sum_i w_iX_i$,
+\[
+ ma\le m^2\sum_i w_i^2+2\sum_i i w_i-2\norm V_2^2 .
+\]
+Use $-\norm V_2^2\le\norm p_2^2+2\langle p,V\rangle$ and
+\[
+ \langle p,V\rangle=-\sum_i p_i+\sum_{j\ge0}(1+x_j)l_j
+ \le-\sum_i p_i+2\sum_{j\ge0}(l_j)_+ .
+\]
+This gives the desired bound at rate $m$.
+
+For any integer rate $q$, refine by $m$ and use the test at rate
+$mq$, repeating $w_i/q$ and $p_i$ each $q$ times to form $w',p'$.
+The first term of the bound is unchanged. The new first moment
+of $w'$ is $q$ times the old one plus $(q-1)/2$. The part involving
+only $p'$ scales by $q$. Since $l'_{qj+a}$ interpolates between
+$l_j,l_{j+1}$ at fraction $a/q$, convexity gives
+\[
+ \sum_{d\ge0}(l'_d)_+
+ \le q\sum_{j\ge0}(l_j)_+-(q-1)(l_0)_+/2 .
+\]
+Hence $B(w',p')\le qB(w,p)$ by the hypothesis. Integer rates
+suffice since refinement to $qr$ and rounding the rate up to
+$\lceil qr\rceil$ multiplies a positive lower level by at least
+$qr/\lceil qr\rceil$.
+\end{proof}
+
+\paragraph{Data.}
+The four integer lists in \texttt{bounds.json} use $Q=10^{11}$.
+At rate $112$, put $x=a/Q$ and $y=\sqrt2\,b/Q$ from the lower
+pair of length $760$. For each $j=0,\ldots,760$ the integer
+\[
+ (j+112^2\ind_{j=0})Q^2+2QP_j(a)-2R_j(a)-2R_j(b)
+\]
+exceeds $112Q^2\cdot 3.0989400/2$. Larger lags give larger scores.
+For the upper pair of length $512$ use $w=a/Q$, $p=b/Q$ and
+$m=299$. The vectors meet the hypotheses of Lemma~\ref{finiteupper}
+and twice its bound is less than $3.0991266$. The accompanying code
+uses rational comparisons throughout. Thus
+\[
+ \boxed{3.0989400<\kappa<3.0991266.}
+\]
+\newpage
+\section{Verification and scope}
+The two integer tests can be checked with \texttt{python verify\_bounds.py}
+in the \href{https://github.com/holy-liu/fixed-surplus-golomb}{source repository}.
+The script compares all four lists with those in the formal proof.
+The proof in Lean has the following structure.
+\begin{itemize}
+\item \texttt{RowDual.lean} proves the upper test for one rate. The proof
+in \texttt{Dilation.lean} extends this test to all rates by interpolation,
+proving Lemma~\ref{finiteupper}.
+\item \texttt{ExactBounds.lean} proves that the integer tests imply
+the two bounds, including all support, scaling and sign conditions.
+\texttt{VerifiedRange.lean} checks the concrete lists by kernel
+reduction and gives the final theorem
+\texttt{Lag.Checked.full\_bounds}.
+\item The earlier files summarized in \cite{P} prove the equivalence
+to the full finite profile problem at arbitrary positive real rates.
+They include a proof of the original series in \cite{A} with
+$14/2^k$ truncation error.
+\end{itemize}
+The new endpoint construction, taper, Fourier argument and improved
+series estimate in this paper are mathematical proofs. The Lean
+claims concern the interval and the earlier integral series for
+the profile supremum. The identification of this supremum with the
+coefficient for integer rulers uses the separate asymptotic argument.
+All results in this preprint are subject to independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{L} holy-liu. \emph{The limiting constant for fixed-surplus
+Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/Limit.pdf}{Companion preprint}, 2026.
+\bibitem{P} holy-liu. \emph{An elementary proof of the profile bounds}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/ProfileProof.md}{Lean proof guide}, 2026.
+\end{thebibliography}
+\end{document}
