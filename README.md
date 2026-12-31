@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -104,6 +104,14 @@ Two [further tests](verify_further.py) ([input](further.json), [output](further.
 
 [A common measure on the zeros](Nonanalytic.pdf) ([LaTeX](Nonanalytic.tex)) strengthens the density result. The common zero set of all optimizers is uncountable in every $(h-1,h+1)$ with $h\ge2.89$. Consequently **no optimal density is real analytic even at the origin**. The proof bounds the total mass of the atoms of a limiting measure by one and gives a quantitative constraint on spectral moments. [AtomicMass.lean](AtomicMass.lean) verifies the discrete mass bound assuming the finite matrix inequality. The measure argument and regularity consequences are written proofs. These exclusions concern the shape of an optimizer. A closed form for the number $\kappa$ remains open here.
 
+[Spectral obstructions](Spectra.pdf) ([LaTeX](Spectra.tex)) rules out a compactly supported optimizer with $k(\xi)\asymp|\xi|^{-2r}$ at infinity. For a $C^{2r-2}$ spline of degree $2r-1$ with compact support and knots on $H\mathbb Z$, write $P(\xi)=\xi^{2r}k(\xi)$. Let $2d$ be the least multiplicity of its real zeros and $s$ the number of distinct irrational phases $H\xi/(2\pi)\bmod 1$ at those zeros. Then
+
+$$
+r\ge 3d+1+\frac{3}{s+1}.
+$$
+
+This excludes all such cubic, quintic and septic splines and the even convolution powers of a centered interval density in every degree. [UniformMass.lean](UniformMass.lean) checks the moving mass lemma from its matrix assumptions. The Fourier estimates and the degree restriction have written proofs.
+
 **Earlier work on the same question.** On 28 December 2026 Filip Majchrzak posted [Optimizing the multiplicity of a dense Golomb ruler, Theorem 1](https://doi.org/10.5281/zenodo.25709426). His preprint already gives the two-term asymptotic with remainder $o(\sqrt b)$, computability by finite semidefinite programs, and $1.54891<C<1.55162$ in the normalization $\kappa=2C$. The end decomposition and random correction on a separate interval also overlap. His paper additionally treats a prescribed limiting ratio of multiplicity to size. This reference came to our attention after the first three PDFs were posted. We make no priority claim for the two-term asymptotic or that construction. Here the quantitative remainder, smaller interval, analytic formulas and scope of formal verification should be assessed separately.
 
 ### Earlier analytic paper
@@ -132,6 +140,7 @@ Two [further tests](verify_further.py) ([input](further.json), [output](further.
 | [PowerCheck.lean](PowerCheck.lean), [Passes.lean](Passes.lean), [Blocks.lean](Blocks.lean) | All signed coefficients are uniquely determined by one integer product per pair of rows, with linear passes to test the scores. |
 | [Narrow.lean](Narrow.lean) and its six data modules | Both sides of the most recent interval for the unrestricted profile problem. |
 | [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both earlier numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
+| [UniformMass.lean](UniformMass.lean) | `AtomMass.moving` proves the asymptotic bound for a moving family of locations under the Gram inequality and uniform decay of the positive off-diagonal parts on each fixed box. |
 | [AtomicMass.lean](AtomicMass.lean) | The sum over any finite set of locations is at most one under the matrix inequality for the atomic masses. |
 | [LagDual.lean](LagDual.lean) | Separation into probabilities under the convexity and cap hypotheses, positivity for auxiliary directions, the finite Fourier test and the balance identity. |
 | [SignedWindows.lean](SignedWindows.lean) | The signed window energy inequality under the row and combined lag hypotheses. |
@@ -217,8 +226,9 @@ lake env leanchecker --verbose NarrowW
 lake env leanchecker --verbose DataP
 lake env leanchecker --verbose NarrowP
 lake env leanchecker --verbose Narrow
-lake build AtomicMass
+lake build UniformMass
 lake env leanchecker --verbose AtomicMass
+lake env leanchecker --verbose UniformMass
 lake build LagDual
 lake env leanchecker --verbose LagDual
 lake build SignedWindows

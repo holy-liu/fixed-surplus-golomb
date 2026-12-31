@@ -1,0 +1,3 @@
+'AtomMass.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtomMass.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtomMass.moving' depends on axioms: [propext, Classical.choice, Quot.sound]

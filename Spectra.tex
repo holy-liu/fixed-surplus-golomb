@@ -1,0 +1,707 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Spectral obstructions for the fixed-surplus Golomb optimizer},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Spectral obstructions for the fixed-surplus Golomb optimizer}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}{\widehat}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\la}[1]{\langle #1\rangle}
+\newcommand{\spc}{\operatorname{supp}}
+\newcommand{\Op}{\operatorname{Op}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Spectral obstructions for the\\[4pt] fixed-surplus Golomb optimizer\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 1 January 2027\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+We give restrictions on compactly supported densities attaining
+the Fourier minimum for the fixed-surplus Golomb constant.
+The spectrum cannot be comparable to a negative power at infinity.
+For splines on a lattice we obtain a condition on the order of
+the zeros of a trigonometric polynomial. It excludes every
+maximally smooth cubic, quintic or septic spline on a lattice,
+and the even convolution powers of a centered interval density
+in every degree. The proof uses the sign of the limiting response
+on the exterior, localization of its energy near spectral zeros,
+and positive definiteness of the limiting correlation measure.
+\end{abstract}
+
+\section{Results}
+The diameter question of Gupta and O'Bryant \cite{GO} asks for
+the least span of $g+b$ marks at positive distance multiplicity
+at most $g$, optimized over $g\ge1$. See \cite{M} for the two-term
+expansion $4b-\kappa\sqrt b+o(\sqrt b)$. We study the optimizing
+density $K$ in the Fourier formula of \cite{A} for $c=\kappa/2$.
+All results below concern that variational problem.
+
+Write $k=\wh K$, with $\wh f(\xi)=\int f(s)e^{-is\xi}\dd s$.
+Every optimizer is $C^2$ by \cite{Q}, and none is real analytic
+at zero by \cite{N}. Neither fact rules out compactly supported
+splines of high regularity.
+
+\begin{thm}\label{finite}
+If an optimizing $K$ has compact support, then for no real
+$r>1/2$ do we have
+\[
+ k(\xi)\asymp |\xi|^{-2r}\quad\text{for all sufficiently large }|\xi|.
+\]
+Arbitrary real zeros inside a fixed compact interval are allowed
+in the excluded class.
+\end{thm}
+\newpage
+\begin{thm}\label{spline}
+Let $K$ be a nonzero compactly supported spline of degree
+at most $2r-1$ in $C^{2r-2}$, where $r\ge2$ is an integer and
+all knots lie in $H\Z$ for some $H>0$. Suppose it is optimal.
+Then $P(\xi)=\xi^{2r} k(\xi)$ is a nonnegative trigonometric
+polynomial of period $2\pi/H$. Let $2d$ be the least multiplicity
+of its real zeros. Let $s$ count the distinct irrational numbers
+in $[0,1)$ of the form $H\lambda/(2\pi)\bmod1$ with
+$P(\lambda)=0$. Necessarily
+\[
+ \boxed{\qquad r\ge 3d+1+\frac{3}{s+1}.\qquad}
+\]
+\end{thm}
+
+Indeed the $2r$-th distributional derivative of such a spline
+is a finite linear combination of point masses at knots. This gives
+the polynomial, and $k(0)=1$ gives a zero of order $2r$ at zero
+for $P$. Nonnegativity forces all real zeros to have even order.
+The theorem therefore excludes degrees $3,5,7$ with the stated
+smoothness, even if some phases are irrational. When all phases
+are rational it excludes degrees through $11$. For the convolution
+of $2r$ copies of the uniform density on $[-H/2,H/2]$ we have
+$P(\xi)=(2\sin(H\xi/2)/H)^{2r}$, giving $d=r$ and a contradiction
+at every $r\ge2$. For $r=1$ the triangle is already excluded by
+regularity.
+
+\paragraph{Strategy.}
+At high frequencies the limiting end $a$ has to supply a positive
+amount of spectral mass. On the exterior, however, $a$ and its
+smoothed version $g=K*a$ have opposite signs. Localizing the
+quadratic form forces its energy on the tail to decay, except
+possibly near spectral zeros. A bound on the mass near an entire
+progression of zeros permits iteration. Finally we take differences
+across a shift chosen to attenuate every exceptional frequency at
+once. We give all details because the distinction between local
+and aggregate estimates changes the degree threshold.
+\newpage
+\section{The limiting end and its spectral measure}
+
+Write $\dd\sigma=\dd\xi/(2\pi)$ and $\la{\xi}=1+|\xi|$.
+Admissible densities $K$ are even continuous probability densities
+with finite first absolute moment $\mu$ and nonnegative integrable
+Fourier transform $k$. In \cite{A} the objective is
+\[
+ K(0)+\mu+2\norm y_2^2+4\int_0^\infty
+ \left|\int_t^\infty K(u)\dd u-\la{y,\Phi(t)}\right|\dd t,
+\]
+minimized jointly with $y$ in $L^2(\dd\sigma,\R^2)$, where
+$\Phi(t)=\sqrt{k}(\cos(t\xi),\sin(t\xi))$. Its minimum is $c$.
+
+Assume throughout that an optimizing $K$ is supported in
+$[-A,A]$. The results of \cite{C,O,N} give a real function $a$
+on the positive half-line, extended by zero to the left, with
+$|a|\le1$. For the associated minimizing $y$ we have
+$g(t)=\la{y,\Phi(t)}=(K*a)(t)$. On the positive half-line
+$a$ agrees with the sign of $\int_t^\infty K-g(t)$ wherever
+that expression is nonzero, up to null sets. In particular
+\begin{equation}\label{sign}
+ g\in L^1(\R),\qquad a(t)g(t)=-|g(t)|\quad(t>A)
+\end{equation}
+almost everywhere. The integrability also uses $g=0$ on
+$(-\infty,-A)$ and boundedness.
+
+Recall the measure from \cite{N},
+\[
+ E=\delta_0+f(t)\dd t-\nu,\qquad
+ f(t)=|t|+2\int_0^{|t|}a(s)\dd s-c,\qquad \nu\ge0.
+\]
+It is even and positive definite, $\nu$ is supported on the
+zero set of $K$, and $f(t)\le3|t|$. We use a positive spectral
+measure $\cE$ normalized by
+$\int v\dd E=\int \wh v\dd\cE$ for Schwartz tests. Both measures
+are tempered. Indeed triangle tests in \cite{N} bound the total
+variation of $E$ on each unit interval centered at $t$ by
+$C(1+|t|)$. Fourier positivity follows first for squares of
+transforms of compactly supported smooth functions and then
+for Schwartz squares by approximation. For a nonnegative smooth
+compactly supported $\varphi$, test with the square of
+$\beta\sqrt{\varphi+\epsilon}$ for a real compactly supported
+smooth cutoff $\beta$ equal to one on $\spc\varphi$, then let
+$\epsilon\downarrow0$. A positive distribution is a measure.
+\newpage
+\begin{lem}\label{source}
+The measure $\cE$ has bounded mass on unit intervals, and
+$\wh a$ is a locally square-integrable function. Moreover
+\begin{equation}\label{parts}
+ \dd\cE\ge2|\wh a|^2\dd\sigma,\qquad
+ k\dd\cE=2k|\wh a|^2\dd\sigma .
+\end{equation}
+\end{lem}
+\begin{proof}
+A translated Gaussian in frequency has inverse transform of fixed
+absolute value, giving the unit interval bound. For the first
+inequality recall that $E$ is the vague limit of
+$(2C_{a_n}+C_{b_n})\dd t$ for the compactly supported real
+profiles of \cite{N}, with $C_z(t)=\int z(s)z(s+t)\dd s$
+and $a_n\to a$ weak-star in $L^\infty$. For a smooth compactly
+supported $v$, test against $v*\widetilde v$ with
+$\widetilde v(t)=\overline{v(-t)}$. Fatou's lemma gives
+\[
+  2\norm{v*a}_2^2\le \int |\wh v|^2\dd\cE .
+\]
+The inequality extends to Schwartz $v$ by truncation.
+Taking $\wh v$ equal to one on a compact interval identifies
+$\wh a$ there as a function. Plancherel gives the asserted
+domination.
+
+By the gap identity of \cite{C} we have
+$\sqrt k\,\wh a_n\to y_1-iy_2$ and
+$\sqrt k\,\wh b_n\to0$ in $L^2(\dd\sigma)$.
+Off the real zeros of $k$, distributional convergence identifies
+the first limit with $\sqrt k\,\wh a$. The zero set has measure
+zero since $k$ is entire and $k(0)=1$. Thus
+\[
+ \int K\dd E=\lim_n\int k(2|\wh a_n|^2+|\wh b_n|^2)\dd\sigma
+             =2\int k|\wh a|^2\dd\sigma.
+\]
+Compact support permits the first passage to the limit.
+Also $\int K\dd E=\int k\dd\cE$ by convolving $K$ with a
+Gaussian approximate identity. On the spectral side use monotone
+convergence, and on the physical side use uniform convergence on
+compact sets and Gaussian tails. This proves equality in
+\eqref{parts} after multiplication by $k$.
+\end{proof}
+\newpage
+\section{How much mass can concentrate on a progression?}
+
+In the spline case the real zeros $\Lambda$ of $k$ are contained
+in a finite union of translates of $(2\pi/H)\Z$. The zero of
+$P$ at the origin is canceled in $k$. The remaining zeros are
+uniformly separated. In the setting of Theorem~\ref{finite}
+the set $\Lambda$ is finite, and we will not need the estimate
+below.
+
+\begin{lem}\label{bands}
+For $R,T\ge1$ and $1\le U\le T$,
+\[
+ \cE\{|\xi|\le 2R,\ \operatorname{dist}(\xi,\Lambda)\le U/T\}
+ \le C\big(\sqrt R+R U/T\big).
+\]
+\end{lem}
+\begin{proof}
+For the Fej\'er kernel
+$F_q(\theta)=\sum_{|j|<q}(1-|j|/q)e^{ij\theta}$, use
+\[
+ \int e^{-\xi^2/R^2} F_q(H\xi-\theta)\dd\cE
+ \le C (R+q^2)
+\]
+uniformly in $\theta$. To prove this, the inverse transform
+of $e^{-\xi^2/R^2}$ is a nonnegative Gaussian $\phi_R$ of width
+$O(1/R)$ and height $O(R)$. Put
+$w(t)=\sum_{|j|<q}(1-|j|/q)\phi_R(t-jH)$.
+The inverse transform in the displayed integral is dominated
+in absolute value by $w$. We have $\int w\dd E\ge0$ by
+spectral positivity. Since $E\le\delta_0+3|t|\dd t$ we get
+\[
+ \int w\dd |E|\le 2\int w\dd(\delta_0+3|t|\dd t)
+                  \le C(R+q^2).
+\]
+Here $w(0)=O(R)$ since the centers have fixed spacing.
+
+Use one $\theta$ for each progression. For $U/T$ sufficiently
+small choose an integer $q\asymp\min(\sqrt R,T/U)$ with a
+small factor depending on $H$ and with $q\ge1$. Then $F_q$
+is at least $c_0 q$ within the required angular distance,
+by the sine formula. Division by $q$ proves the bound.
+For larger $U/T$ use the unit interval bound instead.
+\end{proof}
+\newpage
+\section{Localization on a distant interval}
+
+Fix a real smooth $\chi$ supported in $[1/2,4]$, equal to
+one on $[1,2]$, and a real smooth $\psi$ supported in $[1/4,8]$,
+equal to one on $[1/3,5]$. Subscripts $T$ denote evaluation
+at $t/T$. Put $\mathcal D=\{\psi\}\cup\{t\mapsto\chi(t/2^j): -3\le j\le3\}$.
+Use either $b=a$ or, for $h>0$,
+\[
+ b(t)=a(t+h)-a(t).
+\]
+In either case $b(t)(K*b)(t)\le0$ for $t>A$. For the difference
+this is monotonicity of the sign graph, with the negative sign
+in \eqref{sign}. Set
+\[
+ F_b(T)=\int k|\wh{\chi_T b}|^2\dd\sigma
+        +\int\chi_T^2 |b(K*b)|\dd t .
+\]
+In the second integral $b(K*b)$ denotes a pointwise product.
+In particular $F_a$ controls the mass of $|g|$ on $[T,2T]$.
+Write $2d_\lambda$ for the order of $k$ at $\lambda\in\Lambda$.
+
+\begin{lem}\label{loc}
+For each $\epsilon>0$, some constants $C_\epsilon,M_\epsilon$
+give for all sufficiently large $T$, uniformly in $h$,
+\begin{align}
+ F_b(T)&\le \epsilon\sum_{j=-3}^3 F_b(2^j T)
+       +C_\epsilon\,\mathcal R_b(T,M_\epsilon),\label{locest}\\
+ \mathcal R_b(T,M)&=\sum_{\varphi\in\mathcal D}\sum_{\lambda\in\Lambda}
+  T^{-2d_\lambda}\la{\lambda}^{-2r}
+   \int_{|\xi-\lambda|\le M/T}
+        |\wh{\varphi_T b}(\xi)|^2\dd\xi .\notag
+\end{align}
+\end{lem}
+\begin{proof}
+Use the weight
+\[
+ w_T(\xi)=\la{\xi}^{-2r}
+ \begin{cases}
+ (T^{-1}+|\xi-\lambda|)^{2d_\lambda-2}
+      &|\xi-\lambda|\le\rho,\ \lambda\in\Lambda,\\
+ 1&\text{otherwise},
+ \end{cases}
+\]
+where the intervals with fixed radius $2\rho<1$ are disjoint.
+In both cases $k$ is comparable to $\la{\xi}^{-2r}$ away from
+these neighborhoods and to
+$\la{\xi}^{-2r}|\xi-\lambda|^{2d_\lambda}$ within them.
+\newpage
+We have $|k''|\le C w_T$. Near zeros this follows by
+factorization, uniformly in the periodic case. Away from zeros
+it also follows by writing $k$ as its convolution with the
+Fourier transform of a smooth compactly supported cutoff equal
+to one on $[-A,A]$, with the factor $1/(2\pi)$ in the convolution.
+For some fixed $C,M$,
+\[
+ w_T(\xi+\eta)\le C(1+T|\eta|)^M w_T(\xi).
+\]
+This follows from the triangle inequality in a neighborhood,
+from comparability at its endpoints, and from separation for
+shifts between different neighborhoods.
+
+Put $v=\psi_T b$. By expanding the quadratic form and using
+the exterior sign,
+\begin{equation}\label{comm}
+ F_b(T)=-\tfrac12\iint K(t-u)v(t)v(u)
+                  (\chi_T(t)-\chi_T(u))^2\dd t\dd u .
+\end{equation}
+Both points are in the region where $\psi_T=1$ whenever the
+integrand before localization is nonzero, for $T$ large by
+compact support. The right side in absolute value is at most
+\begin{equation}\label{weight}
+ C T^{-2}\int w_T(\xi)|\wh v(\xi)|^2\dd\xi .
+\end{equation}
+Indeed write the difference as
+$(t-u)T^{-1}\int_0^1\chi'((u+\theta(t-u))/T)\dd\theta$.
+After squaring and Fourier inversion of the two smooth
+derivatives, one obtains the convolution kernel $s^2 K(s)$
+of multiplier $-k''$, acting between two modulations of $v$.
+The two modulation frequencies are bounded by
+$(|\zeta_1|+|\zeta_2|)/T$ for Fourier variables $\zeta_i$
+of $\chi'$. Cauchy--Schwarz and the weight comparison give
+\eqref{weight} times a polynomial in $|\zeta_1|+|\zeta_2|$,
+integrable against the two rapidly decreasing transforms.
+
+Outside the $M/T$ intervals, $T^{-2}w_T\le C M^{-2}k$
+when $M\ge1$ and $T$ is large in terms of $M$.
+Inside, $T^{-2}w_T\le C_M T^{-2d_\lambda}\la\lambda^{-2r}$.
+This gives the exceptional term in \eqref{locest}. To estimate
+the remaining integral with $k$ we need to account for the
+enlarged cutoff $\psi_T$.
+\newpage
+Use the regularized weight $k_T=k+T^{-2}w_T$. It obeys the
+same polynomial comparison under shifts as $w_T$, by replacing
+the exponent $2d_\lambda-2$ with $2d_\lambda$ in the comparable
+local model. Hence multiplication by any fixed smooth compactly
+supported function of $t/T$ is bounded in the Fourier norm with
+weight $k_T$, uniformly in $T$. This is the convolution inequality
+with an integrable rapidly decreasing kernel times a polynomial.
+Write
+\[
+ \psi(t)=\sum_{j=-3}^3 \beta_j(t)\chi(t/2^j)
+\]
+using smooth compactly supported $\beta_j$, possible by the
+cover of $[1/4,8]$ by the regions of nonvanishing. We can now
+estimate the norm of $v$ with weight $k$ by first enlarging the
+weight to $k_T$, then summing the squared norms of $\chi_{2^j T}b$
+with a fixed factor. Outside the $1/T$ neighborhoods $k_T\le Ck$.
+Inside, the extra terms are controlled by $\mathcal R_b(T,1)$.
+Taking $M$ sufficiently large for the prefactor $C M^{-2}$
+proves \eqref{locest}.
+\end{proof}
+
+\paragraph{Absorbing the neighboring intervals.}
+We record the elementary iteration used below. First
+$F_b(T)\le C T$ for $T\ge1$, uniformly in $h$, by boundedness.
+If for some $q>0$ the exceptional term in \eqref{locest}
+is $O_M(T^{-q})$ for each fixed $M$, then
+$F_b(T)=O(T^{-q})$. Indeed include smaller scales by adding
+a fixed multiple of $T^{-q}$ for $T$ below the starting scale,
+setting $F_b=0$ below one. Iterate the inequality, taking
+$\epsilon$ so small that $7\epsilon 8^{q+1}<1$.
+The contributions of $T^{-q}$ sum geometrically, and the
+remainder after $j$ iterations is at most $C T(56\epsilon)^j$.
+
+If a uniform gain $X^{-\beta}$ in the exceptional term is known
+only for $T\ge X^{1-\eta}$, with $X$ large and $0<\eta<1$, the
+same iteration gives $F_b(T)\le C X^{-\beta}T^{-q}$ for
+$T\ge\delta X$ and every fixed $\delta>0$, after reducing
+$\epsilon$. Indeed iterate only
+$\floor{(\eta/2)\log_8 T}$ times. Every scale used remains above the threshold,
+and $C T(56\epsilon)^{\floor{(\eta/2)\log_8 T}}$
+is bounded by $C X^{-\beta}T^{-q}$ by choice of $\epsilon$.
+\newpage
+\section{Local estimates near zeros}
+For a fixed $M$ and a fixed $\varphi\in\mathcal D$ put
+\[
+ B_\lambda(b,T)=\int_{|\xi-\lambda|\le M/T}
+                   |\wh{\varphi_T b}(\xi)|^2\dd\xi.
+\]
+Use either $b=a$, with $D=1$, or the difference with shift
+$h$, with $0<D\le 3$ such that
+\begin{equation}\label{small}
+ h/T\le D,\quad |e^{ih\lambda}-1|\le D
+ \quad(\lambda\in\Lambda).
+\end{equation}
+For the estimates below with a polynomial subtracted we also
+take $h/T<1/32$. All constants are independent of $h,T,D$.
+
+\begin{lem}\label{exception}
+For every zero $B_\lambda(b,T)\le C D^2$. In the spline case
+\begin{equation}\label{cluster}
+ \sum_{R\le\la\lambda<2R}B_\lambda(b,T)
+    \le C D^2\big(\sqrt R+R/T\big)\qquad (R\ge1).
+\end{equation}
+If $\int(1+|u|^p)|g(u)|\dd u<\infty$ with a positive
+noninteger $p>2d_\lambda-1/2$, then
+\begin{equation}\label{moment}
+ B_\lambda(b,T)\le C_p D^2\la\lambda^{4r}
+                 T^{-1-2(p-2d_\lambda)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+Multiplication by $\varphi_T$ is convolution in frequency with a
+kernel bounded by $C_N T(1+T|\xi|)^{-N}$ for every $N$.
+The difference multiplier, when present, is bounded at $\xi$
+by $D(1+T|\xi-\lambda|)$ by \eqref{small}.
+Cauchy--Schwarz in the convolution and integration on
+$|\xi-\lambda|\le M/T$ bound $B_\lambda$ by
+\[
+ C_N D^2\int(1+T|u-\lambda|)^{-N}|\wh a(u)|^2\dd u .
+\]
+This gives the first claim by Lemma~\ref{source}.
+Sum this inequality using annuli $T|u-\lambda|\le2^j$,
+$j\ge0$. For $2^j\le T$ use separation and Lemma~\ref{bands},
+enlarging $R$ by a constant factor. For $2^j>T$ the unit
+interval estimate costs $O(R(1+2^j/T))$.
+The geometric weights prove \eqref{cluster}.
+\newpage
+For the last assertion, $k\wh a=\wh g$ and $\wh g$ is
+$C^{\floor p,p-\floor p}$ with bounded norm by its moment.
+Near each zero write $k(\lambda+v)=v^{2d_\lambda}q_\lambda(v)$,
+where $\la\lambda^{-2r}/q_\lambda$ has uniformly bounded smooth
+norms on a fixed neighborhood. This follows by periodicity for
+$P$ and trivially for the finitely many other cases.
+Apply Taylor's formula to $\wh g(\lambda+v)/q_\lambda(v)$.
+Coefficients below degree $2d_\lambda$ in this expansion must
+vanish by local square integrability of $\wh a$. Thus for some
+polynomial $U_\lambda$, possibly zero,
+\[
+ |\wh a(\lambda+v)-U_\lambda(v)|
+    \le C_p\la\lambda^{2r}|v|^{p-2d_\lambda}.
+\]
+Its coefficients are bounded by $C_p\la\lambda^{2r}$. All
+derivative and coefficient bounds here are uniform because the
+multiplicities take only finitely many values.
+
+The convolution annihilates the polynomial exactly, including
+after multiplication by $e^{ih\xi}-1$ in the difference case.
+Indeed its inverse transform is supported at zero and, after
+translation, at $-h$, outside the support of $\varphi_T$.
+The remaining convolution is at most
+$C_p D\la\lambda^{2r}T^{-(p-2d_\lambda)}$ throughout the interval.
+This follows by rescaling $v$ by $T$, using $p-2d_\lambda>-1/2$
+for local integrability. Outside the fixed neighborhood the
+rapid decay of the kernel, the unit interval bound, and polynomial
+growth of $U_\lambda$ give the same estimate. Squaring and
+integrating proves \eqref{moment}.
+\end{proof}
+
+The uniformity in $D$ uses the bound
+$|e^{ih\xi}-1|\le D(1+T|\xi-\lambda|)$ even outside the
+neighborhood. Merely bounding the difference multiplier by two
+there would require separately tracking the dependence on $D$.
+\newpage
+\section{Iteration of the moment bound}
+Define $p_*=+\infty$ in Theorem~\ref{finite}, and in
+Theorem~\ref{spline} put
+\[
+ p_*=2d+\frac{4r-1}{3}.
+\]
+\begin{lem}\label{boot}
+For every $0<q<p_*$ one has $F_a(T)=O_q(T^{-q})$.
+For the difference with any $D$ as in \eqref{small} and
+$h/T<1/32$, one has $\mathcal R_b(T,M)=O_{q,M}(D^2 T^{-q})$.
+\end{lem}
+\begin{proof}
+Initially the individual bound of Lemma~\ref{exception} and
+summability of $\la\lambda^{-2r}$ give
+$\mathcal R_a(T,M)=O_M(T^{-2})$. By the iteration following
+Lemma~\ref{loc}, $F_a(T)=O(T^{-2})$. If there are no zeros
+the same argument works for every power.
+
+Let $p_0$ be the supremum of the decay exponents of $F_a$.
+The definition of $F_a$, \eqref{sign} and dyadic summation
+give all absolute moments of $g$ of orders $0<p<p_0$.
+Consider a group of zeros of common order $2e$.
+Their contribution to $\mathcal R_b$ is always $O_M(D^2 T^{-2e})$.
+For $2e\le p_0$, take a noninteger $2e-1/2<p<p_0$.
+In the finite case \eqref{moment} improves the exponent to
+\[
+  2e+2(p-2e)+1.
+\]
+For the spline case put $a_1=2(p-2e)+1$.
+In each dyadic band $R\le\la\lambda<2R$ the two bounds in
+Lemma~\ref{exception} give a contribution at most
+\begin{equation}\label{scale}
+ C D^2 T^{-2e}\min\left(
+   R^{1-2r}/T+R^{1/2-2r},\quad
+   T^{-a_1}R^{2r+1}
+ \right).
+\end{equation}
+Here we used $O(R)$ zeros per band for the second term.
+\newpage
+For $p<p_*$ put $R_0=T^{a_1/(4r+1/2)}\le T^{2/3}$.
+Use the second term up to $R_0$ and the first thereafter.
+Since $\sqrt{R_0}/T\le1$, the geometric sums give decay exponent
+\begin{equation}\label{rec}
+ \Phi_e(p)=2e+\frac{(2r-1/2)(2(p-2e)+1)}{4r+1/2}.
+\end{equation}
+The affine map has slope strictly between zero and one and
+fixed point $2e+(4r-1)/3\ge p_*$.
+
+Suppose $p_0<p_*$. Groups with $2e>p_0$ already give an
+exponent larger than $p_0$. For each remaining group, choose
+$p$ sufficiently close to $p_0$ from below.
+Equation \eqref{rec} gives a strict improvement over $p_0$,
+as does the finite case exponent when applicable. Since there
+are only finitely many groups, $\mathcal R_a$ has a common decay
+exponent greater than $p_0$. Iterating \eqref{locest} contradicts
+the definition of $p_0$. This proves the first statement.
+The same estimates for the exceptional term with the $D^2$
+factor retained give the second, choosing $p<p_*$ close enough
+to $p_*$ or arbitrarily large in the finite case.
+\end{proof}
+
+\paragraph{Consequences for a translated difference.}
+In the spline case take a large real $X$ and any fixed
+$0<\theta<1/(s+1)$. There exists a positive multiple $h$ of
+$H$ larger than twice the maximum absolute knot location with
+\[
+ h=O(X^{s/(s+1)}),\qquad
+ \sup_{\lambda\in\Lambda}|e^{ih\lambda}-1|
+                       \le C X^{-1/(s+1)} .
+\]
+Indeed first take a fixed large integer multiple annihilating
+all rational phases. Apply the simultaneous pigeonhole principle
+to the remaining $s$ angles after this multiplication, with
+$\ceil{X^{1/(s+1)}}$ subdivisions per coordinate. For $s=0$
+the fixed multiple alone works.
+\newpage
+For $T\ge X^{1-\eta}$ with $0<\eta<1/(s+1)-\theta$, the
+smallness assumptions hold with $D=C X^{-\theta}$.
+The final form of the iteration after Lemma~\ref{loc} gives
+for $b=a(\cdot+h)-a$ and any fixed $\delta>0$
+\begin{equation}\label{gain}
+ F_b(T)\le C_{q,\delta,\theta} X^{-2\theta} T^{-q}
+ \quad(T\ge\delta X,\ 0<q<p_*).
+\end{equation}
+The shift may depend on $X$. It is held fixed across all the
+scales $T$ used for that $X$.
+
+\section{From tail decay to frequency bands}
+In the finite case take $b=a$ and $\theta=0$, with
+\eqref{gain} understood as the first assertion of
+Lemma~\ref{boot}. In either case, suppose that
+\begin{equation}\label{enough}
+ q+2\theta>2r-1 .
+\end{equation}
+For any fixed $0<l<u<\infty$ we claim
+\begin{equation}\label{smallband}
+ \int_{l X<|\xi|<u X}k|\wh b|^2\dd\sigma=o(X^{1-2r}).
+\end{equation}
+
+To see this, take a smooth decreasing cutoff $\zeta$ on
+$[0,\infty)$ equal to one up to one and zero from two onwards.
+Use $\zeta(t/(\delta X))$ for $t\ge0$ and extend it by one on
+the negative half-line. The cut-off $b$ has squared norm
+$O(\delta X+h)$ as $b$ vanishes to the left of $-h$, where
+$h=0$ in the finite case. Its contribution to the integral in
+\eqref{smallband} is $O(X^{-2r}(\delta X+h))$ by Plancherel.
+For the rest use the dyadic pieces
+\[
+ b(t)\left(\zeta\big(t/(2T)\big)-\zeta(t/T)\right),
+ \qquad T=2^j\delta X,\quad j\ge0 .
+\]
+Each piece has squared Fourier norm with weight $k$ at most
+$C X^{-2\theta}T^{-q}$. Indeed use the regularized multiplier
+estimate at the end of Lemma~\ref{loc} with the smooth cutoff
+supported in $[1,4]$, then \eqref{gain} and Lemma~\ref{boot}
+for the exceptional term.
+\newpage
+The sum of the norms is $O_\delta(X^{-\theta-q/2})$.
+On the fixed band this sum represents the desired transform
+almost everywhere by distributional convergence off the isolated
+zeros. Thus the tail contribution is $o_\delta(X^{1-2r})$
+by \eqref{enough}. Taking $X$ to infinity and then $\delta$
+to zero proves \eqref{smallband}.
+
+\section{A uniform lower bound on a band}
+Normalize the modulated Gaussian averages by
+\[
+ r_X(t)=\frac{\int e^{-\xi^2/X^2}\cos(t\xi)\dd\cE}
+                   {\int e^{-\xi^2/X^2}\dd\sigma}
+       =\int e^{-X^2(u-t)^2/4}\dd E(u).
+\]
+We have $r_X(0)\to1$ by $E(\{0\})=1$, since $\nu$ lives on
+the zero set of $K$ and $K(0)>0$. Also
+\begin{equation}\label{mov}
+ r_X(t)\le e^{-X^2t^2/4}+C(|t|/X+1/X^2)
+\end{equation}
+by $E\le\delta_0+3|t|\dd t$. The functions $r_X$ are positive
+definite by definition.
+
+\begin{lem}\label{shift}
+Let $S_X$ consist of a bounded number of distinct nonzero
+elements of $H\Z$, all of size $o(X)$. Then
+\[
+ \limsup_{X\to\infty}\sum_{t\in S_X}|r_X(t)|\le1 .
+\]
+\end{lem}
+\begin{proof}
+Only the negative parts need to be estimated by \eqref{mov}.
+For integers $j\ge1$ let $A_j$ contain all sums
+$\sum_{t\in S_X} n_t t$ with $0\le n_t<j$ integral. Then
+$|A_j|\le j^M$, with $M$ a fixed bound on the cardinalities.
+For any fixed $\epsilon>0$ there exists a bounded $j$,
+possibly depending on $X$, such that
+$|A_{j+1}|\le(1+\epsilon)|A_j|$. Otherwise the growth from
+one through a sufficiently large fixed integer exceeds the
+polynomial bound.
+\newpage
+Every nonzero difference in $A_{j+1}$ has absolute value
+at least $H$ and is $o(X)$ uniformly. Thus the sum of the
+positive off-diagonal entries of the Gram matrix on $A_{j+1}$
+is $o(1)$. Each $t\in S_X$ occurs at least $|A_j|$
+times as a difference, using the pairs $(v+t,v)$ for $v\in A_j$.
+Nonnegativity of the sum of all matrix entries gives
+\[
+ |A_j|\sum_{t\in S_X}(-r_X(t))_+
+ \le |A_{j+1}|r_X(0)+o(1).
+\]
+Divide and let $\epsilon$ decrease to zero. This is the
+varying-location version of the atom estimate in \cite{N}.
+\end{proof}
+
+The Lean theorem \texttt{AtomMass.moving} in
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/UniformMass.lean}{\texttt{UniformMass.lean}}
+proves this step from positivity on the all-ones vector,
+$r_X(0)\to 1$ and the uniform upper bounds tending to zero on
+nonzero differences in every fixed-size box of sums.
+
+In Theorem~\ref{finite}, $r_X(0)\to1$ and the unit interval
+bound on $\cE$ imply that for some fixed small $l>0$ and
+large $u$ the band $lX<|\xi|<uX$ has mass at least $c_0 X$.
+Indeed the part of the Gaussian integral below $lX$ costs
+$O(lX+1)$ and the part above $uX$ is uniformly small relative
+to $X$ as $u\to\infty$. For large $X$ the band avoids all zeros.
+By \eqref{parts} and the lower estimate on $k$, this contradicts
+\eqref{smallband} with any $q>2r-1$. This proves
+Theorem~\ref{finite}.
+
+For Theorem~\ref{spline}, take the shift constructed for
+\eqref{gain} and put
+\[
+ W_X(\xi)=P(\xi)(1-\cos(h\xi)).
+\]
+Write $p_0>0$ for the mean of $P$. Every nonconstant Fourier
+coefficient of $P$ has absolute value strictly smaller than
+$p_0$, since $P$ is nonnegative and strictly positive on an
+interval. The three frequency supports in $W_X$ are disjoint
+by our lower bound on $h$. Thus the constant coefficient is
+$p_0$ and the absolute values of the other coefficients are
+bounded by a fixed $p_1<p_0$. Their frequency locations belong
+to $H\Z$, are $o(X)$ and have bounded cardinality.
+\newpage
+Apply Lemma~\ref{shift} to these locations. By evenness,
+\[
+ \liminf_{X\to\infty}
+ \frac{\int e^{-\xi^2/X^2} W_X(\xi)\dd\cE}
+      {\int e^{-\xi^2/X^2}\dd\sigma}
+ \ge p_0-p_1>0 .
+\]
+The functions $W_X$ are uniformly bounded and nonnegative, so
+the same removal of the low and high frequencies gives a band
+with $\int W_X\dd\cE\ge c_0 X$. But by \eqref{parts}
+and $P=\xi^{2r}k$,
+\[
+ \int_{lX<|\xi|<uX} W_X\dd\cE
+ =\int_{lX<|\xi|<uX}|\xi|^{2r}k|\wh b|^2\dd\sigma .
+\]
+This contradicts \eqref{smallband} whenever \eqref{enough}
+holds. Consequently $p_*+2/(s+1)\le2r-1$ by passage to the
+endpoints, exactly the restriction of Theorem~\ref{spline}.
+
+\paragraph{Scope.}
+The restriction is necessary. It does not prove existence
+when the inequality is reversed. The argument leaves open
+noncompact support and more irregular spectra. It also leaves
+open a closed form for the number $\kappa$. The analysis uses written proofs
+independent of numerical estimates for $\kappa$. Only the moving
+mass lemma has been formalized for this paper. The preprint is subject to
+independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/a2d6c576c0fb17ce1fa97e7eda74a8139fe1bd0d/Quadratic.pdf}{Companion preprint}, 2026.
+\bibitem{C} holy-liu. \emph{Zeros and sign changes for the fixed-surplus
+Golomb optimizer}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/2c07cd788ed7244a3f3fa9f89b1ba99084a6feb9/Contact.pdf}{Companion preprint}, 2026.
+\bibitem{O} holy-liu. \emph{Common zeros in the fixed-surplus Golomb
+variational problem}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/6b3e66f8d27be27b092649e0c444adcea8d79b38/Oscillation.pdf}{Companion preprint}, 2026.
+\bibitem{N} holy-liu. \emph{A common measure on the zeros of optimal
+Golomb densities}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/9cd2f726fff0b8030af32c909c51a786fc252360/Nonanalytic.pdf}{Companion preprint}, 2026.
+\end{thebibliography}
+\end{document}
