@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Optimizer](Contact.pdf) · [Latest bounds](Quadratic.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Common zeros](Oscillation.pdf) · [Latest bounds](Quadratic.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -58,6 +58,14 @@ See the [independent integer check](verify_bounds.py) and [output](bounds.log). 
 ### Necessary conditions for an optimizing density
 
 [Zeros and sign changes](Contact.pdf) ([LaTeX](Contact.tex)) gives the exact boundary identity $R(0)=1/4$ and locates two sign reversals of the residual. There is a **common zero of all optimizing densities** in $(1.39,3.39)$. For large $h$, a common zero lies within $h^{-1}+O(h^{-2})$ of $h$. In particular, no eventually positive or band-limited density works. The proof uses the same limiting end for every minimizing pair. The [additional integer tests](verify_switches.py) use [relaxed end rows](switches.json) and give [these bounds](switches.log). The analytic proof remains subject to review. No elementary closed form for $\kappa$ is known here.
+
+[Common zeros in the variational problem](Oscillation.pdf) ([LaTeX](Oscillation.tex)) strengthens both zero counts. In $(0,X)$ all optimizing densities share at least $X^3/20$ distinct zeros for sufficiently large $X$. In each interval of length $L$ on the positive half-line, all residuals share at least
+
+$
+\frac{8}{\pi^2}(L+\kappa/4)^2-\frac{11}{4}
+$
+
+distinct zeros. The residual count allows intervals of zeros. It also bounds the number of sign changes from below when a residual is real analytic. No entire density of order below three is optimal. The proof uses joint translation estimates, including a sharp choice of test density for the second estimate. These are written proofs.
 
 **Earlier work on the same question.** On 28 December 2026 Filip Majchrzak posted [Optimizing the multiplicity of a dense Golomb ruler, Theorem 1](https://doi.org/10.5281/zenodo.25709426). His preprint already gives the two-term asymptotic with remainder $o(\sqrt b)$, computability by finite semidefinite programs, and $1.54891<C<1.55162$ in the normalization $\kappa=2C$. The end decomposition and random correction on a separate interval also overlap. His paper additionally treats a prescribed limiting ratio of multiplicity to size. This reference came to our attention after the first three PDFs were posted. We make no priority claim for the two-term asymptotic or that construction. Here the quantitative remainder, smaller interval, analytic formulas and scope of formal verification should be assessed separately.
 

@@ -1,0 +1,471 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Common zeros for the fixed-surplus Golomb optimizer},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Common zeros for the Golomb optimizer}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Common zeros in the fixed-surplus\\[4pt] Golomb variational problem\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+The optimizing densities have at least cubically many common zeros
+on long initial intervals. Their residuals have at least quadratically
+many common zeros on every long interval. We give explicit bounds by
+testing a single sequence of profiles against several translates at
+once. The first bound rules out every entire optimizer of order below
+three. The second forces infinitely many changes of sign whenever
+the residual is real analytic. An exact translation identity also
+controls the second derivative of the residual.
+\end{abstract}
+
+\section{Two different zero sets}
+Let $D(b)$ be the minimum diameter of $g+b$ integer marks with at most
+$g$ pairs at each positive distance, minimized over $g\ge1$.
+We use the normalization $D(b)=4b-\kappa\sqrt b+o(\sqrt b)$,
+$c=\kappa/2$. See \cite{GO,M} for the problem and prior work.
+Here we only study the attained minimum from \cite{A}.
+
+Take an even continuous probability density $K$ with finite first
+absolute moment $\mu$ and nonnegative integrable Fourier transform
+$k(\xi)=\int e^{-is\xi}K(s)\dd s$. Use the notation
+\[
+ \dd\sigma=\dd\xi/(2\pi),\qquad
+ \Phi(s)=\sqrt k\,(\cos(s\xi),\sin(s\xi)).
+\]
+For $y=(y_1,y_2)\in L^2(\dd\sigma,\R^2)$ put
+\[
+ T(s)=\int_s^\infty K,\qquad g(s)=\langle y,\Phi(s)\rangle,\qquad
+ R(s)=T(s)-g(s).
+\]
+The variational formula is
+\begin{equation}\label{objective}
+ c=\min_{K,y}\left(K(0)+\mu+2\norm y_2^2+4\int_0^\infty|R|\right).
+\end{equation}
+Every minimizer has $K_0=K(0)=c/2$.
+\newpage
+Let $Z_K$ be the set of positive points where \emph{every} optimizing
+density vanishes. Similarly, $Z_R$ consists of the positive points
+where \emph{every} minimizing pair has residual zero.
+Counts refer to distinct points and may be infinite.
+
+\begin{thm}\label{zeros}
+The following bounds hold.
+\begin{enumerate}
+\item For $H\ge10$,
+\begin{equation}\label{local}
+ \#(Z_K\cap(H,H+6/5))\ \ge\ \frac{16}{87}(H-2)^2-1 .
+\end{equation}
+In particular
+$\displaystyle\liminf_{X\to\infty} X^{-3}\#(Z_K\cap(0,X))
+\ge 40/783>1/20$.
+\item In any open interval $I\subset(0,\infty)$ of length $L$,
+\begin{equation}\label{res}
+ \#(Z_R\cap I)\ \ge\ \frac{8}{\pi^2}(L+K_0)^2-\frac{11}4 .
+\end{equation}
+If a particular residual is real analytic, the bound holds for
+its sign changes in $I$, and each such change is at a common zero.
+\end{enumerate}
+\end{thm}
+
+\begin{cor}\label{entire}
+No optimizing $K$ is entire of order less than three. In fact
+$\int e^{|\xi|^{3/2}}k(\xi)\dd\sigma=\infty$.
+If $\int e^{a|\xi|}k(\xi)\dd\sigma<\infty$ for some $a>0$,
+then $K(t)=O(e^{-d t^2})$ for some $d>0$, $k$ is entire
+of order at most two, and $R$ has infinitely many sign changes.
+\end{cor}
+
+Unlike the existence of a zero within distance $O(1/H)$ proved in
+\cite{C}, the first assertion requires $\gg H^2$ distinct points
+in an interval of fixed length. We make no assumption of isolation,
+uniqueness of the optimizer or strict complementarity. In particular,
+an interval of vanishing residuals would give infinitely many zeros
+there without implying any change of sign.
+\newpage
+\section{What is available from the profiles}
+We specify all inputs from \cite[Sections 2--5]{C}. For a real
+compactly supported function $f$ write
+\[
+ C_f(u)=\int_{\R} f(t)f(t+u)\dd t,\qquad
+ G_f=\int_0^\infty f(t)\Phi(t)\dd t .
+\]
+There are bounded, compactly supported step functions $a_n,b_n$
+on the positive half-line, extended by zero on the left, and numbers
+$m_n\to\infty$, $t_n\to c$, such that $|a_n|\le1$ and
+\begin{align}
+ E_n&=2C_{a_n}+C_{b_n},\qquad F_n(v)=\int_0^v a_n,\notag\\
+ W_n(u)&=m_n(1-m_n|u|)_++|u|+2F_n(|u|)-E_n(u)\ge t_n.
+ \label{scores}
+\end{align}
+After passing to a subsequence $a_n$ converges weak-star to $a$
+in $L^\infty(0,\infty)$, with $|a|\le1$. Write $F(v)=\int_0^v a$
+and extend $a$ by zero on the left. Convergence of the prefixes is
+uniform on compact intervals. For \emph{every} minimizer we have
+\begin{align}
+ &G_{a_n}\to y,\quad \int_{\R}(W_n-t_n)K\to0,\quad
+ a(s)R(s)=|R(s)|\quad\text{a.e. on }(0,\infty),\label{gap}\\
+ &R(0)=g(0)=1/4,\qquad F(v)>-0.195\quad (v\ge0).\label{prefix}
+\end{align}
+Indeed, pairing \eqref{scores} with $K$ and completing a square
+gives \eqref{gap}. The boundary and prefix estimates
+\eqref{prefix} use the shift and convolution arguments in \cite{C}.
+We also use the numerical inequalities $1.54<c<1.55$ from \cite{Q}.
+
+Two continuous residuals cannot have opposite strict signs at the
+same point, since they would force opposite values of $a$ on a
+nonempty open interval. Outside $Z_R$, the open unions of the
+strictly positive and the strictly negative sets are therefore
+disjoint. On each component $a$ is a fixed sign almost everywhere,
+as follows by taking a countable subcover. This also proves that
+any sign change of a single residual forces a common zero.
+\newpage
+\section{Two translation estimates}
+For a nonnegative bounded probability density $f$ of compact support
+put $V_f=\int f^2$ and $B_f=\iint |s-t|f(s)f(t)\dd s\dd t$.
+Since $C_f$ is a probability density with maximum $V_f$ at zero,
+\eqref{scores} gives
+\begin{equation}\label{energy}
+ (C_f*E_n)(0)\le V_f+3B_f-t_n .
+\end{equation}
+The left side is $2\norm{a_n*f}_2^2+\norm{b_n*f}_2^2$ by Fubini.
+Weak-star convergence gives pointwise convergence of $a_n*f$.
+Hence Fatou's lemma implies
+\begin{equation}\label{box}
+ 2\norm{a*f}_2^2\le V_f+3B_f-c .
+\end{equation}
+
+For the uniform density on $[0,v]$, let $\psi_v=C_f$ be the
+triangular density $(v-|s|)_+/v^2$, and write $P_n=\psi_v*E_n$.
+This is a sum of autocorrelations. Thus $|P_n(h)|\le P_n(0)$
+and for any bounded measurable set $S$,
+\begin{equation}\label{bessel}
+ \left(\int_S P_n(h)\dd h\right)^2
+ \le P_n(0)\iint_{S\times S}P_n(h-h')\dd h\dd h'.
+\end{equation}
+For example, form the vector $(\sqrt2\,a_n*f,b_n*f)$ in two
+copies of $L^2(\R)$. Apply Cauchy--Schwarz to this vector and the
+integral of its translates by $h\in S$. Also, \eqref{scores}
+gives, uniformly in $h$ for fixed $v$,
+\begin{equation}\label{upper}
+ P_n(h)\le\psi_v(h)+3|h|+v-c+o(1),
+ \qquad P_n(0)\le 1/v+v-t_n.
+\end{equation}
+Here $B_f=v/3$ and convolution of $\psi_v$ with the diagonal
+tent converges uniformly to $\psi_v$.
+
+If $h>v$ and $[h-v,h+v]$ avoids $Z_K$, compactness gives a
+finite sum of optimizing densities bounded below there by a positive
+constant. Hence \eqref{gap} yields
+\begin{equation}\label{lower}
+ \lim_n P_n(h)=h+2(\psi_v*F)(h)-c>h-2
+\end{equation}
+by \eqref{prefix}. Only positive arguments of $F$ occur.
+\newpage
+\section{A cubic count for the densities}
+We first need a bound valid for any measurable $S$ of length $u$
+inside an interval of length $\ell$. Namely
+\begin{equation}\label{spread}
+ \iint_{S\times S}|s-t|\dd s\dd t\le
+ \frac{\ell u^2}2-\frac{u^3}6 .
+\end{equation}
+Translate to $[0,\ell]$ and set $p(t)=|S\cap[0,t]|$.
+By counting separating points the left side is
+$2\int_0^\ell p(u-p)$. The integrand equals
+$u^2/2-2(p-u/2)^2$. Since $0\le p'\le1$ almost everywhere,
+\[
+ \int_0^\ell 2(p-u/2)^2\ge\int_0^\ell 2(p-u/2)^2p'
+ =\int_0^u 2(z-u/2)^2\dd z=u^3/6 .
+\]
+This proves \eqref{spread}.
+
+Take $\ell=6/5$, $H\ge10$ and $v=(29/20)/(H-2)^2$. Let $S$ consist
+of centers $h$ with $[h-v,h+v]\subset(H,H+\ell)\setminus Z_K$.
+If there are $z<\infty$ common zeros inside this interval, then
+\begin{equation}\label{cover}
+ u=|S|\ge\ell-2v(z+1).
+\end{equation}
+Suppose $u\ge2/3$. In \eqref{bessel} take limits on the left by
+dominated convergence, using \eqref{lower} and $|P_n|\le P_n(0)$.
+On the right apply \eqref{upper}, \eqref{spread},
+$\iint_{S\times S}\psi_v(h-h')\dd h\dd h'\le u$ and $v<c$.
+Thus
+\[
+ (H-2)^2u^2\le\frac1v\left(u+(3\ell/2+v-c)u^2-u^3/2\right).
+\]
+But then
+\[
+ \frac{29}{20}\le\frac1u+\frac{3\ell}2+v-c-\frac u2
+ <\frac32+\frac95+\frac{29}{1280}-1.54-\frac13<\frac{29}{20}.
+\]
+So $u<2/3$. Substitution in \eqref{cover} proves \eqref{local}.
+Sum over disjoint successive intervals of length $6/5$, starting
+at $10$. The cubic coefficient is $(16/87)/(3\cdot6/5)=40/783$.
+\newpage
+\section{A quadratic count for the residuals}
+Suppose first that there are $z<\infty$ common residual zeros in
+$I$. Away from these points $a$ is locally a fixed sign almost
+everywhere. Let $f$ be supported in an interval of length $w$ and
+take the translates of the reflected support interval contained
+in $I$. Their centers form an interval $J$ of length $(L-w)_+$.
+
+For $s,t$ in the support, $a(h-s)a(h-t)=1$ for almost every $h\in J$
+except possibly when $h-s$ and $h-t$ straddle a zero. Each zero costs
+at most $|s-t|$ in length. Since the product is at least $-1$,
+integration and \eqref{box} yield
+\begin{equation}\label{run}
+ L-w-2zB_f\le\int_J(a*f)^2\le \frac12 V_f+\frac32 B_f-K_0 .
+\end{equation}
+The same argument works with any list of sign boundaries for $a$
+on $I$. In particular if one residual is real analytic then it is
+nontrivial by \eqref{prefix}. Its sign changes supply such a list.
+
+Now use the density $f(s)=(2r)^{-1}\cos(s/r)$ on
+$[-\pi r/2,\pi r/2]$, zero elsewhere. Then
+\[
+ w=\pi r,\qquad V_f=\pi/(8r),\qquad B_f=\pi r/4 .
+\]
+The last value follows by integrating $2P(1-P)$, where
+$P(s)=(1+\sin(s/r))/2$ is the distribution function on the support.
+Choose $r=\pi/(8(L+K_0))$. Rearranging \eqref{run} proves
+\eqref{res}.
+
+\paragraph{Choice of the density.}
+For any such probability density with distribution function $P$,
+Cauchy--Schwarz gives
+\[
+ V_f B_f=2\int f^2\int P(1-P)
+ \ \ge\ 2\left(\int_0^1\sqrt{u(1-u)}\dd u\right)^2
+ =\frac{\pi^2}{32}.
+\]
+The cosine attains equality. In \eqref{run}, optimizing the dilation
+of a fixed shape gives the leading coefficient $1/(4V_fB_f)$.
+Thus the choice is optimal for this particular estimate. We do not
+assert that the resulting count is sharp.
+\newpage
+\section{Consequences in the complex plane}
+Suppose first that $K$ is entire. The real zeros have even
+multiplicity since $K$ is nonnegative, and both signs of each
+positive zero occur. With multiplicity, the number $n(r)$ of
+complex zeros in the disk of radius $r$ satisfies
+$n(r)\ge r^3/5$ for all large $r$. Jensen's formula gives
+\[
+ \frac1{2\pi}\int_0^{2\pi}\log|K(re^{i\theta})|\dd\theta
+ =\log K(0)+\int_0^r n(t)\frac{\dd t}{t}
+ \ge r^3/15-O(1).
+\]
+One may take radii avoiding zeros. This proves the order assertion.
+If $M=\int e^{|\xi|^{3/2}}k\dd\sigma$ were finite, Fourier
+inversion would give an entire extension with
+\[
+ |K(x+iy)|\le M\exp(4|y|^3/27).
+\]
+Indeed $\sup_{u\ge0}(|y|u-u^{3/2})=4|y|^3/27$.
+Since the mean of $|\sin\theta|^3$ is $4/(3\pi)$, the coefficient
+on the upper side would be $16/(81\pi)<1/15$, a contradiction.
+
+\paragraph{A strip of analyticity.}
+Suppose $M_a=\int e^{a|\xi|}k\dd\sigma<\infty$ for $a>0$.
+Then $K$ is bounded by $M_a$ on $|\Im z|<a$.
+For positive $t$ map this strip to the disk by
+$z\mapsto\tanh(\pi(z-t)/(4a))$. Zeros in the real interval of
+length $6/5$ centered at $t$ go to modulus at most
+$\rho=\tanh(3\pi/(20a))<1$. By Jensen's formula on the disk
+and \eqref{local},
+\[
+ |K(t)|\le M_a\,\rho^{\,2((16/87)(t-3/5-2)^2-1)}
+ \quad(t\ge 10+3/5).
+\]
+This includes zeros at the center. Evenness gives Gaussian decay on
+both sides. Thus $k$ is entire of order at most two.
+Cauchy--Schwarz gives analyticity of $g$ on the half-width strip,
+and $T'=-K$. So $R$ is real analytic and the second assertion of
+Theorem~\ref{zeros} applies. This completes Corollary~\ref{entire}.
+\newpage
+\paragraph{Faster spectral tails.}
+More generally, if $\int e^{a|\xi|^p}k\dd\sigma<\infty$ for some
+$a>0$, $1<p\le3/2$, then for some $d>0$,
+\begin{equation}\label{decay}
+ K(t)=O\big(\exp(-d|t|^{2p})\big).
+\end{equation}
+Indeed, write $q=p/(p-1)\ge3$. Maximizing
+$|y|u-au^p$ for $u\ge0$ gives
+$|K(x+iy)|\le M\exp(C|y|^q)$.
+Take a disk centered at $t>0$ of radius
+$r=\epsilon t^{2/(q-1)}$ with fixed $0<\epsilon<1/2$.
+Apply \eqref{local} on disjoint intervals inside
+$[t-r/2,t+r/2]$. Once $t$ is sufficiently large there are
+at least $c_1 t^2 r$ zeros in the half-radius disk for an absolute
+$c_1>0$. Jensen's formula on that disk now gives
+\[
+ \log |K(t)|\le\log M+Cr^q-c_1 t^2r\log 2.
+\]
+Choose $\epsilon$ small and use $2q/(q-1)=2p$ to obtain
+\eqref{decay}. In particular $k$ is entire of order at most
+$2p/(2p-1)$ by the same maximization in the Fourier transform of $K$.
+
+\section{A translation identity for the residual}
+The following argument holds without analyticity. Use
+\[
+ B_h(\xi)=1-\cos(h\xi),\qquad
+ I_h=\int_0^h(h-s)K(s)\dd s=\int B_h\,k/\xi^2\dd\sigma
+ \quad(h>0).
+\]
+As usual take removable values at $\xi=0$. For $r\in\R$ write
+$r_-=\max(0,-r)$. Define
+\[
+ S_h=\int_0^\infty\sum_{\epsilon=\pm1}
+ \big(|R(s+\epsilon h)|-a(s)R(s+\epsilon h)\big)\dd s.
+\]
+All terms are integrable by \eqref{objective} and local boundedness.
+
+\begin{lem}\label{trans}
+For every minimizing pair,
+\begin{equation}\label{tr}
+ S_h+2\int_0^h R(s)_-\dd s
+ =2I_h-2\int B_h|y|^2\dd\sigma .
+\end{equation}
+\end{lem}
+\newpage
+\begin{proof}
+Let $\Delta_h f(s)=f(s+h)+f(s-h)-2f(s)$. On the positive half-line
+$T,g$ are integrable, since $T$ has integral $\mu/2$ and $g=T-R$.
+For compactly supported $a_n$ one can integrate
+$\Delta_h T$ and $\Delta_h g$ against $a_n$ by Fourier inversion.
+Indeed,
+\[
+ \Delta_h T(s)=2\int B_h\,k\,\sin(s\xi)/\xi\dd\sigma ,
+\]
+by integrating $T'=-K$. In the representation of $\Delta_h g$
+the vector $y$ is simply multiplied by $-2B_h$.
+Pairing with $a_n$, then using weak-star convergence and
+$G_{a_n}\to y$ gives
+\[
+ \int_0^\infty a\,\Delta_h R
+ =2\int B_h\left(\sqrt k\,y_2/\xi+|y|^2\right)\dd\sigma.
+\]
+Here $B_h/\xi$ is bounded for fixed $h$.
+Since $aR=|R|$,
+\[
+ S_h=\int_0^h (|R(-s)|-|R(s)|)\dd s
+       -\int_0^\infty a\,\Delta_h R .
+\]
+For $s\ge0$, $R(-s)>0$ by the bound $|g|\le\sqrt{K_0}\norm y_2<1/2$
+in \cite{Q}. Moreover
+\[
+ \int_0^h (R(-s)-R(s))\dd s
+ =2I_h+2\int B_h\sqrt k\,y_2/\xi\dd\sigma .
+\]
+Substitution gives \eqref{tr}.
+\end{proof}
+
+Put $A=\int\xi^2 k\dd\sigma=-K''(0)$, finite by \cite{Q}, and
+$B=\int\xi^2|y|^2\dd\sigma$.
+Divide \eqref{tr} by $h^2$ and use Fatou's lemma. We get
+\begin{equation}\label{der}
+ B+2\sum_{s>0:\,R(s)=0}|R'(s)|\le K_0 .
+\end{equation}
+For the sum, take disjoint small neighborhoods of finitely many
+simple zeros. At a simple zero $s$ the sign of $a$ almost everywhere
+on the two sides is prescribed. The two crossing intervals of length
+$h$ each contribute $h^2|R'(s)|+o(h^2)$ to $S_h$ by linearization.
+Now take the supremum over finite lists. No interchange with an
+infinite sum of zeros is needed.
+\newpage
+\section{The slope at zero}
+By \eqref{der}, $|\xi|^2\sqrt k\,|y|$ is integrable.
+In particular $R$ is twice continuously differentiable, and
+\begin{equation}\label{regularity}
+ |R'|\le K_0+\sqrt{K_0 B}\le 2K_0,\qquad
+ |R''|\le\sqrt{AK_0}+\sqrt{AB}\le 2\sqrt{AK_0}.
+\end{equation}
+Thus $R>0$ on $[0,0.16]$ by $R(0)=1/4$ and $K_0<0.775$.
+
+For $h>0$, pairing \eqref{scores} with $K(\cdot-h)$ gives
+\[
+ 0\le\lim_n\int_{\R}(W_n(u)-t_n)K(u-h)\dd u
+ = K(h)-K_0+2I_h+2\int_0^h(g(s)-g(-s))\dd s
+       +2\int B_h|y|^2\dd\sigma.
+\]
+To check this, subtract the integral at shift zero, which vanishes
+in the limit. The diagonal tends to $K(h)-K_0$ after subtraction.
+The derivative in $h$ of the convolution with $|u|$ is
+$2\int_0^h K$. The derivative for $F_n(|u|)$ is
+$\langle G_{a_n},\Phi(h)-\Phi(-h)\rangle$ by the odd extension
+of $a_n$ in the derivative. Both follow from the Lipschitz property
+by dominated convergence. The correlation term follows from
+\[
+ \int C_f(u)K(u-h)\dd u
+ =\int\cos(h\xi)|G_f(\xi)|^2\dd\sigma
+\]
+for $f=a_n,b_n$, since $G_{b_n}\to0$ by the same gap identity
+in \cite{C}. Divide by $h^2$ and let $h\downarrow0$. This yields
+\[
+ A/2\le K_0+2g'(0)+B.
+\]
+Combining with \eqref{der} gives the slope estimate
+\begin{equation}\label{slope}
+ -R'(0)=K_0+g'(0)\ \ge\ A/4+\sum_{s>0:\, R(s)=0}|R'(s)|.
+\end{equation}
+\newpage
+\paragraph{A numerical form of the estimate.}
+In fact $A\ge4K_0^3$. To see this, for $0<z\le\pi/2$ one has
+\[
+ \cos u\ge\cos z-\frac{\sin z}{2z}(u^2-z^2)\qquad (u\in\R).
+\]
+For $0<u\le\pi$ this follows from the decrease of $\sin u/u$,
+and for $u>\pi$ use $\sin u/u\le 1/\pi<\sin z/z$ in the
+derivative of the difference. Apply this inequality with $u=t\xi$
+and $z=t\sqrt{A/K_0}$, integrating against $k\dd\sigma$.
+The quadratic term cancels. Hence for $0\le t\le(\pi/2)\sqrt{K_0/A}$
+we have $K(t)\ge K_0\cos(t\sqrt{A/K_0})$. Integrating on this
+interval and its reflection gives $1\ge2K_0\sqrt{K_0/A}$.
+In particular \eqref{slope} implies $-R'(0)\ge K_0^3>0.45$.
+
+\paragraph{Scope.}
+The proofs are analytic, with no reliance on floating-point
+optimization. The only numerical inputs here are the coarse
+bounds stated in Section 2 and the prefix estimate in \cite{C}.
+The zero counts impose necessary conditions on candidate formulas.
+They do not determine an optimizer or give a closed form for
+$\kappa$. This research preprint awaits independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/a2d6c576c0fb17ce1fa97e7eda74a8139fe1bd0d/Quadratic.pdf}{Companion preprint}, 2026.
+\bibitem{C} holy-liu. \emph{Zeros and sign changes for the fixed-surplus
+Golomb optimizer}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/2c07cd788ed7244a3f3fa9f89b1ba99084a6feb9/Contact.pdf}{Companion preprint}, 2026.
+\end{thebibliography}
+\end{document}
