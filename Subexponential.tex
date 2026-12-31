@@ -1,0 +1,487 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An exact subexponential algorithm for fixed-surplus Golomb rulers},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Fixed-surplus Golomb rulers in subexponential time}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries An exact subexponential algorithm\\[4pt] for fixed-surplus Golomb rulers\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+For a fixed positive integer $b$, minimize the diameter of $g+b$ integer
+marks over positive $g$, subject to at most $g$ pairs at every positive
+distance. We give an exact counting formula evaluable in $2^{o(b)}$
+deterministic bit operations. It also yields an optimal ruler. Short
+distances restrict how many constraints can fail at each larger scale.
+We exploit these restrictions by inclusion-exclusion in decreasing
+order of scale. The graphs in the resulting counts admit orderings
+of sublinear bandwidth, constructed using simultaneous approximation
+and independent digits. The proof uses no asymptotic expansion of the
+optimal diameter.
+\end{abstract}
+
+\section{Result}
+Let $r_A(d)=\#\{i\in A:i+d\in A\}$ for a finite set $A\subset\Z$.
+Write $G(g,a)$ for the least diameter of $a$ marks with $r_A(d)\le g$
+for all $d\ge1$. Problem 1 in Section 7 of Gupta and O'Bryant \cite{GO}
+asks for $D(b)=\min_{g\ge1}G(g,g+b)$.
+
+\begin{thm}\label{main}
+For every positive integer $b$, formula \eqref{minimum} with
+\eqref{count} computes $D(b)$ exactly. For $b\to\infty$ the minimum
+and an attaining pair $(g,A)$ can be found deterministically in
+\[
+ \boxed{\quad 2^{O(b/\sqrt{\lgstar b})}\quad}
+\]
+bit operations. A variant uses polynomial space and $2^{o(b)}$ time.
+\end{thm}
+
+Here $\lgstar x$ is the number of iterated binary logarithms needed
+to reach a value at most one. The parameter is the \emph{value} of $b$.
+The improvement over exponential time grows extremely slowly.
+The theorem gives neither a polynomial running time nor a simple
+closed form for the integer sequence.
+
+\newpage
+\paragraph{Context.}
+Majchrzak \cite{FM} obtained the two-term asymptotic
+$4b-2C\sqrt b+o(\sqrt b)$ and the optimality to that order
+of $g=b$. An earlier note in this repository \cite{D} gives
+analytic expressions and bounds for the coefficient. Its finite
+criterion uses high-dimensional volumes whose evaluation cost is
+uncontrolled. The argument below works directly with zero-one marks.
+It does not assume $g=b$ or the correctness of any of these asymptotics.
+
+\paragraph{Structure of the argument.}
+At a candidate number $n$ of sites we count sets $A\subseteq
+\{0,\ldots,n-1\}$ with
+\[
+ |A|>b,\qquad |A|-r_A(d)\ge b\quad(1\le d<n).
+\]
+Write $Z(n,b)$ for their number. Arbitrary specified bits can also be
+pinned. To avoid testing all bits at once we expand only selected
+distance constraints. Two properties matter for each resulting count.
+The number of distances must be $o(n/\log n)$, so their pair counts
+are cheap to store. Also, for each fixed $\eta>0$ there must be only
+boundedly many distances above $\eta n$. Section~\ref{layout}
+turns this second property into a narrow ordering, even if the total
+number of distances goes to infinity.
+
+\section{A finite search interval}\label{cut}
+Put $x_i=2\ind_A(i)-1$ on the $n$ sites and zero elsewhere. For
+$1\le d<n$, define
+\[
+ C(d)=\sum_{i\in\Z}x_ix_{i+d},\qquad
+ E(d)=\sum_{i=0}^{d-1}x_i+\sum_{i=n-d}^{n-1}x_i .
+\]
+The two sums count their overlap twice. Expanding gives
+\begin{equation}\label{identity}
+ 4(|A|-r_A(d))= n+d+E(d)-C(d).
+\end{equation}
+Call a distance \emph{good} if the left side is at least $4b$,
+and \emph{bad} otherwise. In particular a good distance satisfies
+\begin{equation}\label{short}
+ C(d)\le 3d+\Delta,\qquad \Delta=\max(n-4b,0).
+\end{equation}
+
+Define $R(n)=\ceil{\sqrt{2n\ceil{\log_2(4n)}}}$.
+For $b\ge2$ let $U(b)$ be the first $n\ge4b$ with
+$n-4b\ge3R(n)$. Take $U(1)=2$.
+Then $U(b)=4b+O(\sqrt{b\log b})$, by testing an integer
+$4b+\ceil{K\sqrt{b\log b}}$ with sufficiently large fixed $K$.
+
+\newpage
+\begin{lem}\label{exist}
+There is a feasible set at $n=U(b)$. Consequently
+\begin{equation}\label{minimum}
+ \boxed{\displaystyle D(b)=\sum_{n=1}^{U(b)-1}\ind_{\{Z(n,b)=0\}}.}
+\end{equation}
+\end{lem}
+\begin{proof}
+For $b=1$ take two consecutive marks. Otherwise choose independent
+uniform signs. For each fixed $d$, the $n-d$ edge products in $C(d)$
+are independent uniform signs. The edges form disjoint paths on the
+residue classes modulo $d$. The first sign of each path together with
+all edge products determines the word bijectively.
+
+For a sum of at most $n$ independent signs the upper and lower
+one-sided tails at $t>0$ are each at most $\exp(-t^2/(2n))$,
+by $\cosh u\le\exp(u^2/2)$ and Markov's inequality. At $R(n)$
+this is at most $1/(4n)$. A union bound for $C(d)$ from above
+and the two end sums separately from below works over all $d$.
+For some outcome $C(d)-E(d)\le3R(n)$ simultaneously. At $U(b)$
+equation \eqref{identity} gives all good distances. As $b\ge2$,
+the set has at least $b$ marks and some pair, hence at least $b+1$ marks.
+
+Translating a ruler into the sites shows that $Z(n,b)>0$ precisely
+when $D(b)\le n-1$, taking $g=|A|-b$ in the reverse direction.
+The rejected site counts form an initial interval of length $D(b)$.
+\end{proof}
+
+Throughout the counting algorithm we use $1\le n\le U(b)$. Uniformly
+in this range
+\begin{equation}\label{delta}
+ \Delta=O(\sqrt{n\log(2n)}).
+\end{equation}
+For $n<U(b)$ this follows directly from the definition.
+At $n=U(b)$ use the test at $n-1$ and monotonicity of $R$,
+so that $\Delta\le 3R(n)+1$.
+
+\section{How many distances can fail?}\label{pack}
+Set
+\begin{align*}
+ h&=\ceil{\sqrt n},\qquad
+ L=h+\ceil{\sqrt{n\big(\ceil{n/h}+3h+\Delta\big)}},\\
+ D_0&=\max\big\{h,\ 4L+2\Delta,\ \ceil{\sqrt{16n\Delta}}\big\}.
+\end{align*}
+In particular $D_0=O(n^{3/4}\log^{1/4}(2n))$ and
+$D_0\ge n^{3/4}$. If $D_0\ge n$ we keep all constraints directly.
+
+\newpage
+\begin{lem}\label{packlem}
+Suppose $D_0\le D<n$ and all distances below $D$ are good.
+In the band $D\le d<\min(2D,n)$ the number of bad distances is at most
+\[
+ K(D)=\ceil{D/W}\floor{8n^2/D^2}\le 392(n/D)^3,
+ \qquad W=1+\floor{D^2/(48n)} .
+\]
+\end{lem}
+\begin{proof}
+Write $T$ for a unit translation on $\ell^2(\Z)$. Put
+$y=h^{-1}\sum_{i=0}^{h-1}T^i x$. By \eqref{short},
+\[
+ \|y\|_2^2=\frac nh+\frac2{h^2}
+    \sum_{i=1}^{h-1}(h-i)C(i)\le\frac nh+3h+\Delta.
+\]
+The sum of $y$ on any interval of at most $n$ sites is bounded
+in absolute value by $\sqrt n\|y\|_2$. Shifting the interval by
+$i$ changes the sum of $x$ by at most $2i$. Averaging this error
+costs $h-1$, so each end sum of $x$ is at least $-L$.
+Every bad $d$ in the band must therefore satisfy
+\begin{equation}\label{large}
+ C(d)>d+E(d)+n-4b\ge D-2L-\Delta\ge D/2 .
+\end{equation}
+
+Partition the band into intervals of $W$ consecutive integers, the last
+possibly shorter. In one interval let $d_1,\ldots,d_k$ be all its bad
+distances. For $i\ne j$ their difference in absolute value is
+positive and at most $W-1<D$. This is a \emph{good} distance. Thus
+\[
+ \langle T^{d_i}x,T^{d_j}x\rangle
+ \le 3(W-1)+\Delta \le D^2/(8n).
+\]
+The diagonal terms equal $n$. For $k>0$, \eqref{large} and
+Cauchy--Schwarz now give
+\[
+ (kD/2)^2 < \left\langle x,\sum_{i=1}^k T^{d_i}x\right\rangle^2
+ \le n\left\|\sum_{i=1}^k T^{d_i}x\right\|_2^2
+ \le kn^2+k^2D^2/8 .
+\]
+It follows that $k\le8n^2/D^2$. The number of intervals is at most
+$\ceil{D/W}\le 48n/D+1\le49n/D$.
+\end{proof}
+
+\newpage
+\section{The exact count}\label{formula}
+Fix $a>b$ marks, $g=a-b$. For $n\ge2$, distance one gives
+$r_A(1)\ge 2a-n-1$ by counting runs. We can restrict to
+$a\le a_*=\min(n,n+1-b)$. This also holds trivially for $n=1$.
+All distances at least $n-g$ are automatically good, since $r_A(d)\le n-d$
+for $1\le d<n$.
+
+Let $P=[1,\min(D_0,n-g))\cap\Z$. For each $D=2^jD_0<n-g$,
+$j\ge0$, form
+\[
+ I_D=[D,\min(2D,n-g))\cap\Z,\qquad
+ k_D=\min\left\{|I_D|,K(D),
+    \left\lfloor\frac{\binom a2}{g+1}\right\rfloor\right\}.
+\]
+The last bound counts disjoint classes of pairs of marks, at least
+$g+1$ pairs per bad distance. Write $\mathcal S_a$ for the collection
+of sets $S=\bigcup_D S_D$ where $S_D\subseteq I_D$ and $|S_D|\le k_D$.
+Use the singleton collection $\{\varnothing\}$ when there is no band.
+Let $T_a(P,S)$ count words of weight $a$ with all distances
+in $P$ good and all distances in $S$ bad, ignoring every other distance.
+Then
+\begin{equation}\label{count}
+ \boxed{\displaystyle Z(n,b)=
+ \sum_{a=b+1}^{a_*}\ \sum_{S\in\mathcal S_a}(-1)^{|S|}T_a(P,S).}
+\end{equation}
+
+\begin{proof}
+Expand the largest band first. Keep the condition that \emph{all}
+smaller distances are good. For each word satisfying that condition,
+its bad set $B$ in this band has size at most $k_D$ by
+Lemma~\ref{packlem} and the pair count. Thus
+\[
+ \sum_{\substack{S_D\subseteq I_D\\ |S_D|\le k_D}}
+ (-1)^{|S_D|}\ind_{\{S_D\subseteq B\}}
+ =\sum_{S_D\subseteq B}(-1)^{|S_D|}=\ind_{\{B=\varnothing\}} .
+\]
+In each term, impose the selected bad distances as additional
+conditions. Apply the same argument to the next smaller band, still
+requiring all distances below that band to be good. Induction gives
+\eqref{count}. The extra conditions, including any pinned bits, do not
+affect the identity. The proof does not apply the packing bound directly
+to words in a terminal count, which can fail smaller tests.
+\end{proof}
+
+\newpage
+\section{Ordering a sparse set of distances}\label{layout}
+
+The graph of a term has the $n$ sites as vertices. Two sites are
+adjacent if their absolute difference belongs to $F=P\cup S$.
+Write $r=|F|$. The geometric series of the $K(D)$ gives
+\begin{equation}\label{numlags}
+ r\le D_0+448(n/D_0)^3=O(n^{3/4}\log^{1/4}(2n)).
+\end{equation}
+In addition, for every $0<\eta\le1$,
+\begin{equation}\label{thin}
+ \#(F\cap [\eta n,n))\le C\eta^{-5}
+\end{equation}
+with an absolute constant $C$. Indeed, only bands with $D>\eta n/2$
+can contribute there, for a total of at most $3584\eta^{-3}$.
+If $P$ contributes, then $\eta n<D_0=O(n^{4/5})$, so the crude
+bound $n=O(\eta^{-5})$ suffices. These estimates are uniform over terms.
+
+The bandwidth of an ordering is the greatest separation of the ranks of
+adjacent vertices, or zero for an edgeless graph.
+
+\begin{lem}\label{bandwidth}
+For any family of distance sets obeying \eqref{thin}, an ordering of
+bandwidth $O(n/\sqrt{\lgstar n})$ can be found deterministically in
+polynomial time.
+\end{lem}
+\begin{proof}
+We construct an ordering at a chosen integer depth $m\ge1$.
+Put $Q=8m$, $A=m^2$. Start with $q_1=1$.
+Having chosen $q_{i-1}$, take the first positive multiple $q_i$ of
+$Qq_{i-1}$ for which
+\begin{equation}\label{freq}
+ \dist{q_i d/n}\le 1/A
+ \quad\text{for every }d\in F\text{ with }A q_{i-1}d>n .
+\end{equation}
+The notation $\dist{t}$ denotes the distance to the nearest integer.
+Stop this trial if $Qq_i>n$, including at $i=1$.
+
+If the trial reaches $q_m$, sort sites $v$ by the key
+\[
+ H(v/n),\qquad H(t)=\sum_{i=1}^m\dist{q_i t},
+\]
+breaking ties arbitrarily. Integer keys $nH(v/n)$ suffice.
+
+\newpage
+\paragraph{An edge changes at most one summand substantially.}
+For a fixed $d\in F$, consider the first $i$ with $Aq_i d>n$,
+if any. Earlier summands change by at most $1/A$ under translation
+by $d/n$. The same holds for every later one by \eqref{freq},
+since the frequencies increase. One summand may change by $1/2$.
+The key difference is therefore at most
+$1/2+(m-1)/m^2\le1$.
+
+\paragraph{How many sites can have nearby keys?}
+Use the partition of $[0,1)$ into $B=Qq_m\le n$ half-open equal
+intervals. On each such cell the digits
+\[
+ d_i(t)=\floor{Q\{q_i t\}},\qquad \{u\}=u-\floor{u},
+\]
+are constant. On a uniformly chosen cell they are independent uniform
+integers from $0$ to $Q-1$. Indeed each partition into $Qq_i$ intervals
+refines the preceding one. Within a preceding cell the new digit runs
+through complete cycles since $Qq_{i-1}$ divides $q_i$.
+
+The number $\min(d_i,Q-1-d_i)/Q$ differs from $\dist{q_i t}$ by at
+most $1/Q$. These folded digits before division are independent and
+uniform on $\{0,\ldots,Q/2-1\}$. Split each into a uniform remainder
+modulo $Q/4$ and an independent fair bit times $Q/4$.
+Given all remainders, the sum of the folded digits divided by $Q$
+has the law of a translate of $\tfrac14\operatorname{Bin}(m,1/2)$.
+
+If a cell meets a key interval of length one, this digit sum lies
+in a fixed interval of length at most $1+2m/Q=5/4$.
+At most six binomial atoms fit there. The fraction of such cells is
+at most
+\[
+ 6\cdot 2^{-m}\binom{m}{\floor{m/2}}=O(m^{-1/2})
+\]
+by the central binomial estimate. Each cell contains at most
+$n/B+1$ samples $v/n$. Hence $O(n/\sqrt m)$ sites have keys in any
+interval of length one, including ties. This bounds the bandwidth.
+
+\paragraph{Attainable depth.}
+Let $s$ be the number of simultaneous tests in \eqref{freq}.
+By \eqref{thin}, $s\le C(Aq_{i-1})^5$. Subdivide the $s$-dimensional
+unit cube into $A^s$ equal boxes. Among multiples numbered $0$ through
+$A^s$ of the vector $(Qq_{i-1}d/n)_d$ modulo one, two are in the same
+box. Taking their difference shows that the untruncated search has
+\[
+ q_i\le Qq_{i-1} A^{C(Aq_{i-1})^5}.
+\]
+
+\newpage
+Choose an absolute $C_0$ sufficiently large and put
+$z_i=\max\{C_0,8m,q_i\}$. The bound just proved gives
+$z_i\le 2^{2^{z_{i-1}}}$, since its binary logarithm is bounded by
+a fixed polynomial in $z_{i-1}$. Also $Qq_m\le z_m^2\le 2^{z_m}$.
+Consequently
+\[
+ \lgstar(Qq_m)\le 1+2(m-1)+\lgstar(\max(C_0,8m)).
+\]
+Taking $m=\floor{\lgstar n/4}$ makes the right side strictly less
+than $\lgstar n$ for all sufficiently large $n$. Thus this trial
+succeeds. There is no need to know $C$ or $C_0$. Try all depths
+through $\ceil{\log_2 n}$ with the stopping rule above, and keep
+the best bandwidth found, including the ordinary site order.
+Each search, sort and bandwidth check uses polynomially many
+operations on integers of polynomial bit length.
+\end{proof}
+
+\section{Evaluating a term and bounding the cost}\label{time}
+Let $w$ be the bandwidth obtained for $F$.
+Scan the bits in that order. A state consists of
+\begin{itemize}
+ \item the last $w$ bits, padded on the left by zeros when necessary,
+ \item the number of marks seen, and
+ \item the $r$ counts of marked pairs already completed, each capped
+       at $g+1$.
+\end{itemize}
+Start with the zero state of multiplicity one. Try each permitted bit,
+adding one to the weight if it is set. For a set bit, look at the
+already processed neighbors. Each marked one increments the counter
+for its distance. These neighbors are all in the recorded suffix.
+Shift in the bit, forgetting positions older than $w$.
+Add multiplicities for equal states. At the end require weight $a$,
+counters at most $g$ on $P$ and exactly $g+1$ on $S$.
+This gives $T_a(P,S)$ by induction, since each edge is tested once
+when its second endpoint is processed.
+
+There are at most $2^w(n+2)^{r+1}$ states per layer. Transition lists
+can be sorted and merged deterministically. Multiplicities use $O(n)$
+bits. The number of possible $S$ for fixed $a$ is at most
+$(n+1)^{O((n/D_0)^3+1)}$, by encoding their sorted members and padding.
+They can be generated successively by choosing subsets in each band.
+Even absolute sums of the terms have $O(n)$ bits by \eqref{numlags}.
+
+\newpage
+Thus the bit cost per $n$ is at most
+\[
+ 2^{O\left(n/\sqrt{\lgstar n}
+              + n^{3/4}\log^{5/4}(2n)\right)}
+     =2^{O(n/\sqrt{\lgstar n})}
+\]
+as $n\to\infty$. Summing over $n\le U(b)=O(b)$ preserves the
+claimed bound. For instance, split at $\sqrt b$. For smaller $n$
+the crude exponential bound suffices, and above it $\lgstar n$
+is at least $\lgstar b-O(1)$.
+At the first successful site count, choose a successful weight $a$.
+Fix bits one at a time, trying zero first and testing whether any
+completion exists. Pinned bits merely restrict transitions and do
+not change any argument. This constructs a witness using polynomially
+many additional calls. Its diameter must be the minimum and its
+multiplicity is $a-b$.
+
+\paragraph{Polynomial space.}
+An alternative evaluation first enumerates all target vectors of
+exact pair counts satisfying the prescribed tests, together with
+the target weight. Use the same ordering. For a subinterval of
+the order, count internal edges and edges from the subinterval
+to previously fixed separator vertices. Count only the weights
+of its own vertices.
+
+For size greater than $\max(w,1)$ remove $w$ consecutive vertices
+from the middle, leaving sides differing in size by at most one.
+There are no edges directly between the two sides. Enumerate bits
+on this separator, paying for their weight, their internal edges
+and their edges to earlier separators. Split each remaining target
+between the two sides in all possible ways. Recurse with the new
+separator included among the fixed ancestors, multiply the two
+counts and sum. The base case is direct enumeration.
+This procedure also works for $w=0$, when the empty separator
+just bisects the interval.
+
+Set $B_0=\max(w,1)+(r+1)\ceil{\log_2(n+2)}$. The branching factor
+including both children and the cost at a node are $2^{O(B_0)}$.
+The depth is $O(\log(2+n/(w+1)))$. Including the root
+target choices, the binary logarithm of the work per term is
+\[
+ O\left((w+1)\log(2+n/(w+1))+(r+1)\log^2(n+2)\right)=o(n)
+\]
+by $w=o(n)$ and \eqref{numlags}. A depth-first evaluation uses
+polynomially many bits. This completes the proof of Theorem~\ref{main}.
+
+\newpage
+\section{Reproduction and scope}
+The reference implementation \texttt{subexp.py} uses integer arithmetic.
+It computes the ceilings in Section~\ref{cut} by bit lengths and
+integer square roots. The functions \texttt{bands}, \texttt{frequencies}
+and \texttt{layout} implement the truncation, the bounded simultaneous
+approximation search and the bandwidth comparison. The functions
+\texttt{table} and \texttt{divide} implement the two counts in
+Section~\ref{time}. The first uses a dictionary for merging states.
+Even a quadratic cost in the number of states leaves the displayed
+exponent bound unchanged.
+
+For a minimum one can require both endpoints to be present, since a
+solution with an unused endpoint also fits on fewer sites.
+The routine \texttt{minimum} takes this shortcut. The unrestricted
+count \texttt{count} imposes no endpoint condition.
+
+\paragraph{Small checks.}
+The accompanying \texttt{check\_subexp.py} compares counts to direct
+enumeration, including tests with fixed bits and orderings unrelated
+to the natural order. For small $n$ the threshold can exceed $n$.
+To exercise the inclusion-exclusion code, some tests start the bands
+earlier, keeping the full band size and pair-budget caps below $D_0$.
+The packing cap is applied only from $D_0$ onwards.
+The test script also checks a synthetic instance of the digit
+construction and an arithmetic example where the packing bound
+is smaller than the band. It does not enumerate those large rulers.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Surplus $b$ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Computed $D(b)$ & 1 & 3 & 6 & 9 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Limits.}
+This is a mathematical proof with executable checks, pending
+independent review. It is not an end-to-end Lean proof.
+The asymptotic saving need not make this code competitive with
+direct bit-mask search for accessible sizes. Whether $D(b)$ is
+computable in time polynomial in $b$ remains open here.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{FM} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{D} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

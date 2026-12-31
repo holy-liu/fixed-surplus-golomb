@@ -1,12 +1,34 @@
-# Analytic formulas for the fixed-surplus Golomb constant
+# Fixed-surplus Golomb rulers
 
-[New paper, 15 pages](Dual.pdf) · [LaTeX](Dual.tex) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py) · [Companion paper](Limit.pdf)
+[Exact algorithm](Subexponential.pdf) · [Python](subexp.py) · [Analytic formulas](Dual.pdf) · [Integral series in Lean](Series.lean) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
-## Main result
+## An exact subexponential algorithm
 
-The new paper gives the expansion
+The [algorithm paper](Subexponential.pdf) ([LaTeX](Subexponential.tex)) gives an exact count and recovers both the minimum and a witness. Its deterministic bit bound in the **numerical parameter** $b$ is
+
+$$
+2^{O(b/\sqrt{\log^* b})}=2^{o(b)}.
+$$
+
+A second implementation uses polynomial space and subexponential time. The saving can be extremely slow to appear. This does not give a polynomial algorithm in $b$.
+
+1. If all smaller distances pass, few distances can fail in a band. The proof bounds endpoint sums, then packs translates of the sign word.
+2. Expand inclusion-exclusion from the largest band down. Each selected family has few long distances at every fixed fractional scale.
+3. Order the sites using simultaneous approximation and folded digits. Every edge in a term then spans a sublinear number of positions. Count marked pairs by a dynamic program or by recursive separation.
+
+The proof is independent of the asymptotic analysis. It is a research preprint pending independent review. [Direct tests](check_subexp.py) ([output](subexp.log)) exercise both counting procedures and the orderings. The time bound has a written proof and has not been verified end to end in Lean.
+
+~~~sh
+python check_subexp.py
+python subexp.py 4
+python -c "from subexp import minimum, divide; print(minimum(2, engine=divide))"
+~~~
+
+## Analytic formulas and bounds
+
+The [analytic paper](Dual.pdf) ([LaTeX](Dual.tex)) gives the expansion
 
 $$
 D(b)=4b-\kappa\sqrt b+O\left(b^{3/7}\sqrt{\log b}\right),
@@ -15,11 +37,13 @@ $$
 
 The numerical bounds follow from explicit integer lists and the mathematical reductions in the two papers. The proofs are preprints developed with OpenAI Codex, pending independent review.
 
+**Earlier work on the same question.** On 28 December 2026 Filip Majchrzak posted [Optimizing the multiplicity of a dense Golomb ruler, Theorem 1](https://doi.org/10.5281/zenodo.25709426). His preprint already gives the two-term asymptotic with remainder $o(\sqrt b)$, computability by finite semidefinite programs, and $1.54891<C<1.55162$ in the normalization $\kappa=2C$. The end decomposition and random correction on a separate interval also overlap. His paper additionally treats a prescribed limiting ratio of multiplicity to size. This reference came to our attention after the first three PDFs were posted. We make no priority claim for the two-term asymptotic or that construction. Here the quantitative remainder, smaller interval, analytic formulas and scope of formal verification should be assessed separately.
+
 **Two expressions for the constant.** Section 3 gives an absolutely convergent series of elementary integrals. Stopping at $2Z_{2^k}$ gives a lower approximation with error at most $14/2^k$. The dimension grows rapidly. Sections 4 and 5 give a Fourier minimization principle in which the minimum is attained. An optimizing density satisfies $K(0)=\kappa/4$ in the first normalization. An elementary closed form is still unknown here.
 
 **Sharper remainder.** Section 6 uses scalar spectral factorization to compress the auxiliary vectors to one. This controls their space cost as the grid is refined. The argument uses the finite profile construction and estimates in [the companion paper](Limit.pdf).
 
-**Exact finite formula.** Section 8 defines a quartic on two real coordinates per site. A ruler of diameter at most $s$ exists exactly when the strict sublevel set has positive volume. There are also a rational polynomial moment test and a signed integral counting feasible sets. The expressions have polynomial description length and avoid listing candidate sets. Exact integration may still cost exponential time. No subexponential algorithm is claimed.
+**Volume criterion.** Section 8 defines a quartic on two real coordinates per site. A ruler of diameter at most $s$ exists exactly when the strict sublevel set has positive volume. There are also a rational polynomial moment test and a signed integral counting feasible sets. Exact integration may still cost exponential time. The algorithm above avoids high-dimensional integration.
 
 ## What Lean checks
 
