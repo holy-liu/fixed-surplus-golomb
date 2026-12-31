@@ -1,0 +1,7 @@
+'Adaptive.union_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.accept_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.value_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.scan_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.minimumDP_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.natural_good' depends on axioms: [propext, Classical.choice, Quot.sound]

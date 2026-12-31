@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A pruned recurrence for exact fixed-surplus Golomb diameters},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small A pruned recurrence for Golomb diameters}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A pruned recurrence for exact\\[4pt] fixed-surplus Golomb diameters\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+We give an exact integer recurrence for the minimum diameter with
+a fixed surplus of marks over the allowed distance multiplicity.
+Its only pruning rule tests whether a smaller count vanishes.
+The program needs no bounds on the number of failing distances.
+A separate argument proves deterministic running time
+$2^{O(b/\sqrt{\lgstar b})}$ in the numerical surplus $b$.
+The complete recurrence, including evaluation by a dynamic
+program and the choice of site order, has a Lean correctness proof.
+The time estimate is a written proof.
+\end{abstract}
+
+\section{The formula}
+For $b\ge1$ let $D(b)$ be the smallest diameter of $g+b$ distinct
+integer marks, minimizing over positive integers $g$, subject to at
+most $g$ pairs at each positive distance. This is the finite question
+in \cite[Section 7, Problem 1]{GO}. The present note simplifies the
+algorithm of \cite{S}, which used truncated inclusion-exclusion in
+dyadic bands. We use those bands only to analyze the running time.
+
+Use $N=n+1$ sites $0,\ldots,n$. For a subset $A$ put
+\[
+ r_A(d)=\#\{i\in A:i+d\in A\},\quad
+ V(A)=\{d\in\{1,\ldots,n\}: |A|<r_A(d)+b\}.
+\]
+Let $\mathcal W$ be the words with $|A|>b$. For a set of distances
+$S$ define a terminal count $T(S)=\#\{A\in\mathcal W:S\subseteq V(A)\}$.
+In this count all other distances are ignored. Write
+\begin{align*}
+ C(0,S)&=T(S),\\
+ C(d,S)&=\begin{cases}
+ 0 &\text{if }z=0,\\
+ z-C(d-1,S\cup\{d\}) &\text{if }z>0,
+ \end{cases}\qquad z=C(d-1,S),\quad d>0 .
+\end{align*}
+Compute $z$ once. In the zero case skip the second call entirely.
+\newpage
+\begin{thm}\label{minimal}
+With the dependence on $b,n$ in $C_{b,n}$ made explicit,
+\begin{equation}\label{formula}
+ \boxed{D(b)=\min\{0\le n\le b^2:C_{b,n}(n,\varnothing)>0\}.}
+\end{equation}
+Evaluate in order of increasing $n$, stopping at the first success.
+With the terminal evaluation and order below, deterministic bit cost
+is $2^{O(b/\sqrt{\lgstar b})}=2^{o(b)}$. The same bound permits
+recovery of a witness. Here $\lgstar$ uses iterated base-two
+logarithms down to one.
+\end{thm}
+
+The complexity parameter is $b$ itself. The bound is
+subexponential in $b$ and the saving can be extremely slow to
+appear. This leaves polynomial time in $b$ open.
+
+\paragraph{Proof of the identity.}
+By induction $C(d,S)$ counts the members of $\mathcal W$
+whose violation sets contain $S$ and avoid $\{1,\ldots,d\}$.
+Among the $z$ words, the subfamily failing distance $d$ has size
+$C(d-1,S\cup\{d\})$. If $z=0$ this subfamily is also empty.
+This proves the assertion, including the pruning rule and
+nonnegativity of every subtraction.
+
+For $d=n$ and $S=\varnothing$, take $g=|A|-b$ to recover a feasible
+ruler. Conversely every ruler of diameter at most $n$ can be
+translated into these sites. For a quadratic cutoff one may use
+the marks
+\[
+ \{0,1,\ldots,b-1\}\cup\{b,2b,\ldots,b^2\},\qquad g=b .
+\]
+For $0<d<b$, the two portions give $b-d$ internal pairs and a
+single crossing pair. For $d\ge b$ all right endpoints belong to
+the second portion. Thus \eqref{formula} always terminates.
+The proof works after restricting $\mathcal W$ by arbitrary fixed
+bits. At the first success, pin each bit successively to zero if
+the resulting count stays positive and to one otherwise. The final
+word is an optimal witness.
+
+\paragraph{Why the zero test matters.}
+Expanding every subtraction visits all $2^n$ sets $S$.
+The next section shows that the test forces a useful restriction
+on every actual call. No geometric estimates enter the recursion.
+\newpage
+\section{Which calls can be visited?}
+Call a set $S$ supported if for each $d\in S$ there is some
+$A_d\in\mathcal W$ such that
+\[
+ \min V(A_d)\ge d,\qquad \{e\in S:e>d\}\subseteq V(A_d),
+\]
+where the empty minimum is infinite. These witnesses may differ.
+
+\begin{lem}\label{support}
+Every visited set is supported. Suppose that in a set $I$ of
+distances all at least $D$, any word passing all distances below
+$D$ has at most $K$ violations in $I$. Then $|S\cap I|\le K+1$
+for every visited $S$.
+\end{lem}
+\begin{proof}
+When $d$ is added, the first child has positive count, furnishing
+the claimed witness. Later additions are smaller. If $S\cap I$
+is nonempty take its smallest element $d$. Its witness passes
+all distances below $D$ and fails every other distance in
+$S\cap I$. This proves the bound.
+\end{proof}
+
+We apply two elementary estimates of \cite[Sections 2--3]{S}.
+On reaching $N$ sites one has
+$\Delta=(N-4b)_+=O(\sqrt{N\log(2N)})$. Indeed independent fair
+signs give a feasible word as soon as
+$N-4b\ge3\lceil\sqrt{2N\lceil\log_2(4N)\rceil}\rceil$
+for $b\ge2$. The first success is no later than this cutoff.
+The case $b=1$ is immediate.
+The packing lemma there gives an integer
+$D_0=O(N^{3/4}\log^{1/4}(2N))$ with $D_0\ge N^{3/4}$ such that
+at most $392(N/D)^3$ distances in $[D,2D)$ can fail when all
+smaller distances below $D$ pass and $D\ge D_0$.
+
+Using Lemma~\ref{support} on the bands $[D,2D)$ with $D=2^jD_0$
+and allowing all smaller distances to be selected gives
+\begin{equation}\label{thin}
+ |S|=O(N^{3/4}\log^{1/4}(2N)),\qquad
+ \#\{d\in S:d\ge\eta N\}=O(\eta^{-5})\quad(0<\eta\le1).
+\end{equation}
+For the latter inequality sum the packing estimates for
+$D>\eta N/2$. If $\eta N<D_0$, use $D_0=O(N^{4/5})$ and the
+trivial bound $N=O(\eta^{-5})$. Each pair $(d,S)$ occurs at most
+once since the path records exactly the choices at distances
+strictly larger than $d$. Thus the tree has at most
+$2^{O(N^{3/4}\log^{5/4}(2N))}$ nodes.
+\newpage
+\section{Terminal evaluation}
+At a terminal set $S$ join any two sites separated by a distance
+in $S$. Choose any ordering of the sites, of bandwidth $w$ in this
+graph. Start with the empty set of marked sites and multiplicity
+one. Each table entry represents a partial word and has an integer
+multiplicity.
+
+\begin{enumerate}
+\item On reading site $i$, give each entry both possible extensions,
+with its old multiplicity. In the pinned case use only the
+prescribed extension.
+\item Let $V$ be the unread sites. Merge two entries $A,B$ if they
+have equal weights, equal pair counts at every distance in $S$ and
+the same membership at every site of the form $i,i+d,i-d$ with
+$i\in V$ and $d\in S$. In the formal code subtraction is truncated
+at zero. Keep one representative and add the multiplicities.
+\item After the last site sum multiplicities of representatives
+with weight larger than $b$ and with every distance in $S$ bad.
+\end{enumerate}
+
+Merging is exact. For any possible continuation $T\subseteq V$,
+the two extended weights are equal. A pair at a selected distance
+that is newly created by the extension has an endpoint in $T$.
+The other endpoint is either decided by $T$ or covered by the
+membership tests. Thus even the sets of newly created pairs at each
+selected distance agree. Equal old counts now give equal final
+counts. Induction over the ordered sites proves that the accepted
+multiplicity is $T(S)$.
+
+\paragraph{Cost.}
+Membership at unread sites is always false. The relevant old sites
+are among the last $w$ read positions, with the possible addition
+of site zero due to truncated subtraction. The number of distinct
+entries is therefore at most
+\[
+ 2^{w+1}(N+1)^{|S|+1}.
+\]
+Keeping full representatives and scanning the table linearly to
+merge duplicates costs only a polynomial in this bound and $N$.
+Each multiplicity is at most $2^N$. The Python implementation
+separates the final weights, keeps a suffix of $w$ bits and caps
+each running pair count at $g+1$. Its test is equivalent for each
+fixed weight. The recursive separator version in \cite{S} can
+also be used if polynomial space is desired.
+\newpage
+\section{A specific ordering}
+Here is the choice used by the formal expression. It is the
+construction of \cite[Section 5]{S} with the deepest successful
+trial retained. All decisions use integers. Write
+$\|x\|$ for distance to the nearest integer.
+
+For a trial depth $m\ge1$ put $Q=8m$ and set $q_1=1$. Require
+$Qq_i\le N$ for each frequency. Given $q_i$, take as $q_{i+1}$ the
+least positive multiple of $Qq_i$ within the budget satisfying
+\[
+ \|q_{i+1}d/N\|\le m^{-2}
+ \quad(d\in S,\ m^2q_i d>N).
+\]
+Fail the trial if no such multiple exists. Use the largest successful
+depth through $N$, ordering sites by the key
+$\sum_{j=1}^m\|q_j i/N\|$ with ties broken stably. Use the ordinary
+order if all trials fail.
+
+For completeness, in an unbounded trial the number of simultaneous
+tests is $s=O((m^2q_i)^5)$ by \eqref{thin}. Partition the $s$-torus
+into $(m^2)^s$ boxes of side $1/m^2$ and consider the
+multiples numbered $0$ through $(m^2)^s$ of the vector
+$(Qq_i d/N)_d$. Two are in the same box, giving
+\[
+ q_{i+1}\le Qq_i(m^2)^{O((m^2q_i)^5)} .
+\]
+As proved in \cite{S}, each step adds at most two to the iterated
+logarithm of $\max(C,8m,q_i)$ for a large absolute $C$.
+Hence $m=\lfloor(\lgstar N)/4\rfloor$ succeeds for large $N$.
+
+Every edge changes the key by at most one. Only the first frequency
+at which $m^2q_jd>N$ can change by more than $m^{-2}$.
+On the partition into $Qq_m$ equal intervals, the digits
+$\lfloor Q\{q_j t\}\rfloor$ at a uniform point $t$ are independent
+and uniform by divisibility. Folding each digit $r$ to
+$\min(r,Q-1-r)/Q$ approximates the corresponding key summand
+within $1/Q$. Conditional on the folded numerators modulo $Q/4$,
+the digit sum is a translate of one quarter of a fair binomial.
+Thus an interval of length one in key space meets at most an
+$O(1/\sqrt m)$ fraction of partition cells by the largest binomial
+atom. Each cell has at most $N/(Qq_m)+1$ sites. This proves
+$w=O(N/\sqrt{\lgstar N})$.
+\newpage
+The frequency search, with its explicit cutoff, costs polynomial
+time. Combining the bandwidth bound with \eqref{thin}, the node
+bound and $N=O(b)$ gives the bit estimate of
+Theorem~\ref{minimal}. The proof also covers the extra pinned
+queries for recovering the witness. The claim concerns a direct
+implementation with polynomial-time integer and finite-set
+operations. It imposes no performance guarantee on evaluation
+inside a proof assistant.
+
+\section{Verification}
+The following Lean files in the
+\href{https://github.com/holy-liu/fixed-surplus-golomb}{repository}
+specify the recurrence and prove its correctness.
+\begin{itemize}
+\item \texttt{Exact.lean} defines \texttt{Exact.Fits} in terms of marks
+and multiplicity, and proves the quadratic cutoff.
+\item \texttt{Adaptive.lean} proves the count identity, the zero test
+and the stopping rule for the minimum.
+\item \texttt{Scan.lean} implements merging with multiplicities and
+proves the terminal count for every permutation.
+\item \texttt{Visit.lean} proves Lemma~\ref{support}, with the
+packing bound as a parameter for its second assertion.
+\item \texttt{Folded.lean} supplies the actual ordering. For every
+positive $b$, \texttt{Adaptive.optimal} proves that
+\texttt{Adaptive.compute b} is feasible and no larger than any
+feasible diameter. This correctness theorem needs no packing
+hypothesis.
+\end{itemize}
+The bit complexity, the packing estimate and the bandwidth analysis
+are written proofs pending independent review. The Python programs are independent implementations. The script
+\texttt{check\_adaptive.py} checks terminal witnesses and small
+optimal rulers against exhaustive counts.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{S} holy-liu. \emph{An exact subexponential algorithm for
+fixed-surplus Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/01fadbc5be3785527ba2d86290a28d8e54b909cb/Subexponential.pdf}{Companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

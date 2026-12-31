@@ -1,0 +1,9 @@
+Direct count comparisons including fixed bits 110
+Distinct terminal nodes with witness checks 555
+Polynomial-space comparisons 56
+Order and width checks 210
+Optimal witness 1 1 1 [0, 1]
+Optimal witness 2 3 1 [0, 2, 3]
+Optimal witness 3 6 1 [0, 2, 5, 6]
+Optimal witness 4 9 2 [0, 1, 4, 6, 8, 9]
+Optimal witness 5 13 3 [0, 3, 4, 6, 8, 11, 12, 13]

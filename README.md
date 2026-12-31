@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact algorithm](Subexponential.pdf) · [Python](subexp.py) · [Optimizer](Contact.pdf) · [Latest bounds](Quadratic.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Optimizer](Contact.pdf) · [Latest bounds](Quadratic.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -24,6 +24,15 @@ The proof is independent of the asymptotic analysis. It is a research preprint p
 python check_subexp.py
 python subexp.py 4
 python -c "from subexp import minimum, divide; print(minimum(2, engine=divide))"
+~~~
+
+### A simpler exact formula verified in Lean
+
+[The pruned recurrence](Pruned.pdf) ([LaTeX](Pruned.tex)) needs just one distance at a time. Count the words that fail every test in $S$ and pass all tests through distance $d$. First compute $z=C(d-1,S)$. If this vanishes, stop. Otherwise subtract $C(d-1,S\cup\{d\})$ from $z$. At $d=0$ a dynamic program merges partial words with interchangeable continuations. The same bit bound applies. [Python tests](check_adaptive.py) ([results](pruned_checks.log)) compare with enumeration, including instances with pinned bits.
+
+~~~sh
+python check_adaptive.py
+python adaptive.py 4
 ~~~
 
 ## Analytic formulas and bounds
@@ -64,6 +73,7 @@ See the [independent integer check](verify_bounds.py) and [output](bounds.log). 
 
 | File | Scope |
 |---|---|
+| [Adaptive.lean](Adaptive.lean), [Scan.lean](Scan.lean), [Visit.lean](Visit.lean), [Folded.lean](Folded.lean) | The pruned exact count, merging of states, visited sets, explicit order and the minimum `Adaptive.optimal` for every positive surplus. The packing bound and time analysis use written proofs. |
 | [Volume.lean](Volume.lean) and [Exact.lean](Exact.lean) | The exact quartic volume criterion and minimum formula for **all** positive integers $b$, from the translated ruler definition. The formal cutoff is $b^2$. |
 | [FullMesh.lean](FullMesh.lean), [Sharp.lean](Sharp.lean), [Series.lean](Series.lean) | The integrals in Section 3 approximate twice the supremum over all finite profiles at **arbitrary positive real rates** with error at most $14/2^k$. Their telescoping series converges absolutely to this value. |
 | [Scalar.lean](Scalar.lean), [Rows.lean](Rows.lean), [Refine.lean](Refine.lean), [Coarsen.lean](Coarsen.lean), [Windows.lean](Windows.lean) | Real spectral factorization by rotation, averaging, exact refinement, coarsening and finite truncation. |
@@ -98,6 +108,12 @@ lake update
 lake exe cache get
 lake build Volume
 lake env leanchecker --verbose Volume
+lake build Folded
+lake env leanchecker --verbose Exact
+lake env leanchecker --verbose Adaptive
+lake env leanchecker --verbose Scan
+lake env leanchecker --verbose Visit
+lake env leanchecker --verbose Folded
 lake build FullMesh
 lake env leanchecker --verbose Scalar
 lake env leanchecker --verbose Rows
