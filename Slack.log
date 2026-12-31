@@ -1,0 +1,4 @@
+'Lag.Taper.raw_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.slack_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.distant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.with_room' depends on axioms: [propext, Classical.choice, Quot.sound]

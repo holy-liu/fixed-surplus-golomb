@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Remainder](Remainder.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -37,13 +37,13 @@ python adaptive.py 4
 
 ## Analytic formulas and bounds
 
-Write $F(b)=4b-\kappa\sqrt b$. The [remainder paper](Remainder.pdf) ([LaTeX](Remainder.tex)) gives absolute constants $C_1,C_2$ such that for $b\ge2$,
+Write $F(b)=4b-\kappa\sqrt b$. The [fourth-root remainder paper](FourthRoot.pdf) ([LaTeX](FourthRoot.tex)) gives absolute constants $C_1,C_2$ such that for $b\ge2$,
 
 $$
-F(b)-1-C_1 b^{-1/2}\le D(b)\le F(b)+C_2 b^{3/10}(\log b)^{4/5}.
+F(b)-1-C_1 b^{-1/2}\le D(b)\le F(b)+C_2 b^{1/4}(\log b)^{6/5}.
 $$
 
-Two orthogonal projections extract both ends from the same word, giving the lower bound. For the upper bound, intervals of decreasing lengths correct the short correlations, including errors at earlier boundaries. The constants in this theorem have not been made explicit. The proof is mathematical and awaits independent review.
+The lower bound comes from the [earlier paper](Remainder.pdf) ([LaTeX](Remainder.tex)), whose upper remainder was $O(b^{3/10}(\log b)^{4/5})$. The new construction adjusts the correlations of paired signs while preserving zero sums in each cell. The cell projection also suppresses low-frequency fluctuations. [Small matrix checks](check_projection.py) ([results](cell_tests.log)) cover the matching identities, finite boundaries and Fourier representation. The constants in this theorem have not been made explicit. The proof is mathematical and awaits independent review.
 
 The [quadratic approximation paper](Quadratic.pdf) ([LaTeX](Quadratic.tex)) proves that the best profile value $c_m$ at fixed mesh $1/m$ satisfies $c-c_m=\Theta(m^{-2})$ for $c=\kappa/2$. The upper estimate on the error already holds for the finite problem in $64m^2$ real variables. The lower estimate applies even when arbitrarily many sites are allowed. It follows by showing every minimizing Fourier kernel has a finite, strictly positive value of $-K''(0)$. The new integral series has truncation error at most $5.1\cdot 4^{-k}$ at its $2^k$ mesh rate. The unrestricted-length inequality $c_m\ge c\sqrt{1-4/(3m^2)}$ now also has a Lean proof. The Fourier obstruction has a written proof.
 
@@ -120,6 +120,7 @@ Two [further tests](verify_further.py) ([input](further.json), [output](further.
 |---|---|
 | [Adaptive.lean](Adaptive.lean), [Scan.lean](Scan.lean), [Visit.lean](Visit.lean), [Folded.lean](Folded.lean) | The pruned exact count, merging of states, visited sets, explicit order and the minimum `Adaptive.optimal` for every positive surplus. The packing bound and time analysis use written proofs. |
 | [Volume.lean](Volume.lean) and [Exact.lean](Exact.lean) | The exact quartic volume criterion and minimum formula for **all** positive integers $b$, from the translated ruler definition. The formal cutoff is $b^2$. |
+| [Slack.lean](Slack.lean) | The profile and the cubic margin in Lemma 2 of the fourth-root paper. The sign construction uses a written proof. |
 | [Period.lean](Period.lean), [Circular.lean](Circular.lean), [CircularLoss.lean](CircularLoss.lean) | Circular repetition, both comparisons with the fixed-rate optimum and the additive bound. The final arithmetic is conditional on the optimization and rounding estimates, which have written proofs. |
 | [FastSeries.lean](FastSeries.lean), [FastBounds.lean](FastBounds.lean), [FastIntegral.lean](FastIntegral.lean) | `Lag.Quick.fast_series` and `Lag.Quick.tail_bound` give the full integral series with a quadratic error bound. |
 | [Truncate.lean](Truncate.lean), [Prefix.lean](Prefix.lean), [Parabola.lean](Parabola.lean), [Projection.lean](Projection.lean) | The parabolic window, prefix inequality, energy product and level loss $40m^2/(3h^2)$ for all positive integer widths and rates. |
@@ -195,6 +196,8 @@ lake env leanchecker --verbose Truncate
 lake env leanchecker --verbose FastIntegral
 lake env leanchecker --verbose FastBounds
 lake env leanchecker --verbose FastSeries
+lake build Slack
+lake env leanchecker --verbose Slack
 lake build CircularLoss
 lake env leanchecker --verbose Period
 lake env leanchecker --verbose Circular
