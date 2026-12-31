@@ -1,0 +1,3 @@
+'Lag.Deep.corrvv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Deep.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Deep.lower_full' depends on axioms: [propext, Classical.choice, Quot.sound]

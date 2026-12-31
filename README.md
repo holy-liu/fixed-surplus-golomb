@@ -114,6 +114,18 @@ Thus the certificates are complete in the limit and a certificate of any fixed l
 
 ### Numerical bounds
 
+The current bounds, combining the lower theorem in Lean with the continuous upper certificate below, are
+
+$$
+3.09902581772<\kappa<3.099027946 .
+$$
+
+The [lower theorem](DeepV.lean) `Lag.Deep.lower_full` uses 3,072 entries at rate 253. Its conclusion concerns the supremum over **all** finite rates and lengths. [Block size and product checks](BlockID.lean) let the kernel verify the [first row](DeepX.lean) and the auxiliary row separately. The [independent checker](verify_deep.py) matches both rows against [the data](deep.json), recalculates every autocorrelation by ordinary dot products and tests all 3,073 lags ([log](deep_checks.log)). This check needs only Python. Checking the two large Lean modules can take tens of minutes.
+
+~~~sh
+python verify_deep.py
+~~~
+
 A continuous version of the product bound in [Section 8](Envelope.pdf) gives **$\kappa<3.099027946$**. The [certificate](envelope.json) uses two quadratic splines. The [integer program](verify_envelope.py) verifies nonnegativity on 802 autocorrelation cells and controls the positive part on all 866 cells of the mixed correlation ([log](envelope_checks.log)). These numerical comparisons run outside Lean. The program also checks the underlying pulse at eighteen exact quadrature points.
 
 ~~~sh
@@ -187,7 +199,8 @@ This excludes all such cubic, quintic and septic splines and the even convolutio
 | [SignedGram.lean](SignedGram.lean), [SignedBound.lean](SignedBound.lean) | Autocorrelation positivity suffices for signed averaging, including all refined rates. |
 | [PowerCheck.lean](PowerCheck.lean), [Passes.lean](Passes.lean), [Blocks.lean](Blocks.lean) | All signed coefficients are uniquely determined by one integer product per pair of rows, with linear passes to test the scores. |
 | [Halves.lean](Halves.lean) | The signed test with a half weight at zero for all positive real scales and the product inequality after removing the scale. |
-| [Narrow.lean](Narrow.lean) and its six data modules | Both sides of the most recent interval for the unrestricted profile problem. |
+| [Narrow.lean](Narrow.lean) and its six data modules | Both sides of the earlier interval for the unrestricted profile problem. |
+| [DeepV.lean](DeepV.lean), [DeepX.lean](DeepX.lean) and [BlockID.lean](BlockID.lean) | Stronger lower bound $3.09902581772$ for the same supremum. |
 | [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both earlier numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
 | [Values.lean](Values.lean), [MoreValues.lean](MoreValues.lean) and their data | Twenty-nine exact minima between surplus 1 and 30, both bounds at 27 within one unit, and all thirty witnesses. The final exclusion at 27 is checked separately in [two programs](Finite.md). |
 | [SiteGram.lean](SiteGram.lean), [SiteCost.lean](SiteCost.lean), [SiteCases.lean](SiteCases.lean) | The finite signed test from the definition of a ruler and twenty direct lower bounds for the exact diameter. |
@@ -264,6 +277,7 @@ lake env leanchecker --verbose Period
 lake env leanchecker --verbose Circular
 lake env leanchecker --verbose CircularLoss
 lake build Narrow
+lake build DeepV
 lake env leanchecker --verbose SignedGram
 lake env leanchecker --verbose SignedBound
 lake build Halves
@@ -280,6 +294,9 @@ lake env leanchecker --verbose NarrowW
 lake env leanchecker --verbose DataP
 lake env leanchecker --verbose NarrowP
 lake env leanchecker --verbose Narrow
+lake env leanchecker --verbose BlockID
+lake env leanchecker --verbose DeepX
+lake env leanchecker --verbose DeepV
 lake build SiteCases
 lake env leanchecker --verbose SiteGram
 lake env leanchecker --verbose SiteCost
