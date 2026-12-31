@@ -1,0 +1,2 @@
+'Fine.mean_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fine.mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]

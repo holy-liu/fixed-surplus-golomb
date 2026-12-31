@@ -1,0 +1,4 @@
+'Lag.Taper.planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]

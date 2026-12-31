@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Lower-dimensional integrals for the fixed-surplus Golomb constant},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Lower-dimensional integrals for the fixed-surplus Golomb constant}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Lower-dimensional integrals for the\\[4pt] fixed-surplus Golomb constant\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+A parabolic window reduces the dimension of a logarithmic
+integral for the fixed-surplus Golomb constant from $64m^2$ to
+$12m^2$ without changing the error guarantee $5.1/m^2$.
+The argument controls the first moment of the successive drops in
+the autocorrelation of the window. The finite support bound,
+integral inequality and absolute convergence for arbitrary
+admissible width schedules have been checked in Lean.
+\end{abstract}
+
+\section{The result}
+Let $D(b)$ be the minimum diameter of $g+b$ distinct integer marks
+with at most $g$ pairs at each positive distance, optimized over
+positive integers $g$. See \cite{GO,M} for the problem and the
+two-term expansion $D(b)=4b-\kappa\sqrt b+o(\sqrt b)$. We use
+the profile characterization of the same $\kappa$ in \cite{L,A}.
+Write $P_j(x)=\sum_{i<j}x_i$ and $R_j(x)=\sum_{i\ge0}x_ix_{i+j}$
+for finitely supported real rows starting at zero. For $r>0$, let
+\[
+ L_j(r,x,y)=\frac{j+2P_j(x)-E_j+r^2\ind_{j=0}}r,
+ \qquad E_j=2R_j(x)+R_j(y).
+\]
+Set $c_r=\sup_{x,y}\min_{j\ge0}L_j(r,x,y)$, with $|x_i|\le1$
+and $y$ arbitrary. Then $c=\sup_{r>0}c_r=\kappa/2$. For positive
+integers $m,h$ let $M_{m,h}$ denote the maximum at $r=m$ with
+both rows supported on $[0,h)$ and $|y_i|\le m$.
+
+\begin{thm}\label{t}
+For $m\ge2$ and $h\ge6m^2$,
+\[
+ c-\frac{31}{20m^2}\le M_{m,h}\le c.
+\]
+The integral $Z_{m,h}$ of Section~\ref{int} satisfies
+$0\le\kappa-2Z_{m,h}\le51/(10m^2)$. Any such widths give
+an absolutely convergent series along the powers of two.
+\end{thm}
+\newpage
+\section{A prefix estimate}
+For a row $x$ define $G_a x$ by prepending $a$ negative units
+and define $T_a y$ by prepending $a$ zeros. Suppose the scores
+at rate $m$ are at least $t$ and write $S=mt$. Take $a,b$ from
+$0,\ldots,m-1$. For $a\le b$ and $d=b-a$ we have
+\[
+ \langle G_a x,G_b x\rangle=a-P_d(x)+R_d(x),\qquad
+ \langle T_a y,T_b y\rangle=R_d(y).
+\]
+Consequently
+\[
+ S+2\langle G_a x,G_b x\rangle+\langle T_a y,T_b y\rangle
+ \le a+b+m^2\ind_{a=b}.
+\]
+By symmetry this holds for every pair. With $V$ the uniform
+average of the $G_a x$, average also in $b$ and discard the
+nonnegative squared norm of the mean of the $T_a y$. This gives
+\[
+ S+2\norm{V}_2^2\le 2m-1.
+\]
+Since $x_i\ge-1$, prepending negative units never increases
+a prefix sum. Summing $2u\ge-1/2-2u^2$ yields
+\begin{equation}\label{low}
+ 2P_j(x)\ge2P_j(V)\ge-j/2-2\norm{V}_2^2\ge S-2m-j/2.
+\end{equation}
+Only the score conditions for $0\le d<m$ were needed.
+
+\paragraph{Combining auxiliary rows.}
+Any finite family of rows of length $h$ may be replaced by one
+such row with the same sum of autocorrelations. We recall the
+short proof from \cite{P}. For two rows, minimize the first moment
+of the joint squared mass over all pairs with the prescribed
+correlations. The zero lag fixes the norm, so this is a compact
+problem. A constant orthogonal rotation of the rows can make the
+second row vanish at its first site. It preserves both the minimum
+and the correlations. Sliding the second row one site to the left
+now decreases the objective by its squared norm, hence that row
+vanishes. Iteration proves the assertion. This argument justifies
+using sums of auxiliary correlations throughout.
+\newpage
+\section{The parabolic window}
+
+Put $u_i=(i+1)(h-i)$ for $0\le i<h$, zero elsewhere, and set
+$w=u/\norm u_2$. Write $\rho_j=R_j(w)$, $\lambda_j=1-\rho_j$,
+and $d_j=\rho_j-\rho_{j+1}$.
+
+\begin{lem}\label{shape}
+For all nonnegative integers $j$,
+\[
+ 0\le\rho_j\le1,\quad d_j\ge0,\quad
+ h^2\lambda_j\le5j^2,\quad
+ 3\sum_{k<j}k d_k\le2j\lambda_j.
+\]
+\end{lem}
+\begin{proof}
+When $0\le j\le h$ write $r=h-j$. Direct summation gives
+\begin{align*}
+ 30R_j(u)&=Q(r,j),\\
+ Q(r,j)&=r(r+1)(r+2)\big(r^2+2r+2+5j(r+j+1)\big).
+\end{align*}
+Indeed each product is $A^2+j(h+1)A$ with $A=(i+1)(r-i)$
+for $0\le i<r$. For $j<h$ the difference
+\[
+ D=Q(r,j)-Q(r-1,j+1)
+  =5r(r+1)\big((r+2)(2j+1)+3j^2\big)
+\]
+satisfies
+\begin{align*}
+ 0\le D&\le 5(2j+1)(r+j)(r+j+1)(r+j+2),\\
+ (j-2)D&\le2\big(Q(r+j,0)-Q(r,j)\big).
+\end{align*}
+Each right side minus its left side expands with nonnegative
+coefficients in $r,j$. Since $Q(h,0)\ge h(h+1)(h+2)h^2$,
+we get $h^2 d_j\le5(2j+1)$ and $(j-2)d_j\le2\lambda_j$.
+These inequalities still hold for $j\ge h$ since $d_j=0$
+there. Summing the first proves the quadratic estimate. To see the
+last claim, let $B_j=2j\lambda_j-3\sum_{k<j}k d_k$. Then
+\[
+ B_0=0,\qquad B_{j+1}-B_j=2\lambda_j-(j-2)d_j\ge0.
+\]
+Nonnegativity of the window and $\rho_0=1$ give the other bounds.
+\end{proof}
+\newpage
+\section{Projection and truncation}
+
+\begin{lem}\label{reduction}
+At rate $m$ and any positive width $h$, every feasible level $t$ is
+transferable to rows of length $h$ with loss at most
+$40m^2/(3h^2)$. The energy at lag zero stays unchanged.
+\end{lem}
+\begin{proof}
+Replace $x_i$ by $x'_i=x_i\rho_{i+1}$ and prescribe
+$E'_j=E_j\rho_j$. This is realizable. For each input row $v$
+use the two families, with $k,a\ge0$,
+\[
+  i\longmapsto v_i w_{k+i+1},\qquad
+  s\longmapsto w_s v_{a+s}.
+\]
+Every row fits $[0,h)$, and only finitely many are nonzero.
+Their aggregate autocorrelation is $R_j(v)\rho_j$ by splitting
+the product into the cases where the window index is greater
+than the input index and where it is at most that index.
+For $v=x$, project the first family in the $k$ coordinate onto
+$w$. The projection coefficient is $x'_i$. Subtracting the
+projection leaves exactly the contribution of the orthogonal
+complement at every lag. Use the complement and the second
+family twice as auxiliaries and include both families for $y$
+once. Combine the auxiliaries and use $|x'_i|\le1$.
+
+For $j>0$, summation by parts gives
+\begin{align*}
+ 2P_j(x')-2\rho_jP_j(x)
+ &=2\sum_{k<j}d_k P_k(x)\\
+ &\ge\lambda_j(S-2m-j/3),
+\end{align*}
+by \eqref{low} and Lemma~\ref{shape}. Multiplying the old
+constraint by $\rho_j$ now gives
+\[
+ j+2P_j(x')-E'_j\ge S-\lambda_j(2m-2j/3).
+\]
+For $j\ge3m$ there is no loss. Otherwise, the numerator
+loses at most $5j^2(2m-2j/3)/h^2\le40m^3/(3h^2)$, since
+\[
+ 40m^3/3-5j^2(2m-2j/3)=\tfrac{10}3(j-2m)^2(j+m).
+\]
+At lag zero $\rho_0=1$. Dividing by $m$ finishes the proof.
+\end{proof}
+\newpage
+\section{From the finite maximum to the integral}\label{int}
+
+\begin{proof}[Proof of Theorem~\ref{t}]
+For support $[0,h)$ only the first $h+1$ lags matter, so the
+maximum on the stated box exists by continuity. Its upper bound
+is immediate. A level $t\ge0$ has $E_0\le m^2$ and thus the
+new auxiliary row in Lemma~\ref{reduction} has entries in
+$[-m,m]$. As the supremum $c_m$ is nonnegative, we get
+\[
+ M_{m,h}\ge c_m-\frac{40m^2}{3h^2}.
+\]
+Use the mesh inequality $c_m\ge c\sqrt{1-4/(3m^2)}$ and
+$c\le31/20$ from \cite{Q}. For $m\ge2$ the square root
+is at least $4/5$. Rationalizing the difference gives
+\[
+ c-M_{m,h}\le \frac{31}{27m^2}+\frac{10}{27m^2}
+ <\frac{31}{20m^2}.
+\]
+The second summand uses $h\ge6m^2$.
+
+Choose $x,z$ independently uniform on $[-1,1]^h$, and put
+\[
+ v=\frac1{8m^3h},\qquad
+ \beta=2m^2\big(\log(h+1)+2h\log(2/v)\big).
+\]
+The approximant is
+\[
+ Z_{m,h}=\frac1\beta\log\E
+ \left[\left(\sum_{j=0}^h e^{-\beta L_j(m,x,mz)}\right)^{-1}\right].
+\]
+The reciprocal sum is at most $e^{\beta c}$. Changing each
+coordinate by at most $v$ inside the box changes every score
+by at most $(6h/m+2mh)v\le4mhv=1/(2m^2)$.
+The portion within this distance of a maximizer has probability
+at least $(v/2)^{2h}$. There the reciprocal sum is at least
+\[
+ \frac1{h+1}\exp\left(\beta\left(c-\frac{31}{20m^2}
+                          -\frac1{2m^2}\right)\right).
+\]
+The volume and the denominator together cost another
+$1/(2m^2)$ on the logarithmic scale. This gives
+$c-51/(20m^2)\le Z_{m,h}\le c$.
+\end{proof}
+\newpage
+\section{Series and verification}
+
+\begin{proof}[Proof of the series assertion]
+For any integer width schedule $d(m)\ge6m^2$ at $m\ge2$, put
+$A_k=2 Z_{2^k,d(2^k)}$ for $k\ge1$. We have
+\[
+ \boxed{\quad \kappa=A_1+\sum_{k=1}^\infty(A_{k+1}-A_k),\qquad
+ 0\le\kappa-A_k\le \frac{51}{10}\,4^{-k}.\quad}
+\]
+Indeed, consecutive terms both lie in the interval
+$[\kappa-(51/10)4^{-k},\kappa]$. This proves absolute convergence
+and the remaining series claim of Theorem~\ref{t} by telescoping.
+\end{proof}
+For $d(m)=6m^2$ the dimension is $12m^2$, compared with
+$64m^2$ for the earlier choice $d(m)=32m^2$ in \cite{Q}.
+Both statements control the mathematical truncation error.
+High-dimensional quadrature can still be expensive.
+
+\paragraph{Scope of the Lean check.}
+The Lean development treats twice the full profile supremum.
+The end rows may differ, the rate is any positive real, and any
+finite family of auxiliary rows is allowed. The reduction to
+the symmetric form uses \texttt{Lag.full\_value}. The new
+modules are listed in dependency order.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Main step\\
+\midrule
+\texttt{Prefix} & Inequality \eqref{low}\\
+\texttt{Projection} & Energy product and projection\\
+\texttt{Parabola} & Lemma~\ref{shape}\\
+\texttt{Truncate} & Lemma~\ref{reduction}\\
+\texttt{FastIntegral} & Logarithm and small box estimates\\
+\texttt{FastBounds} & \texttt{Lag.Quick.full\_integral}\\
+\texttt{FastSeries} & \texttt{Lag.Quick.tail\_bound}, \texttt{Lag.Quick.fast\_series}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean indexes $A_k$ by $n=k-1$. Both width schedules have explicit
+proofs in the last module. The identification with the asymptotic
+coefficient of integer rulers still uses the written argument
+in \cite{L}. This preprint is subject to independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{L} holy-liu. \emph{The limiting constant for fixed-surplus
+Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/Limit.pdf}{Companion preprint}, 2026.
+\bibitem{P} holy-liu. \emph{An elementary proof of the profile bounds}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/ProfileProof.md}{Lean proof guide}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/a2d6c576c0fb17ce1fa97e7eda74a8139fe1bd0d/Quadratic.pdf}{Companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

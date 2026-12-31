@@ -1,0 +1,3 @@
+'Lag.Taper.save' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.short' depends on axioms: [propext, Classical.choice, Quot.sound]

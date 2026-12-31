@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Remainder](Remainder.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -45,13 +45,21 @@ $$
 
 Two orthogonal projections extract both ends from the same word, giving the lower bound. For the upper bound, intervals of decreasing lengths correct the short correlations, including errors at earlier boundaries. The constants in this theorem have not been made explicit. The proof is mathematical and awaits independent review.
 
-The [quadratic approximation paper](Quadratic.pdf) ([LaTeX](Quadratic.tex)) proves that the best profile value $c_m$ at fixed mesh $1/m$ satisfies $c-c_m=\Theta(m^{-2})$ for $c=\kappa/2$. The upper estimate on the error already holds for the finite problem in $64m^2$ real variables. The lower estimate applies even when arbitrarily many sites are allowed. It follows by showing every minimizing Fourier kernel has a finite, strictly positive value of $-K''(0)$. The new integral series has truncation error at most $5.1\cdot 4^{-k}$ at its $2^k$ mesh rate. The unrestricted-length inequality $c_m\ge c\sqrt{1-4/(3m^2)}$ now also has a Lean proof. The new taper, Fourier obstruction and improved integral series estimates are written proofs.
+The [quadratic approximation paper](Quadratic.pdf) ([LaTeX](Quadratic.tex)) proves that the best profile value $c_m$ at fixed mesh $1/m$ satisfies $c-c_m=\Theta(m^{-2})$ for $c=\kappa/2$. The upper estimate on the error already holds for the finite problem in $64m^2$ real variables. The lower estimate applies even when arbitrarily many sites are allowed. It follows by showing every minimizing Fourier kernel has a finite, strictly positive value of $-K''(0)$. The new integral series has truncation error at most $5.1\cdot 4^{-k}$ at its $2^k$ mesh rate. The unrestricted-length inequality $c_m\ge c\sqrt{1-4/(3m^2)}$ now also has a Lean proof. The Fourier obstruction has a written proof.
+
+[Lower-dimensional integrals](Faster.pdf) ([LaTeX](Faster.tex)) reduce the dimension to **$12m^2$**. For every $m\ge2$ and $h\ge6m^2$, the integral on the $2h$-dimensional cube satisfies
+
+$$
+0\le 2\sup\{\text{all profile levels}\}-2Z_{m,h}\le\frac{51}{10m^2}.
+$$
+
+The proof in Lean covers both the earlier schedule $h=32m^2$ and the reduced one. The absolute convergence theorem allows the width to change at each step. This is an error bound for the exact integral. It does not estimate the cost of numerical quadrature.
 
 The [corrected diagonal paper](Correction.pdf) ([LaTeX](Correction.tex)) uses coefficients $-1/12,7/6,-1/12$ at lags $-1,0,1$. Two four-site rows realize an exact refinement step. The gain in optimal level at rate $m$ is of order $m^{-2}$. A signed averaging row gives a new upper bound. The theorem `Lag.Narrow.full_bounds` in [Narrow.lean](Narrow.lean) establishes
 
-$
+$$
 3.099021085<\kappa<3.099029788.
-$
+$$
 
 The [integer data](narrow.json) and [independent Python check](verify_narrow.py) ([output](narrow_checks.log)) cover every input and every correlation. The Lean kernel checks the two inequalities by packing blocks of signed coefficients into integer products. The asymptotic size of the gain uses a written proof.
 
@@ -69,9 +77,9 @@ See the [independent integer check](verify_bounds.py) and [output](bounds.log). 
 
 [Common zeros in the variational problem](Oscillation.pdf) ([LaTeX](Oscillation.tex)) strengthens both zero counts. In $(0,X)$ all optimizing densities share at least $X^3/20$ distinct zeros for sufficiently large $X$. In each interval of length $L$ on the positive half-line, all residuals share at least
 
-$
+$$
 \frac{8}{\pi^2}(L+\kappa/4)^2-\frac{11}{4}
-$
+$$
 
 distinct zeros. The residual count allows intervals of zeros. It also bounds the number of sign changes from below when a residual is real analytic. No entire density of order below three is optimal. The proof uses joint translation estimates, including a sharp choice of test density for the second estimate. These are written proofs.
 
@@ -95,6 +103,8 @@ Two [further tests](verify_further.py) ([input](further.json), [output](further.
 |---|---|
 | [Adaptive.lean](Adaptive.lean), [Scan.lean](Scan.lean), [Visit.lean](Visit.lean), [Folded.lean](Folded.lean) | The pruned exact count, merging of states, visited sets, explicit order and the minimum `Adaptive.optimal` for every positive surplus. The packing bound and time analysis use written proofs. |
 | [Volume.lean](Volume.lean) and [Exact.lean](Exact.lean) | The exact quartic volume criterion and minimum formula for **all** positive integers $b$, from the translated ruler definition. The formal cutoff is $b^2$. |
+| [FastSeries.lean](FastSeries.lean), [FastBounds.lean](FastBounds.lean), [FastIntegral.lean](FastIntegral.lean) | `Lag.Quick.fast_series` and `Lag.Quick.tail_bound` give the full integral series with a quadratic error bound. |
+| [Truncate.lean](Truncate.lean), [Prefix.lean](Prefix.lean), [Parabola.lean](Parabola.lean), [Projection.lean](Projection.lean) | The parabolic window, prefix inequality, energy product and level loss $40m^2/(3h^2)$ for all positive integer widths and rates. |
 | [FullMesh.lean](FullMesh.lean), [Sharp.lean](Sharp.lean), [Series.lean](Series.lean) | The integrals in Section 3 approximate twice the supremum over all finite profiles at **arbitrary positive real rates** with error at most $14/2^k$. Their telescoping series converges absolutely to this value. |
 | [Scalar.lean](Scalar.lean), [Rows.lean](Rows.lean), [Refine.lean](Refine.lean), [Coarsen.lean](Coarsen.lean), [Windows.lean](Windows.lean) | Real spectral factorization by rotation, averaging, exact refinement, coarsening and finite truncation. |
 | [PartialCell.lean](PartialCell.lean), [CellSum.lean](CellSum.lean), [GridRate.lean](GridRate.lean) | The partial first-cell construction, exact cancellation at positive lags and quadratic rate bound `Lag.grid_sqrt` for unrestricted lengths. |
@@ -110,7 +120,7 @@ Two [further tests](verify_further.py) ([input](further.json), [output](further.
 | [Approximation.lean](Approximation.lean) | Taper estimates and convergence assuming the companion paper's two-sided approximation estimates. |
 | [Weights.lean](Weights.lean) and [SquareRoot.lean](SquareRoot.lean) | Earlier numerical certificates and finite identities. |
 
-**Update since the paper.** The [proof outline](ProfileProof.md) explains how the Lean proof establishes both finite profile bounds directly. Thus `Lag.full_series` requires no profile approximation hypotheses. Identifying this variational value with the square-root coefficient for integer rulers still uses the written asymptotic proof in [Limit.pdf](Limit.pdf). The improved integral series, Fourier regularity, new remainder estimate and algorithmic time bound also rely on written proofs. Each Lean source has a corresponding .log and .replay file. The original checks used Lean 4.33.1 with one Lean thread and the pinned Mathlib revision.
+**Update since the paper.** The [proof outline](ProfileProof.md) explains how the Lean proof establishes both finite profile bounds directly. Thus `Lag.full_series` requires no profile approximation hypotheses. Identifying this variational value with the square-root coefficient for integer rulers still uses the written asymptotic proof in [Limit.pdf](Limit.pdf). The Fourier regularity, new remainder estimate and algorithmic time bound also rely on written proofs. Each Lean source has a corresponding .log and .replay file. The original checks used Lean 4.33.1 with one Lean thread and the pinned Mathlib revision.
 
 ## Reproduce the checks
 
@@ -159,6 +169,14 @@ lake env leanchecker --verbose RowDual
 lake env leanchecker --verbose Dilation
 lake env leanchecker --verbose ExactBounds
 lake env leanchecker --verbose VerifiedRange
+lake build FastSeries
+lake env leanchecker --verbose Prefix
+lake env leanchecker --verbose Projection
+lake env leanchecker --verbose Parabola
+lake env leanchecker --verbose Truncate
+lake env leanchecker --verbose FastIntegral
+lake env leanchecker --verbose FastBounds
+lake env leanchecker --verbose FastSeries
 lake build Narrow
 lake env leanchecker --verbose SignedGram
 lake env leanchecker --verbose SignedBound

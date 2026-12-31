@@ -1,0 +1,4 @@
+'Lag.Taper.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.Good.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Taper.Good.first' depends on axioms: [propext, Classical.choice, Quot.sound]

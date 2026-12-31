@@ -1,0 +1,4 @@
+'Lag.Quick.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Quick.fast_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Quick.short_width' depends on axioms: [propext]
+'Lag.Quick.original_width' depends on axioms: [propext]

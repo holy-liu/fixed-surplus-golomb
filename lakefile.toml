@@ -1,5 +1,5 @@
 name = "fixed_surplus_golomb"
-defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange", "PartialCell", "CellSum", "GridRate", "Adaptive", "Scan", "Visit", "Folded", "SignedGram", "SignedBound", "PowerCheck", "Passes", "Blocks", "Dyadic", "Corrected", "NarrowX", "NarrowV", "DataW", "NarrowW", "DataP", "NarrowP", "Narrow", "AtomicMass"]
+defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange", "PartialCell", "CellSum", "GridRate", "Adaptive", "Scan", "Visit", "Folded", "SignedGram", "SignedBound", "PowerCheck", "Passes", "Blocks", "Dyadic", "Corrected", "NarrowX", "NarrowV", "DataW", "NarrowW", "DataP", "NarrowP", "Narrow", "AtomicMass", "Prefix", "Projection", "Parabola", "Truncate", "FastIntegral", "FastBounds", "FastSeries"]
 
 [[require]]
 name = "mathlib"
@@ -134,3 +134,24 @@ name = "Narrow"
 
 [[lean_lib]]
 name = "AtomicMass"
+
+[[lean_lib]]
+name = "Prefix"
+
+[[lean_lib]]
+name = "Projection"
+
+[[lean_lib]]
+name = "Parabola"
+
+[[lean_lib]]
+name = "Truncate"
+
+[[lean_lib]]
+name = "FastIntegral"
+
+[[lean_lib]]
+name = "FastBounds"
+
+[[lean_lib]]
+name = "FastSeries"
