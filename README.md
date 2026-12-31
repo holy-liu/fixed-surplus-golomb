@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Floor obstruction](Overlap.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -37,13 +37,21 @@ python adaptive.py 4
 
 ## Analytic formulas and bounds
 
-Write $F(b)=4b-\kappa\sqrt b$. The [fourth-root remainder paper](FourthRoot.pdf) ([LaTeX](FourthRoot.tex)) gives absolute constants $C_1,C_2$ such that for $b\ge2$,
+Write $F(b)=4b-\kappa\sqrt b$. The [overlap paper](Overlap.pdf) ([LaTeX](Overlap.tex)) proves
+
+$$
+\liminf_{b\to\infty}\sqrt b\,(D(b)+1-F(b))\ge \frac{\kappa^3}{384}>\frac{3}{40}.
+$$
+
+In particular **$D(b)\ge\lfloor F(b)\rfloor$ eventually**. The floor strictly underestimates the minimum for at least a positive constant times $\sqrt X$ values of $b\le X$ for all sufficiently large $X$. The proof also shows that all approaching profiles have the same limiting end and every minimizing density has a finite third absolute moment. The threshold for the diameter estimate is ineffective here. [Returns.lean](Returns.lean) proves the arithmetic recurrence. [Rounding.lean](Rounding.lean) derives arbitrarily large strict exceptions under the stated analytic lower estimate. The analysis and the count of distinct exceptions have written proofs.
+
+The [fourth-root remainder paper](FourthRoot.pdf) ([LaTeX](FourthRoot.tex)) gives absolute constants $C_1,C_2$ such that for $b\ge2$,
 
 $$
 F(b)-1-C_1 b^{-1/2}\le D(b)\le F(b)+C_2 b^{1/4}(\log b)^{6/5}.
 $$
 
-The lower bound comes from the [earlier paper](Remainder.pdf) ([LaTeX](Remainder.tex)), whose upper remainder was $O(b^{3/10}(\log b)^{4/5})$. The new construction adjusts the correlations of paired signs while preserving zero sums in each cell. The cell projection also suppresses low-frequency fluctuations. [Small matrix checks](check_projection.py) ([results](cell_tests.log)) cover the matching identities, finite boundaries and Fourier representation. The constants in this theorem have not been made explicit. The proof is mathematical and awaits independent review.
+The previous lower bound in this display comes from the [earlier paper](Remainder.pdf) ([LaTeX](Remainder.tex)), whose upper remainder was $O(b^{3/10}(\log b)^{4/5})$. The new construction adjusts the correlations of paired signs while preserving zero sums in each cell. The cell projection also suppresses low-frequency fluctuations. [Small matrix checks](check_projection.py) ([results](cell_tests.log)) cover the matching identities, finite boundaries and Fourier representation. The constants in this theorem have not been made explicit. The proof is mathematical and awaits independent review.
 
 The [quadratic approximation paper](Quadratic.pdf) ([LaTeX](Quadratic.tex)) proves that the best profile value $c_m$ at fixed mesh $1/m$ satisfies $c-c_m=\Theta(m^{-2})$ for $c=\kappa/2$. The upper estimate on the error already holds for the finite problem in $64m^2$ real variables. The lower estimate applies even when arbitrarily many sites are allowed. It follows by showing every minimizing Fourier kernel has a finite, strictly positive value of $-K''(0)$. The new integral series has truncation error at most $5.1\cdot 4^{-k}$ at its $2^k$ mesh rate. The unrestricted-length inequality $c_m\ge c\sqrt{1-4/(3m^2)}$ now also has a Lean proof. The Fourier obstruction has a written proof.
 
@@ -140,6 +148,7 @@ This excludes all such cubic, quintic and septic splines and the even convolutio
 | [PowerCheck.lean](PowerCheck.lean), [Passes.lean](Passes.lean), [Blocks.lean](Blocks.lean) | All signed coefficients are uniquely determined by one integer product per pair of rows, with linear passes to test the scores. |
 | [Narrow.lean](Narrow.lean) and its six data modules | Both sides of the most recent interval for the unrestricted profile problem. |
 | [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both earlier numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
+| [Returns.lean](Returns.lean), [Rounding.lean](Rounding.lean) | `GolombReturn.batch` gives unconditional returns near squares. `GolombReturn.floor_le` and `GolombReturn.arbitrarily_large` use the lower estimate `Lower` for `Exact.diameter`. |
 | [UniformMass.lean](UniformMass.lean) | `AtomMass.moving` proves the asymptotic bound for a moving family of locations under the Gram inequality and uniform decay of the positive off-diagonal parts on each fixed box. |
 | [AtomicMass.lean](AtomicMass.lean) | The sum over any finite set of locations is at most one under the matrix inequality for the atomic masses. |
 | [LagDual.lean](LagDual.lean) | Separation into probabilities under the convexity and cap hypotheses, positivity for auxiliary directions, the finite Fourier test and the balance identity. |
@@ -226,6 +235,9 @@ lake env leanchecker --verbose NarrowW
 lake env leanchecker --verbose DataP
 lake env leanchecker --verbose NarrowP
 lake env leanchecker --verbose Narrow
+lake build Rounding
+lake env leanchecker --verbose Returns
+lake env leanchecker --verbose Rounding
 lake build UniformMass
 lake env leanchecker --verbose AtomicMass
 lake env leanchecker --verbose UniformMass

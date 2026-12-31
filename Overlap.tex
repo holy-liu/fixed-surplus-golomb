@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An integer lower bound for fixed-surplus Golomb rulers},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small An integer lower bound for fixed-surplus Golomb rulers}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}{\widehat}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\la}[1]{\langle #1\rangle}
+\newcommand{\spc}{\operatorname{supp}}
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mz}{\mathcal M}
+\newcommand{\sqb}{\sqrt b}
+\newcommand{\diam}{D}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries An integer lower bound for\\[4pt] fixed-surplus Golomb rulers\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 1 January 2027\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+Let $D(b)$ be the minimum diameter of an integer ruler with
+$b$ more marks than the maximum allowed multiplicity.
+Write $F(b)=4b-\kappa\sqrt b$ for its two-term approximation.
+We show that
+\[
+ \liminf_{b\to\infty}\sqrt b\,\big(D(b)+1-F(b)\big)
+       \ \ge\ \kappa^3/384 .
+\]
+Consequently $\floor{F(b)}$ is eventually a lower bound, but is
+strictly too small for at least a constant times $\sqrt X$ values
+of $b\le X$. The proof uses the decay of an overlap between two
+reflected copies of a Fourier minimizer. In the process we show
+that the limiting end is unique and every optimal density has a
+finite third absolute moment.
+\end{abstract}
+
+\section{Result}
+Given a finite set $A\subset\Z$, write
+$r_A(j)=\#\{i\in A:i+j\in A\}$. For a positive integer $b$ let
+$D(b)$ be the minimum diameter for which $|A|=g+b$ and
+$r_A(j)\le g$ for every positive $j$, optimized over positive
+integers $g$. This is Problem 1 in Section 7 of Gupta and O'Bryant
+\cite{GO}. Majchrzak \cite{M} established the two-term expansion
+$D(b)=F(b)+o(\sqrt b)$ where
+\[
+  F(b)=4b-\kappa\sqrt b,\qquad c=\kappa/2 .
+\]
+The lower estimate in \cite{R} was
+$D(b)\ge F(b)-1-O(b^{-1/2})$. The sign of the term on the
+scale $b^{-1/2}$ matters because $D(b)$ is an integer.
+
+\newpage
+\begin{thm}\label{main}
+For any optimizing density $K$ in the Fourier formula of
+\cite{A} we have
+\[
+ \boxed{\displaystyle
+ \liminf_{b\to\infty}\sqrt b\,\big(D(b)+1-F(b)\big)
+       \ \ge\ \frac{-K''(0)}{24}
+       \ \ge\ \frac{\kappa^3}{384}>\frac{3}{40}.}
+\]
+In particular $D(b)\ge\floor{F(b)}$ for all sufficiently large $b$.
+There is a constant $\epsilon>0$ such that for all sufficiently
+large $X$,
+\[
+ \#\{1\le b\le X:D(b)>\floor{F(b)}\}\ge\epsilon\sqrt X .
+\]
+\end{thm}
+
+The two conclusions together rule out the simplest rounding
+formula suggested by the lower estimate. They give no matching
+upper bound for the number of exceptions. The result leaves
+open whether the remainder $D(b)-F(b)$ is bounded.
+
+\paragraph{Approach.}
+For a sign word supported on $N$ consecutive sites we keep
+its entire correlation, using the same word for the two end
+tests. Completing a square creates a cross term at displacement
+$N/(2\sqrt b)$. We prove it is $o(1/b)$. The diagonal loss is
+strictly larger, of order $1/b$ before rescaling. We also get
+a refinement involving the fractional positions of the simple
+zeros of the minimizing residual.
+
+The overlap estimate needs two kinds of control on the Fourier
+side. A bound on differences of the limiting end gives a weighted
+derivative. A dyadic argument controls the curvature of the
+spectrum near its zeros. We allow an arbitrary closed set of
+spectral zeros, including one of positive Lebesgue measure.
+
+\paragraph{Arithmetic.}
+The strict inequality for many $b$ will use only
+$\sqrt b(D(b)+1-F(b))>1/20$ eventually and a certified interval
+for $\kappa$. A return lemma based on Hales--Jewett works
+uniformly in the coefficient. In particular we do not need to
+know whether $\kappa^2$ is rational.
+
+\newpage
+\section{Variational inputs}
+Use $\wh v(\xi)=\int e^{-it\xi}v(t)\dd t$ and
+$\dd\sigma=\dd\xi/(2\pi)$. Let $K$ be any even continuous
+probability density with finite first absolute moment $\mu$
+and nonnegative integrable Fourier transform $k$. For
+$y\in L^2(\dd\sigma;\mathbb C)$ satisfying
+$y(-\xi)=\overline{y(\xi)}$ set
+\[
+ T(t)=\int_t^\infty K(s)\dd s,\quad
+ g(t)=\int e^{it\xi}\sqrt k\,y\dd\sigma,\quad R=T-g .
+\]
+We use the real inner product on this space. This is the complex
+notation $y=y_1-iy_2$ for the two real coordinates of \cite{A}.
+Symmetrizing keeps $g$ and decreases the norm unless the symmetry
+already holds. The attained variational formula is
+\[
+ c=\min_{K,y}\left(K(0)+\mu+2Y+4J\right),\qquad
+ Y=\int|y|^2\dd\sigma,\quad J=\int_0^\infty |R|.
+\]
+Fix any minimizing pair. We use the following facts
+from \cite{Q,C,O},
+\begin{equation}\label{known}
+ K(0)=c/2,\quad A=-K''(0)=\int\xi^2 k\dd\sigma\ge4K(0)^3,
+ \qquad \int\xi^2|y|^2\dd\sigma<\infty .
+\end{equation}
+The number $A$ is finite, $R\in C^2$, and
+$\mu-2Y<0.39$.
+
+\paragraph{Approaching profiles.}
+For a compactly supported real function $v$ put
+$C_v(t)=\int v(u)v(u+t)\dd u$. The profile statements of
+\cite{C,O,N} give bounded real functions $a_n,b_n$ supported on
+compact subsets of $[0,\infty)$ with $|a_n|\le1$, $m_n\to\infty$
+and $c_n\to c$ such that
+\begin{align}
+ E_n(t)&=2C_{a_n}(t)+C_{b_n}(t),\notag\\
+ f_n(t)&=|t|+2\int_0^{|t|} a_n-c_n,\notag\\
+ \nu_n(t)&=m_n(1-m_n|t|)_++f_n(t)-E_n(t)\ge0.\label{scores}
+\end{align}
+Here and below all these functions are on the real line, with
+zero extension for the profiles.
+\newpage
+Passing to a subsequence, $a_n\to a$ weak-star in $L^\infty$,
+so $f_n\to f$ locally uniformly for
+\[
+ F_a(s)=\int_0^s a,\qquad f(t)=|t|+2F_a(|t|)-c .
+\]
+For every minimizing pair the gap and prefix bounds give
+\begin{align}
+ \sqrt k\,\wh a_n&\to y,\qquad \sqrt k\,\wh b_n\to0
+        \quad\text{in }L^2(\dd\sigma), \qquad
+        \int K\nu_n\to0,\label{gap}\\
+ g&=K*a,\quad aR=|R|\text{ a.e. on }(0,\infty),\qquad
+ F_a(s)\ge Y-\mu/2\quad(s\ge0).\label{sign}
+\end{align}
+Thus $g\in L^1$ on the whole line. Indeed $|g(-t)|\le T(t)$
+for $t\ge0$, and $\int_0^\infty T=\mu/2$.
+
+\begin{lem}\label{uniq}
+The distribution $U=\wh a$ is a locally square-integrable
+function with uniformly bounded $L^2$ norms on unit intervals.
+One has $y=\sqrt k\,U$ almost everywhere and $\wh g=kU$.
+The limiting end $a$ is independent of the subsequence and of
+the sequence of approaching profiles.
+\end{lem}
+\begin{proof}
+Put $U_n=\wh a_n$. For $\psi(t)=(1-|t|)_+$ the total
+$\int\psi|E_n|$ is bounded uniformly in $n$. Indeed
+$\int\psi E_n\ge0$ by positive definiteness and the positive
+part is bounded by \eqref{scores}. Since $\wh\psi$ is nonnegative
+and bounded below by a positive constant on $[-1,1]$, testing
+$E_n$ against $\psi(t)\cos(pt)$ gives
+\[
+ \int_{p-1}^{p+1}|U_n|^2\dd\sigma\le C\quad (p\in\R).
+\]
+Distributional convergence therefore gives weak $L^2$ convergence
+on each compact interval. The first relation of \eqref{gap}
+gives $y=\sqrt k\,U$ locally and hence globally. Fourier
+inversion gives $\wh g=kU$.
+\newpage
+To see uniqueness take two limiting ends. Their difference $v$
+has Fourier transform zero on an interval about zero since
+$k(0)=1$, using the same minimizing pair for both limits.
+The function $w=v*(e^{-t}\ind_{t\ge0})$ is supported on
+$[0,\infty)$ and has Fourier transform
+$V=\wh v/(1+i\xi)\in L^2$ by the unit interval estimate.
+In particular $w\in L^2$. The Cauchy integral
+\[
+ i\int \frac{V(\xi)}{\xi-z}\dd\sigma
+\]
+is analytic off the real axis and continues across the interval
+of vanishing. This follows by Cauchy--Schwarz on compact subsets
+of that domain. By Plancherel it is
+$\int_0^\infty w(t)e^{-itz}\dd t$ for $\Im z<0$ and
+$-\int_{-\infty}^0 w(t)e^{-itz}\dd t=0$ for $\Im z>0$.
+Indeed $i/(\xi-z)$ is obtained by integrating
+$e^{it(\xi-z)}$ on the corresponding half-line with that sign.
+Thus it vanishes identically. Fourier uniqueness on the line
+$\Im z=-1$ gives $w=0$, hence $v=0$.
+This also proves weak-star convergence of the entire sequence
+by subsequential compactness on the bounded set, since $L^1$
+is separable.
+\end{proof}
+
+\section{A shift inequality}
+For $p\in\R$ put $B_p(t)=1-\cos(pt)$.
+We will use two bounds in which the same function $U$ occurs
+at nearby frequencies.
+\begin{lem}\label{shifts}
+For every $p$,
+\begin{align}
+ 2\int (k(\xi-p)-k(\xi))|U|^2\dd\sigma
+     &\le -\int B_p fK ,\label{shift0}\\
+ 2\int k(\xi)|U(\xi+p)-U(\xi)|^2\dd\sigma
+     &\le -\int B_p fK+4\int B_p ag .\label{shift1}
+\end{align}
+All physical integrals without limits are over the real line.
+\end{lem}
+\newpage
+\begin{proof}
+The score formula and \eqref{gap} give
+\begin{align*}
+ \limsup_n 2\int k(\xi-p)|U_n(\xi)|^2\dd\sigma
+ &\le \lim_n\int\cos(pt)K(t)E_n(t)\dd t\\
+ &=K(0)+\int\cos(pt)f(t)K(t)\dd t\\
+ &=2Y-\int B_p fK .
+\end{align*}
+The first inequality drops a nonnegative spectral term from
+$b_n$. The limit uses $|f_n(t)|\le C+3|t|$, the first moment
+of $K$ and $\int K\nu_n\to0$. The equality at $p=0$ uses
+\eqref{gap}. Passing to the weak limit on each finite frequency
+interval and then exhausting the line proves \eqref{shift0}.
+
+For the cross term, $\sqrt k\,U_n(\cdot+p)$ converges weakly
+in $L^2$ to $\sqrt k\,U(\cdot+p)$ by boundedness just proved
+and local weak convergence. Hence
+\[
+ \Re\int k(\xi)U(\xi+p)\overline{U(\xi)}\dd\sigma
+   =\lim_n \Re\int U_n(\xi+p)\overline{\wh g(\xi)}\dd\sigma
+   =\int \cos(pt)a(t)g(t)\dd t .
+\]
+Here $g\in L^1\cap L^2$ by boundedness. Subtract the case
+$p=0$ and expand the difference square using \eqref{shift0}
+to obtain \eqref{shift1}.
+\end{proof}
+
+\begin{thm}\label{moments}
+Write $\gamma=c+\mu-2Y<1.94$. Every minimizing pair satisfies
+\begin{equation}\label{moment}
+ \int_0^\infty t^3K(t)\dd t+2\int_0^\infty t^2|R(t)|\dd t
+       \le \gamma\int_0^\infty t^2 K(t)\dd t<\infty .
+\end{equation}
+Moreover $\int t^2|g(t)|\dd t<\infty$. On $\Omega=\{k>0\}$
+we can take $U$ to be $C^2$, with
+\[
+ \int_\Omega k|U'|^2\dd\sigma<\infty .
+\]
+\end{thm}
+\newpage
+\begin{proof}
+Average \eqref{shift1} in $p$ against a centered Gaussian of
+variance $h^2$. Put $\rho(t)=\exp(-h^2t^2/2)$, $w=1-\rho$.
+Discard the nonnegative left side, use $ag=aT-|R|$ on the
+positive half-line and divide by two to get
+\[
+ \int_0^\infty w\big((t+2F_a-c)K+2|R|\big)
+              \le 2\int_0^\infty w aT .
+\]
+All integrals are absolutely convergent. By Fubini and integration
+by parts the last integral without the factor two equals
+\[
+ \int_0^\infty K(s)\left(w(s)F_a(s)-
+                      \int_0^s w'(t)F_a(t)\dd t\right)\dd s .
+\]
+Use $w'\ge0$ on the half-line and $F_a\ge Y-\mu/2$.
+The terms with $w F_a K$ cancel, leaving
+\[
+ \int_0^\infty w(t)\big((t-\gamma)K(t)+2|R(t)|\big)\dd t\le0 .
+\]
+To avoid assuming any higher moment, put the negative part
+of $(t-\gamma)K$ on the right. It has compact support.
+Divide by $h^2/2$ and use Fatou as $h\downarrow0$ on the left
+and dominated convergence on the right. This proves finiteness
+of the third moment, hence of the second, and gives
+\eqref{moment}. The bound on $\gamma$ follows from \eqref{known},
+the bound on $\mu-2Y$ and $c<1.55$ from \cite{D}.
+
+Since $\int_0^\infty t^2T(t)\dd t=\frac13\int_0^\infty t^3K(t)\dd t$,
+the claim for $g$ follows by the same bounds as for integrability.
+We now have $k\in C^3$ and $\wh g\in C^2$. On $\Omega$,
+$U=\wh g/k$ almost everywhere, so we use that representative.
+Divide \eqref{shift1} by $p^2$. The right side stays bounded
+as $p\to0$ by $B_p(t)\le p^2t^2/2$ and the moments just proved.
+Fatou gives the derivative estimate.
+\end{proof}
+
+In particular $\int |t|^3K\le\gamma^3$ by H\"older and total
+mass one. This is uniform among all optimizers.
+\newpage
+\section{Curvature near the spectral zeros}
+
+The next estimate addresses a difficulty in differentiating an
+expression involving $U$ twice. Boundedness of $k''$ by itself
+would require $U$ to be square-integrable on the whole line.
+Lemma~\ref{uniq} gives only a local bound.
+
+\begin{lem}\label{curv}
+For every minimizing pair we have
+\[
+ \int |k''|\,|U|^2\dd\sigma<\infty .
+\]
+\end{lem}
+\begin{proof}
+Set
+\[
+ D_h(\xi)=\frac{k(\xi+h)+k(\xi-h)-2k(\xi)}{h^2}
+ \qquad (0<h\le1).
+\]
+Adding \eqref{shift0} at both signs and using
+Theorem~\ref{moments} gives
+\begin{equation}\label{signed}
+ \int D_h |U|^2\dd\sigma
+     \le -h^{-2}\int B_h fK
+     \le \tfrac12\int t^2 |f(t)| K(t)\dd t .
+\end{equation}
+For $0<h\le1/R$ we have uniformly in $\xi$
+\[
+ |D_h(\xi)-k''(\xi)|\le
+ C\int t^2\min((t/R)^2,1)K(t)\dd t=:e_R .
+\]
+Indeed bound the difference of $2(1-\cos v)$ and $v^2$ by
+$C v^2\min(v^2,1)$ in the defining Fourier integral.
+Also $D_h\ge -2h^{-2}k$ by nonnegativity.
+
+Consider the bands $R\le1+|\xi|<2R$ for $R=2^j$, $j\ge0$.
+There we have for all $0<h\le1$
+\[
+ (D_h)_-\le 2R^2 k+2e_R .
+\]
+Here $x_-=\max(-x,0)$. For $h\ge1/R$ the assertion follows
+immediately, and for smaller $h$ compare $D_h$ with $D_{1/R}$
+through $k''$.
+\newpage
+The integral of the first term against $|U|^2\dd\sigma$ summed
+over bands is finite since $k|U|^2=|y|^2$ and \eqref{known}
+holds. For the second use Lemma~\ref{uniq} to bound the mass
+of a band by $C R$. The geometric sum satisfies
+\[
+ \sum_{R=1,2,4,\ldots} R\min((t/R)^2,1)\le C|t| ,
+\]
+by splitting at $R=|t|$. Thus $\sum R e_R<\infty$ by the
+third moment. This controls the negative part uniformly.
+Equation \eqref{signed} now bounds the integral of $|D_h|$
+uniformly. Fatou proves the lemma.
+\end{proof}
+
+\section{Decay of the overlap}
+Define the real function
+\[
+ \Psi(L)=\int e^{iL\xi} y(\xi)^2\dd\sigma .
+\]
+This involves the complex square, since the second end will
+be reflected. Write $G=\wh g=kU$.
+
+\begin{thm}\label{tail}
+For every minimizing pair, $\Psi(L)=o(|L|^{-2})$ as
+$|L|\to\infty$.
+\end{thm}
+\begin{proof}
+Put $Z=y^2=kU^2\in L^1$. We claim the distributional identity
+\begin{equation}\label{second}
+ Z''=2G''U-k''U^2+2\ind_\Omega k(U')^2 .
+\end{equation}
+The last two terms are integrable by Theorem~\ref{moments} and
+Lemma~\ref{curv}. The first is locally integrable and tempered
+by boundedness of $G''$ and Lemma~\ref{uniq}.
+
+On $\Omega$ ordinary differentiation gives
+\[
+ Z'=k'U^2+2kUU',\qquad
+ Z''=2G''U-k''U^2+2k(U')^2.
+\]
+On the closed set $\{k=0\}$, $G=0$ everywhere. Indeed
+$|G|^2=k^2|U|^2$ almost everywhere and $k$ vanishes at least
+quadratically at each zero. Continuity of $G$ and local square
+integrability of $U$ force the assertion.
+\newpage
+Thus $G''=k''=0$ almost everywhere on that set, by Taylor
+expansion at each nonisolated zero along a sequence of other zeros.
+This handles the right side of \eqref{second} there.
+
+For clarity, there are no additional boundary distributions.
+On each component interval of $\Omega$ use a smooth test
+cut off within distance $\delta$ of each finite endpoint,
+equal to the original test beyond distance $2\delta$.
+Take the cutoff derivatives of orders one and two bounded by
+$C/\delta$ and $C/\delta^2$. The ordinary identity tested
+against this product expresses the integral of $Z$ against its
+second derivative. Within the two boundary pieces
+$|Z|\le C\delta^2|U|^2$ since $k=k'=0$ at the endpoints
+and $k''$ is bounded. The terms with derivatives of the cutoff
+therefore tend to zero for each component. Now sum the resulting
+identities over components, using local absolute integrability
+of both $Z$ and the right side of \eqref{second}. This proves
+\eqref{second} globally, including the case of infinitely many
+components.
+
+The last two terms of \eqref{second} have inverse transforms
+vanishing at infinity by the Riemann--Lebesgue lemma.
+For $G'' U$ the inverse transform is the convolution
+\[
+ (-t^2g)*a .
+\]
+It too is continuous and vanishes at infinity. In fact
+$-t^2g\in L^1$ by Theorem~\ref{moments}. Approximate it in
+$L^1$ by Schwartz functions. The convolutions converge uniformly
+since $|a|\le1$. Each approximating Fourier transform times
+$U$ is integrable by Lemma~\ref{uniq}, and these products tend
+to $G''U$ in tempered distributions by uniform convergence of
+the multipliers. This proves the asserted inversion and decay.
+
+Taking inverse transforms in \eqref{second} now yields
+$-L^2\Psi(L)\to0$.
+\end{proof}
+
+The same calculation with complex conjugates gives
+$\int e^{iL\xi}|y(\xi)|^2\dd\sigma=o(|L|^{-2})$.
+Indeed replace $U^2$ and $(U')^2$ by absolute squares and
+$G''U$ by $\Re(G''\overline U)$. Reflection of $a$ preserves
+all the convolution estimates.
+\newpage
+\section{The two ends of one word}
+Fix a feasible set $A_0$ in $\{0,\ldots,N-1\}$, put
+$z_i=2\ind_{A_0}(i)-1$ on these sites and zero elsewhere, and set
+\[
+ r=2\sqrt b,\qquad S=4b-N,\qquad L=N/r .
+\]
+Use the step function $v(t)=z_{\floor{rt}}$ and its reflection
+$v^*(t)=v(L-t)$ up to null sets. Define
+\begin{align*}
+ W(t)&=r(1-r|t|)_++|t|+\int_0^{|t|}(v+v^*)-C_v(t),\\
+ D_r&=K(0)-\int r(1-r|t|)_+K(t)\dd t .
+\end{align*}
+We have $W\ge S/r$. At zero $rW(0)=r^2-N=S$.
+At $t=j/r$ for $1\le j\le N$,
+\[
+ rW(t)= j+\sum_{i<j,\ i\ge0}(z_i+z_{N-1-i})
+        -\sum_i z_i z_{i+j}=4(|A_0|-r_{A_0}(j))-N .
+\]
+This is at least $S$ by feasibility. Later values increase
+and cell overlaps give exact linear interpolation.
+
+Write $V=\sqrt k\,\wh v$ and $\mathcal J_L u(\xi)=
+e^{-iL\xi}\overline{u(\xi)}$. The latter is an isometric
+involution taking $V$ to $\sqrt k\,\wh{v^*}$. Put
+$J_w=\int_0^\infty (|R|-wR)$ for either $w=v,v^*$.
+We have the exact identity
+\begin{align}
+ c-S/r={}& D_r-2\Psi(L)+\int (W-S/r)K\notag\\
+  &+\norm{V-y-\mathcal J_L y}_2^2+2(J_v+J_{v^*}).\label{finish}
+\end{align}
+Indeed $\int C_v K=\norm V_2^2$ and the prefix integral
+against $K$ is $2\int_0^\infty (v+v^*)T$. Substitute
+$T=g+R$. The integrals against $g$ are the scalar products
+with $y$, and $\la{y,\mathcal J_L y}=\Psi(L)$.
+Expansion of the square and $c=K(0)+\mu+2Y+4J$ give
+\eqref{finish}.
+\newpage
+\begin{proof}[Proof of the lower estimate in Theorem~\ref{main}]
+Since $N\ge b+1$, we have $L\ge r/4$. Theorem~\ref{tail}
+therefore gives $\Psi(L)=o(r^{-2})$ uniformly in the choice of
+feasible ruler. Since $K$ is even and $C^2$,
+\[
+ D_r=\int_{-1}^1(1-|s|)(K(0)-K(s/r))\dd s
+           =\frac{A}{12r^2}+o(r^{-2}) .
+\]
+Drop the nonnegative terms on the right of \eqref{finish}
+after the overlap. Taking $N=D(b)+1$ gives
+\[
+ \sqrt b\,\big(D(b)+1-F(b)\big)
+   =\frac{r^2}{2}\big(c-S/r\big)\ge\frac{A}{24}+o(1) .
+\]
+Apply \eqref{known}, $K(0)=\kappa/4$ and $\kappa>3.09$
+from \cite{D} to obtain the stated constants. Eventually
+$D(b)+1>F(b)$, which gives the integer lower bound.
+\end{proof}
+
+\paragraph{Refinement from the residual.}
+For any fixed finite list $I$ of distinct positive simple zeros
+of $R$ we obtain
+\begin{equation}\label{extra}
+ \sqrt b\,(D(b)+1-F(b))\ge
+ \frac{A}{24}+2\sum_{s\in I}|R'(s)|\,\dist{rs}^2+o(1),
+\end{equation}
+where $\dist{x}$ is distance to the nearest integer. In fact,
+for large $b$ these zeros are in distinct cells in $[0,L]$.
+If a zero is interior to its cell, a constant sign on that cell
+must be opposite to the sign of $R$ on one side. By Taylor
+expansion, the contribution to each $J_w$ is at least
+\[
+ |R'(s)|\,\dist{rs}^2/r^2-O_s(r^{-3}).
+\]
+At a cell boundary this holds by nonnegativity. Insert in
+\eqref{finish}. The estimate requires no assumption that all
+zeros are simple or that the list is nonempty.
+\newpage
+\paragraph{Saturation near the bound.}
+Let $B\subset[0,\infty)$ be compact with $k_*=\min_B K>0$.
+Take a feasible $A_0$ on $N=D(b)+1$ sites. For all large $b$,
+one may add
+\[
+  2k_*\sum_{\substack{j\ge1\\j/r\in B}}
+         (|A_0|-r_{A_0}(j)-b)
+\]
+to the right of \eqref{extra}, including when the list of simple
+zeros is empty. Indeed the indices in this last sum
+satisfy $j<N$. Their heights in $W-S/r$ are four times the
+integer excess divided by $r$. Each associated linear hat has
+integral $1/r$ on the positive half-line, and $K\ge k_*/2$
+on its support by uniform continuity. Include also the negative
+half-line and multiply by $r^2/2$.
+Consequently along any sequence with
+$\sqrt b(D(b)+1-F(b))=O(1)$, all but boundedly many of these
+indices must have $r_{A_0}(j)=|A_0|-b$.
+
+\section{The floor is strictly too small many times}
+
+\begin{lem}\label{recur}
+There exists an integer $C\ge1$ such that for every real
+$\alpha$ and every positive integer $M$ one can choose an
+integer $1\le d\le C$ so that $n=12+2Md$ satisfies
+\[
+ \dist{(n^2-144)\alpha}<3/2000 .
+\]
+\end{lem}
+\begin{proof}
+Use the three-term arithmetic progression theorem with
+$2000^2$ colors. For completeness the required bounded step
+follows directly from the Hales--Jewett theorem \cite{HJ}.
+Take its dimension $C$ on the alphabet $\{0,1,2\}$ with this
+number of colors. Given a coloring of the nonnegative integers,
+color each word by the color of its letter sum. A monochromatic
+line gives three sums $j,j+d,j+2d$ of the same color,
+where $d$ is the number of variable positions.
+\newpage
+Color $j$ by the two intervals of length $1/2000$ in the
+equal half-open partition of $[0,1)$ containing the respective
+fractional parts of
+\[
+ u(j)=2M^2\alpha j^2,\qquad v(j)=48M\alpha j .
+\]
+Take a monochromatic progression. The two consecutive
+differences of $u$ and the first difference of $v$ each differ
+from an integer by less than $1/2000$. Use the identity
+\[
+ (n^2-144)\alpha
+    =u(j+2d)-2u(j+d)+u(j)+v(j+d)-v(j) .
+\]
+This proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of the strict inequalities in Theorem~\ref{main}]
+Use the interval from \cite{D} to obtain
+\[
+ 3.099021085<\kappa<3.099029788,\qquad
+ 14.993<144/\kappa^2<14.995 .
+\]
+Take $\alpha=1/\kappa^2$ in Lemma~\ref{recur}.
+For each $M$ we have an $n$ and a positive integer $b$ with
+\[
+ 0<b-n^2/\kappa^2<9/1000,\qquad b>M .
+\]
+Indeed add 15 to the integer approximating the phase difference,
+and use $n\ge12+2M$ and $\kappa<4$. Hence
+\[
+ 0<(\kappa\sqrt b-n)\sqrt b
+   =\frac{(\kappa^2 b-n^2)\sqrt b}{\kappa\sqrt b+n}
+   <\frac1{20}.
+\]
+On the other hand $\sqrt b(D(b)+1-F(b))>1/20$ for large $b$.
+Thus $F(b)<4b-n<D(b)+1$, giving $D(b)>\floor{F(b)}$.
+
+For $M\le\sqrt X/(4C)$ and large $X$ all these $b$ are at most
+$X$ since $n\le12+\sqrt X/2$ and $\kappa>3$. Omit a fixed
+initial segment of $M$ to apply the lower estimate. The integer
+$b$ determines $n=\floor{\kappa\sqrt b}$, and hence for each
+$d\in[1,C]\cap\Z$ there is at most one possible $M$. This gives
+at least $\sqrt X/(8C^2)$ distinct examples for sufficiently
+large $X$.
+\end{proof}
+\newpage
+\section{Scope of the verification}
+The repository contains the following Lean checks.
+\begin{itemize}
+\item \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/Returns.lean}{\texttt{Returns.lean}}
+proves Lemma~\ref{recur} from the Hales--Jewett theorem in
+Mathlib.
+\item \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/Rounding.lean}{\texttt{Rounding.lean}}
+uses the earlier interval for twice the supremum of all profile
+levels. The theorem \texttt{GolombReturn.batch} proves the
+existence of the uniform $C$ and the stated close returns
+unconditionally. The rounding implications use the explicitly
+defined hypothesis \texttt{Lower}. The theorem
+\texttt{GolombReturn.arbitrarily\_large} gives arbitrarily
+large strict exceptions assuming that hypothesis eventually
+for the exact diameter.
+\end{itemize}
+The analytic lower estimate supplying this hypothesis and the
+final count of distinct exceptions have written proofs.
+The preprint is subject to independent review. It gives no
+effective threshold for the eventual lower bound.
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/a2d6c576c0fb17ce1fa97e7eda74a8139fe1bd0d/Quadratic.pdf}{Companion preprint}, 2026.
+\bibitem{C} holy-liu. \emph{Zeros and sign changes for the fixed-surplus
+Golomb optimizer}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/2c07cd788ed7244a3f3fa9f89b1ba99084a6feb9/Contact.pdf}{Companion preprint}, 2026.
+\bibitem{O} holy-liu. \emph{Common zeros in the fixed-surplus Golomb
+variational problem}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/6b3e66f8d27be27b092649e0c444adcea8d79b38/Oscillation.pdf}{Companion preprint}, 2026.
+\bibitem{N} holy-liu. \emph{A common measure on the zeros of optimal
+Golomb densities}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/9cd2f726fff0b8030af32c909c51a786fc252360/Nonanalytic.pdf}{Companion preprint}, 2026.
+\bibitem{R} holy-liu. \emph{A one-sided constant error and a smaller
+remainder for fixed-surplus Golomb rulers}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/a2d6c576c0fb17ce1fa97e7eda74a8139fe1bd0d/Remainder.pdf}{Companion preprint}, 2026.
+\bibitem{D} holy-liu. \emph{Correcting the diagonal of the Golomb profile problem}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/35b6452b5bbe396d811c5153cf381b376b48bca7/Correction.pdf}{Companion preprint}, 2026.
+\bibitem{HJ} Mathlib contributors. \emph{The Hales--Jewett theorem}.
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/HalesJewett.html}{Mathlib.Combinatorics.HalesJewett}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+'GolombReturn.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GolombReturn.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GolombReturn.floor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GolombReturn.floor_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GolombReturn.arbitrarily_large' depends on axioms: [propext, Classical.choice, Quot.sound]
