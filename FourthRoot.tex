@@ -481,7 +481,7 @@ With the probability convention of Section~5, we have
 \end{lem}
 \newpage
 \begin{proof}
-For every fixed $0\le k\le J$ and $|d|\le 2B$, the quantity
+For every fixed $0\le k\le J$ and $|d|\le 3B$, the quantity
 $(\Td^k f)_d$ is a linear combination of centered correlations
 with squared coefficient sum at most one on the signed lags,
 by contraction and self-adjointness. The coefficients are
@@ -492,11 +492,11 @@ sums. Symmetrizing can only decrease these bounds.
 Thus \eqref{hw} permits
 \[
  \max_{k,d}|(\Td^k f)_d|\le C P\sqrt L,\qquad
- \max_{|d|\le2B}|q_d|\le C J P\sqrt L/W
+ \max_{|d|\le3B}|q_d|\le C J P\sqrt L/W
 \]
 simultaneously with the Fourier bounds above.
 
-At $d\le B$ there are $W-d$ pairs. The entries to be summed
+At $1\le d\le 3B$ there are $W-d$ pairs. The entries to be summed
 are periodic in the starting site with period $\ell$, because
 both projections use whole cells. Their absolute values are
 at most four times the last coefficient bound, since the row
@@ -508,8 +508,11 @@ and telescoping,
   &=-f_d+(\Td^J f)_d+
    O\big((B+\ell J) P\sqrt L/W\big).\label{boundary}
 \end{align}
-The error is $O(m^{5/3}\sqrt L)$. On the first $2R$ lags
-its sum of absolute values is $o(m^6)$.
+The error is $O(m^{5/3}\sqrt L)$. Hence $b_d=O(P\sqrt L)$
+also for $B<d\le3B$. For $d>3B$ it vanishes since $q$
+is supported on $[-2B-R,2B+R]$ and the projections extend
+this by at most $2\ell$.
+On the first $2R$ lags the summed error is $o(m^6)$.
 To bound the other terms of $e+b$ on these lags, note that
 $\Td^J f$ there uses only $|j|\le3R$. Apply \eqref{sup} to
 $f$ restricted to these indices, then restrict the output

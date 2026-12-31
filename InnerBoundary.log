@@ -1,0 +1,3 @@
+'InnerBoundary.Gap.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InnerBoundary.Estimate.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InnerBoundary.Estimate.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Thirty exact minima](Finite.md) · [Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [All-b lower bound](Effective.pdf) · [Floor obstruction](Overlap.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Upper certificates](Envelope.pdf) · [Diagonal correction](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Thirty exact minima](Finite.md) · [Exact recurrence](Pruned.pdf) · [State lower bounds](Rectangles.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [All-b lower bound](Effective.pdf) · [Floor obstruction](Overlap.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Upper certificates](Envelope.pdf) · [Diagonal correction](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -33,6 +33,28 @@ python -c "from subexp import minimum, divide; print(minimum(2, engine=divide))"
 ~~~sh
 python check_adaptive.py
 python adaptive.py 4
+~~~
+
+### Which approaches require many states?
+
+[Rectangle bounds](Rectangles.pdf) ([LaTeX](Rectangles.tex)) studies the Boolean test on a proposed set of marks. Write $N$ for the number of sites. For sufficiently large $N$ and some fixed large $C$, the results apply in the window
+
+$$
+C N^{1/4}(\log N)^{6/5}\le (\kappa/2)\sqrt N-(4b-N)\le 2C N^{1/4}(\log N)^{6/5}.
+$$
+
+* In **every fixed order**, recognizing the full family in one pass requires $2^{\Omega(N)}$ states.
+* Even a cover of the accepting inputs by products across different balanced partitions needs $2^{\Omega(N/\sqrt{\log^* N})}$ products. This also gives lower bounds for syntactic read-once branching programs and decomposable negation normal forms.
+* There is a set of just $O(\log N)$ distances whose terminal test is reached for every choice of pivots with the stated zero pruning. Its log cover number is of order $N/\sqrt{\log^* N}$, matching the scale of the upper bound for a terminal test.
+
+The distinction matters for the minimum. A procedure that returns only $D(b)$ can bypass these representations and can stop before reaching the displayed window. A lower bound for computing the number $D(b)$ remains open here.
+
+[Small example](widths.py) ([output](widths.log)). At 14 sites and $b=4$ the least possible maximum number of distinct residual functions in a layer, over all fixed orders, is 229 for the full test and 15 for forcing failures at distances 1 through 4. The example uses an exponential truth table. The asymptotic proof is separate and relies on the planting argument in Sections 8–10.
+
+**Proof detail, 1 January 2027.** Page 11 of [FourthRoot.pdf](FourthRoot.pdf) now tracks the mean of the balanced correction beyond $B$, including the lags through $3B$. The coefficient estimate uses the same input support there. This clarifies the long-distance step without changing the theorem.
+
+~~~sh
+python widths.py
 ~~~
 
 ## A directly computable lower bound
@@ -198,6 +220,8 @@ This excludes all such cubic, quintic and septic splines and the even convolutio
 | [Dyadic.lean](Dyadic.lean), [Corrected.lean](Corrected.lean) | Exact correction by two short rows, passage to the endpoint and the integer lower criterion. |
 | [SignedGram.lean](SignedGram.lean), [SignedBound.lean](SignedBound.lean) | Autocorrelation positivity suffices for signed averaging, including all refined rates. |
 | [PowerCheck.lean](PowerCheck.lean), [Passes.lean](Passes.lean), [Blocks.lean](Blocks.lean) | All signed coefficients are uniquely determined by one integer product per pair of rows, with linear passes to test the scores. |
+| [Splice.lean](Splice.lean) and [Ternary.lean](Ternary.lean) | Exchange identity and finite size bound for a collection in one rectangle, given the groups and coverage hypotheses. |
+| [InnerBoundary.lean](InnerBoundary.lean) and [Reach.lean](Reach.lean) | Product inequality from a one-sided variance estimate, necessity and sufficiency of branch witnesses, and the implication from exact patterns to a terminal visit. The asymptotic construction is a written proof. |
 | [Halves.lean](Halves.lean) | The signed test with a half weight at zero for all positive real scales and the product inequality after removing the scale. |
 | [Narrow.lean](Narrow.lean) and its six data modules | Both sides of the earlier interval for the unrestricted profile problem. |
 | [DeepV.lean](DeepV.lean), [DeepX.lean](DeepX.lean) and [BlockID.lean](BlockID.lean) | Stronger lower bound $3.09902581772$ for the same supremum. |
@@ -239,11 +263,18 @@ lake exe cache get
 lake build Volume
 lake env leanchecker --verbose Volume
 lake build Folded
+lake build Reach
+lake build InnerBoundary
+lake build Ternary
 lake env leanchecker --verbose Exact
 lake env leanchecker --verbose Adaptive
 lake env leanchecker --verbose Scan
 lake env leanchecker --verbose Visit
 lake env leanchecker --verbose Folded
+lake env leanchecker --verbose Reach
+lake env leanchecker --verbose InnerBoundary
+lake env leanchecker --verbose Splice
+lake env leanchecker --verbose Ternary
 lake build FullMesh
 lake env leanchecker --verbose Scalar
 lake env leanchecker --verbose Rows

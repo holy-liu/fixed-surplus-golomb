@@ -1,0 +1,3 @@
+'Exchange.slice_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.decode_all' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,779 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Rectangle bounds for fixed-surplus Golomb rulers},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Rectangle bounds for fixed-surplus Golomb rulers}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\Td}{\mathcal T}
+\newcommand{\Ld}{\mathcal L}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cost}{\mathcal W}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Core}{\mathcal I}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Rectangle bounds for fixed-surplus\\[4pt] Golomb rulers\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 1 January 2027\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+We study a Boolean function on the sites of an integer ruler.
+It tests all the distance constraints at a prescribed surplus.
+Within the fourth-root error term of the first feasible length,
+every cover of its accepting inputs by balanced rectangles needs
+$2^{\Omega(N/\sqrt{\lgstar N})}$ rectangles, even allowing
+different partitions on different rectangles. A single partition
+costs $2^{\Omega(N)}$. We also exhibit an unavoidable terminal
+subproblem of a pruned counting recurrence. Its rectangle cover
+number matches the known upper bound on the logarithmic scale
+up to constants. A ternary encoding of crossing pairs makes the
+losses for many different distances add up. We give Lean proofs
+of the encoding bound, a product inequality and branch criteria.
+The minimum diameter by itself could be easier to compute.
+\end{abstract}
+
+\section{What is being counted}
+Use $N$ sites $\{0,\ldots,N-1\}$. For a set of marks $A$ and a
+positive distance $d$, put
+\[
+ r_A(d)=\#\{i\in A:i+d\in A\},\qquad
+ u_A(d)=|A|-r_A(d),\qquad
+ \V(A)=\{1\le d<N:u_A(d)<b\}.
+\]
+Here $b$ is a positive integer. The two predicates of interest are
+\[
+ G(A)=\ind_{\{|A|>b,\ \V(A)=\varnothing\}},\qquad
+ T_S(A)=\ind_{\{|A|>b,\ S\subseteq\V(A)\}} .
+\]
+The first solves the membership test arising from the question of
+Gupta and O'Bryant \cite[Section 7, Problem 1]{GO}. The multiplicity
+allowed is $|A|-b$. The minimum diameter $D(b)$ is one less than
+the least $N$ with a nonzero $G$.
+\newpage
+\section{Results}
+A rectangle on a partition $X,Y$ of the sites is a product of
+two sets of bit strings on $X$ and $Y$. Call it balanced if both
+sides have size at least $N/3$. Write $\rho(f)$ for the minimum
+number of balanced rectangles whose union equals $f^{-1}(1)$.
+They may overlap. Write $\rho_1(f)$ for the minimum with a
+single common partition. Logarithms are natural except that
+$\lgstar$ counts iterations of $\log_2$ down to one. Put
+\[
+ c=\kappa/2,\qquad a_N=N^{1/4}(\log N)^{6/5},\qquad
+ w_N=N/\sqrt{\lgstar N},
+\]
+where $D(b)=4b-\kappa\sqrt b+o(\sqrt b)$
+\cite{Maj,Q}. We use the quantitative construction in \cite{Q}.
+
+\begin{thm}\label{main}
+For some absolute $C>0$, for all sufficiently large $N$ and
+all integers $b$ satisfying
+\begin{equation}\label{window}
+ c\sqrt N-2Ca_N\le 4b-N\le c\sqrt N-Ca_N,
+\end{equation}
+the following hold.
+\begin{enumerate}
+\item $\log \rho(G)=\Omega(w_N)$ and $\log \rho_1(G)=\Theta(N)$.
+\item There is a set $S$ of $O(\log N)$ distances such that
+every $U\subseteq S$ occurs as the entire set $\V(A)$ of some
+word with $|A|>b$. Moreover
+\[
+ \log \rho(T_S)=\Theta(w_N),\qquad
+ \log \rho_1(T_S)=\Theta(w_N).
+\]
+\item The zero-pruned recurrence of \cite{P} at $N$ visits the
+terminal predicate $T_S$. This remains true for arbitrary choices
+of the next test, even dependent on the current subproblem,
+when the zero test is the only reason for skipping a second child.
+\end{enumerate}
+\end{thm}
+
+By the upper and lower bounds of \cite{Q},
+$0\le N-1-D(b)=O(a_N)$ on this window for large enough $C$.
+The theorem concerns fixed-length counts and representations.
+An increasing search for the first success can stop before $N$.
+The theorem supplies no time lower bound on computing $D(b)$ alone.
+\newpage
+\section{Consequences for representations}
+The two types of cover distinguish changing the order in advance
+from changing it as a function of the input.
+
+\paragraph{Reading each site once.}
+A program reading in a fixed order gives a cover with a single
+partition. Split the order in half. At a state take all prefixes
+leading to it and all suffixes accepted from it. Thus even the
+best fixed order needs exponentially many states for $G$.
+For $T_S$ the lower bound is $\exp(\Omega(w_N))$.
+
+More generally consider a finite acyclic branching program with no
+repeated query on any source-to-sink path, allowing nondeterministic
+choices. It can use different orders. To include skipped variables,
+label each vertex by the union of the variables queried strictly
+before reaching it on any path. None of these variables can occur
+on any continuation. For an edge, query the missing variables in
+the destination label on that edge, ignoring their values.
+Include all variables in the label of a common terminal.
+This costs at most $O(N)$ vertices per edge and makes the set
+already read at each vertex independent of the incoming path.
+Split accepting paths at the first vertex with $\floor{N/2}$ read
+variables, subdividing query chains as needed. Splicing paths there
+gives a balanced rectangle per vertex. Thus either predicate
+requires size $\exp(\Omega(w_N))$, measuring vertices and edges.
+For a fixed order, ignored queries can be inserted in order.
+
+\paragraph{Decomposable circuits.}
+The same bound applies to decomposable negation normal forms,
+by the rectangle method of Bova et al.\ \cite{BCMS}. To recall
+the argument, leaves are literals or constants, and the inputs to
+an AND gate involve disjoint sets of variables. Take fan-in two,
+equalize the sets at OR gates by adjoining tautologies over
+missing variables, and include all variables at the output.
+The cost is polynomial. From a true output follow a true input
+of each OR and the larger input of each AND while the variable
+set has size greater than $2N/3$. A gate on a balanced set is
+reached. Its satisfying assignments can be combined with every
+outside assignment witnessing such a path, since the siblings
+at AND gates are disjoint from its variables. This gives a cover
+indexed by gates.
+
+The argument uses rectangles contained in the accepting set.
+An arithmetic algorithm can add and subtract counts of sets that
+include rejected words. We apply the lower bound to the terminal
+tests of \cite{S,P}.
+\newpage
+\section{The exchange calculation}
+For words $A,B$ denote by $A|B$ the word taking bits from $A$ on
+$X$ and $B$ on $Y$. Write $\delta_i=\ind_A(i)-\ind_B(i)$.
+Expanding each pair separately gives
+\begin{equation}\label{splice}
+ u_{A|B}(d)+u_{B|A}(d)-u_A(d)-u_B(d)
+   =\sum_{\substack{0\le i<N-d\\ i,i+d\ {\rm separated}}}
+      \delta_i\delta_{i+d}.
+\end{equation}
+Indeed the cardinalities cancel, as do pairs on a single side.
+Either orientation of a crossing pair gives the same product.
+
+Let $\Core$ be a set of sites, called the core, and take a collection
+of words all agreeing off it. For a set $S$ of distances and a
+sign $s=1$ or $-1$, suppose the words obey
+\begin{equation}\label{near}
+ s(u_A(d)-b)\le h\qquad(d\in S),
+\end{equation}
+and all their pairwise splices satisfy
+\begin{equation}\label{pass}
+ s(u_{A|B}(d)-b)\ge0\qquad(d\in S).
+\end{equation}
+We use an integer $h\ge0$. In a rectangle for $G$ we use $s=1$.
+In one for $T_S$ we use $s=-1$. The weak sign condition in
+\eqref{pass} suffices also in this second case.
+
+Consider a group of disjoint crossing pairs $(i,i+d)$ at a
+single distance. Assume that on every other crossing pair of that
+distance the words being compared agree on at least one endpoint.
+Record for each selected pair the ternary symbol
+\[
+ \ind_A(i)+s\ind_A(i+d).
+\]
+For words with the same symbols, a changed first bit forces
+$\delta_{i+d}=-s\delta_i$. Each such pair therefore contributes
+$-1$ to $s$ times the sum in \eqref{splice}. All other contributions
+vanish. By \eqref{near} and \eqref{pass}, the number of changed
+first bits is at most $2h$. This computation avoids any assumption
+on the size or sign of a correlation elsewhere.
+\newpage
+\section{Counting sequentially}
+On the core draw all edges having distance in $S$. Suppose at
+least $k$ vertices must be removed to destroy all edges crossing
+$X,Y$. Vertices outside the core play no role in this graph.
+
+\begin{lem}\label{codec}
+Under \eqref{near} and \eqref{pass} the collection has size at most
+\begin{equation}\label{cap}
+ 2^{|\Core|}(3/4)^{k/6}
+ \left(\sum_{j=0}^{\min(2h,N)}\binom Nj\right)^{|S|}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Process the distances in increasing order. At distance $d$ take the
+remaining crossing edges of this distance, and retire all their
+endpoints after this step. The edges are a union of paths.
+On each path take the first edge, the fourth, the seventh and so
+on. These form an induced matching among these edges. Its size is
+at least one sixth of the number of vertices retired at this step,
+since the latter is at most twice the number of edges.
+The total number $p$ of selected pairs is at least $k/6$.
+
+Send literally the bits at all core sites outside the selected
+pairs. For each $d$ send the ternary symbols on its selected
+pairs. At this step the decoder knows all previously retired bits.
+Any other crossing edge of length $d$ has an endpoint outside
+the core, previously retired or sent literally, by the induced
+matching property. Consequently among words with the data so far
+the first bits on these pairs differ in at most $2h$ places.
+Send the set of discrepancies from a common representative
+consistent with the previously decoded bits and current symbols.
+The second bits now follow from the symbols. The representative
+can be chosen by a fixed rule on the collection. Only injectivity
+is at issue here.
+
+There are $2^{|\Core|-2p}3^p$ possibilities before including
+discrepancy sets. This proves \eqref{cap}.
+\end{proof}
+
+In particular, for $h=\ceil{N^{4/5}}$ and $|S|=O(\log N)$ the last
+factor is $\exp(O(N^{4/5}(\log N)^2))=\exp(o(w_N))$.
+Grouping by distance is essential for the estimate. Selecting
+just one of the distances or asking for an induced matching in
+the union can lose a factor depending on $|S|$.
+\newpage
+\section{A product inequality for the inner boundary}
+We give the finite argument, in the spirit of the functional
+inequality method for product measures \cite{BH}. All averages
+in this section are uniform. Write $I(t)=t(1-t)$.
+On one factor assume that for $0\le f,h\le1$ with
+\[
+ f(x)-f(y)\le h(x)\quad\text{whenever }x\sim y,
+\]
+we have $\operatorname{Var}f\le L\E h^2$. Then with
+$r=L^2+L/2$ we have
+\begin{equation}\label{one}
+ I(\E f)\le \E\sqrt{I(f)^2+r h^2}.
+\end{equation}
+Indeed $I(\E f)=\E I(f)+\operatorname{Var}f$.
+Pointwise $I(f)+Lh^2$ is bounded by the square root, by
+squaring and using $I(f)\le1/4$ and $h^2\le1$.
+
+The constants $r$ in \eqref{one} add under Cartesian products.
+For two factors with constants $r,s$ take $f(x,y),h(x,y)$
+satisfying the edge inequalities in both directions of the
+product, meaning along either coordinate. Write $F=\E_y f$,
+$H=\E_y h$. Apply \eqref{one} to $F,H$ on the first factor.
+For each $x$ set $v=\sqrt{I(f)^2+s h^2}$. Then
+\[
+ \sqrt{I(F)^2+r H^2}
+ \le \sqrt{(\E_y v)^2+r(\E_y h)^2}
+ \le \E_y\sqrt{I(f)^2+(s+r)h^2}
+\]
+by \eqref{one} on the second factor and convexity of the
+Euclidean norm.
+
+For an indicator take $h$ to be the indicator of its inner vertex
+boundary. If all $m$ factors allow a common fixed $L$ then the
+fraction of all vertices in the inner boundary of a set of
+density $\alpha$ is at least
+\[
+ \frac{\alpha(1-\alpha)}{\sqrt{m(L^2+L/2)}} .
+\]
+It follows that deleting all edges of a cut with both densities
+bounded below by removing vertices requires $\Omega(M/\sqrt m)$
+vertices, where $M$ is the number of vertices. Indeed, remove the
+cover from the first side. Either a fixed fraction has already
+been removed, or the inner boundary of what remains there can
+only face removed vertices. In the latter case apply the inner
+boundary estimate to the \emph{complement} of what remains there.
+\newpage
+\section{Distances with a large separator cost}
+\begin{lem}\label{distances}
+For all sufficiently large $N$, there is an integer
+$M\sim7N/8$ and a set of positive distances $S$ satisfying
+\begin{equation}\label{budget}
+ |S|=O(\log N),\qquad \min S>N^{9/10},\qquad
+ \sum_{d\in S} d<N/1000
+\end{equation}
+such that on any interval of length $M$ the graph of these
+distances needs $\Omega(w_N)$ vertices to cover every cut
+with both sides of size at least $M/10$.
+\end{lem}
+\begin{proof}
+Let $p_1$ be a sufficiently large fixed integer and put
+$P_i=p_1\cdots p_i$. Until $P_i\ge H=\ceil{(\log_2 N)^2}$ take
+\[
+ p_{i+1}=\min\big(2^{\floor{\sqrt{P_i}}},\ceil{H/P_i}\big).
+\]
+At the first crossing we have $H\le P_i\le 2H$.
+Take one last factor $p_m=\floor{7N/(8P_i)}$ and $M=P_m$.
+There are $m=O(\lgstar N)$ factors since two successive uncapped
+steps take $P$ beyond $2^P$ for large $P$. At every step,
+including the last,
+$\log(2p_{i+1})\le C_0\sqrt{P_i}$ for an absolute $C_0$.
+
+On the first digit use the ordinary path, with distance $M/p_1$.
+It admits a fixed $L$ as in Section~6 by telescoping along a path
+of fixed length and squaring. On a later digit of size $p$ use
+$O(\log(2p))$ cyclic translations and their inverses. We may take
+every translation in $[p/32,31p/32]$ with a common absolute
+variance bound. Here are details of this standard random Cayley
+graph argument \cite{AR}.
+For $p\le4$ take the shift one and use the path argument.
+For $p\ge5$ and any nonconstant character the mean cosine under a uniform
+translation is zero. Excluding the indicated end ranges removes
+at most a quarter of the residues.
+The conditional mean is therefore at most $1/3$. For
+$\ceil{100\log(2p)}$ independent draws the chance that any
+nonconstant character has average cosine greater than $3/4$
+is at most $p\exp(-100\log(2p)(3/4-1/3)^2/2)<1$ by the bounded
+exponential estimate.
+\newpage
+For $p\ge5$ keep such a list, with repetitions. For its symmetric walk $Q$,
+expansion in the characters now gives
+\[
+ \operatorname{Var} f\le4\langle f,(1-Q)f\rangle
+   =4\E_{x,y}(f(x)-f(y))_+^2\le 4\E h^2,
+\]
+where $x$ is uniform and $y$ is one step away.
+The equality uses symmetry after averaging.
+
+Number the vertices in mixed radix order with the first digit
+most significant. For a translation $a$ on digit $i\ge2$ include
+the two ordinary distances
+\[
+ a M/P_i,\qquad (p_i-a)M/P_i .
+\]
+These include the wrap within the digit. Extra edges can only
+increase the cost of a cover. Thus the graph contains the
+Cartesian product treated in Section~6. The total number of
+distances is $O(\sum_i\log(2p_i))=O(\log N)$. Each distance is
+at least $M/(64H)$ for large $N$, except possibly the first one
+which is a fixed fraction. The normalized total is bounded by
+\[
+ \frac1{p_1}+\sum_{i=2}^m\frac{C_1\log(2p_i)}{P_{i-1}}
+ \le \frac1{p_1}+ C_2 \sum_{i=1}^{m-1}P_i^{-1/2}.
+\]
+As $P_{i+1}\ge2P_i$ this is as small as required by choosing
+$p_1$ first. The product estimate proves the lemma.
+\end{proof}
+
+\paragraph{A single partition.}
+For a fixed balanced partition, on an interval of size $M\sim7N/8$
+there is even a \emph{single} distance satisfying \eqref{budget}
+with cover cost $\Omega(N)$. Divide the interval into $4096$
+successive blocks of common length $l=\floor{M/4096}$, ignoring
+the remainder. Each side has a positive proportion exceeding
+$1/8$ of the interval for large $N$. Either one block contains
+at least $l/16$ from each side, or two adjacent blocks have
+different majorities. This gives $\Omega(l^2)$ crossing pairs
+of distance at most $2l$. Only $O(N^{19/10})$ pairs are too
+short. Some distance in $(N^{9/10},2l]$ has $\Omega(N)$ pairs.
+Its maximum degree is two, proving the claim.
+\newpage
+\section{Planting almost tight tests}
+We need many words in a single common set so that even changing
+the partition between rectangles is of limited use.
+Fix the core $\Core$ to be an interval of $M\sim 7N/8$ consecutive
+sites starting at $\floor{N/16}$. Let $S$ be \emph{any} family
+obeying \eqref{budget}. All constants below can be uniform for
+$|S|\le C_3\log N$ with a fixed $C_3$.
+
+\begin{lem}\label{plant}
+For $b$ in \eqref{window}, $C$ large enough, and each
+$U\subseteq S$, there are at least
+\[
+ 2^{M-o(w_N)}
+\]
+words all agreeing outside $\Core$ with $|A|>b$, $\V(A)=U$
+and $|u_A(d)-b|\le h=\ceil{N^{4/5}}$ at each $d\in S$.
+\end{lem}
+
+We prove the lemma in Sections~8--10. We use the construction
+in \cite[Sections 2--12]{Q}. The details below specify the
+modifications, including the concentration and support estimates
+needed when a sign is used twice.
+For a sign word $z=2\ind_A-1$ write
+\[
+ H_z(e)=e+P_e(z)+P_e(\bar z)-R_e(z)=4u_A(e)-N,
+ \qquad R_e(z)=\sum_i z_i z_{i+e},
+\]
+where $P_e$ is the sum of the first $e$ entries, $\bar z$ is
+reversal and we use zero extension. The centered target at lag
+$e$ is $4b-N$. In the notation of \cite{Q} set
+\[
+ P=\sqrt N,\quad L=\log P,\quad m=\floor{P^{1/4}},
+ \quad B=\ceil{100Pm},\qquad D_0=\ceil{Pm^{7/12}} .
+\]
+Here $m$ is unrelated to the number of product factors.
+
+\paragraph{Main modifications.}
+The main balanced sign vector of \cite{Q}, denoted here by $Z$,
+now occupies several intervals. Each consists of independent
+uniform balanced cells of even length $\ell\asymp m^3$,
+except that certain intervals repeat earlier ones exactly.
+Distinct main intervals have gaps of at least $2B$.
+No individual entry has more than one extra copy. The balanced
+correction $Y$, the final corrections, the two end rows and the
+auxiliary rows keep the rules of \cite{Q}.
+\newpage
+\paragraph{Layout.}
+Reserve a slot of length $4d$ for each $d\in S$. They all fit to
+the right of the core even with gaps of $2B$, since their total
+length is at most $N/250$. Keep the two end slots at the ends
+and put the other special intervals outside the core and outside
+these reserved slots. In detail the space used by the bounded
+profile slots and ordinary gaps is $O(m^5L^3)$, the final group
+uses $O(m^6)$ and the length of $Y$ is
+$W=\ell\floor{m^{22/3}/\ell}$. They all fit in the remaining margins.
+Keep $2B$ sites between $Y$ and any main interval and the gaps
+around the final group prescribed in \cite{Q}.
+Fill remaining long spaces by main cells. In particular one
+unrepeated main interval contains the entire core.
+
+As in \cite[Section 10]{Q}, let $n_*$ be $N$ minus the lengths
+of the final group, profile slots and ordinary gaps, counting
+the reserved slots towards $n_*$. Choose even
+$\ell=\sqrt{n_*}/m+O(1)$. In the slot for $d$ use four periods
+of length $d$. In each, start with
+\[
+ t_d=\ell\floor{\frac{d+\sigma_d h}{2\ell}},\qquad
+ \sigma_d=\begin{cases}1&d\in U,\\-1&d\notin U\end{cases}
+\]
+sites of main cells. Copy this part of the first period to
+the second and the corresponding part of the third to the
+fourth. Otherwise use independent cells. Fill the rest of each
+period with independent main cells between gaps of at least $2B$,
+using $\ell\floor{(d-t_d-4B)/\ell}$ sites there.
+This is possible since $d\gg h+B+\ell$. The extra gap sites
+use the small-cell rule of \cite{Q}. Round other main intervals
+down to whole cells, placing unused sites in gaps. The layout
+of the main interval containing the core has linear room beyond
+both ends of the core if needed.
+
+The total extra gap and rounding cost is $O((B+\ell)\log N)$.
+Thus the length $n_0$ of $Z,Y$ together still satisfies
+\[
+ n_0-m^2\ell(\ell-1)=O(m^2\ell L).
+\]
+For the short-lag baseline the error after dividing by $\ell-1$
+is $O(m^2L)$, within $O(a_N)$. The total size $T_0$ of all
+profile slots and gaps remains $O(m^5L^3)$.
+\newpage
+\section{Concentration after copying}
+Write $Z=D Z_0$ for the ordinary independent balanced cells $Z_0$
+and the copying and placement matrix $D$. Its norm is at most
+$\sqrt2$ since its columns have disjoint supports of size at most
+two. Zero rows are allowed. Thus $Z$ is subgaussian for linear
+statistics with an absolute constant, including all strip tests.
+For a symmetric test $A$ of zero diagonal with at most $s$ entries
+per row bounded by one, pull back to $D^tAD$. Each row now has
+at most $2s$ nonzero entries, bounded by four. Remove the diagonal,
+which contributes a constant. The balanced concentration lemma in
+\cite[Section 6]{Q} applies with $Q=0$, so the centered fluctuation is
+\[
+ O(\sqrt{NsL}+sL)
+\]
+with failure probability $O(P^{-K})$ for arbitrarily large fixed
+$K$, changing the constant. This gives both Fourier and individual
+lag bounds of that section with the original orders. In particular
+for $e_d=R_d(Z)-\E R_d(Z)$,
+\[
+ \max_d |e_d|\le C P\sqrt L,\qquad
+ \sup_{|z|=1}\left|\sum_{j=1}^D e_jz^j\right|
+ \le C(\sqrt{NDL}+DL)
+\]
+for each of the polynomially many cutoffs $D=O(B)$ used there.
+Here $D$ as a cutoff is distinct from the copying matrix.
+
+\paragraph{The projected test.}
+There is a more delicate norm estimate in \cite[Section 8]{Q}.
+Put $J=\ceil{m^{4/5}}$ and $R=4(J+1)\ell$.
+The coefficient tests on lags $R<|j|\le2B$ connect distinct
+source cells. Indeed one cell has diameter below $\ell$ and
+its two occurrences, if any, have separation at least
+$\min S-\ell>2B$. Thus we can also use the independent block
+estimate of \cite[Section 5]{Q} on the source cells. Pullback
+increases the operator and Frobenius norms by factors at most
+two. This proves the tests with squared coefficient sum at most
+one and support on these lags, with the same orders $O(P)$ and
+$O(\sqrt B)$ for Frobenius and operator norm respectively.
+\newpage
+For the last projected estimate in that section one uses
+$g=\mathcal T^J\delta_d$ with $2R<d\le B$, supported in $(R,2B)$.
+Its Toeplitz matrix $A_g$ has norm at most three, and projecting
+both indices onto zero cell sums improves its Frobenius bound.
+To check this for the present layout, first restrict to the main
+sites, and project \emph{before} pulling back. No two distinct
+main intervals contribute to this test, since the gaps separating
+these intervals have length at least $2B$.
+
+On each separate interval the two projections are on whole cells.
+The local origin of the cell grid may change between intervals.
+By the projected column identity and the energy bound of
+\cite[Sections 7 and 8]{Q}, summing over rows gives
+\[
+ \norm{\Pi A_g\Pi}_\F^2\le
+ n_Z\langle g,\mathcal L g\rangle
+ \le C N/(\ell J^{5/4}) ,
+\]
+where $n_Z$ counts all main sites with copies.
+Indeed, one may extend the projected columns to all cells on
+the local grid for an upper bound, then sum over full cells
+of rows. On each interval $\Pi$ subtracts the cell means.
+The projection fixes $Z$ and has norm at most one.
+After pullback the squared bound increases by at most four,
+the diagonal source blocks are zero, and the operator norm is
+bounded. The independent block estimate still gives
+$O(m^2\sqrt L)$ since $\ell J^{5/4}\asymp m^4$.
+All estimates here on the main signs alone hold simultaneously
+with probability tending to one.
+
+The construction of $Y$ thus applies unchanged, conditional on
+such main signs. With $b_d$ the feedback term of \cite[Section 8]{Q},
+$e_d+b_d=O(m^2\sqrt L)$ at $2R<d\le B$, and the Fourier
+supremum over positive lags through $2R$ is $o(m^6)$.
+\newpage
+\section{Completing the planting argument}
+For $1\le e\le B$, the mean contribution from the main signs to
+$R_e$ is exactly
+\[
+ -\frac{n_Z}{\ell-1}(1-e/\ell)_+ .
+\]
+This follows from the covariance $-1/(\ell-1)$ between different
+sites of one balanced cell. Cells belonging to different source
+cells are independent. The baseline from $Y$ adds the analogous
+quantity with $W$ in place of $n_Z$.
+
+\paragraph{Gaps and final corrections.}
+The slot means are unchanged. Their baseline from
+\cite[Section 11]{Q} through $B$ is at least
+$cP-O(m^2L)$ with additional slack of order $e^3/B^2$ for
+$10P\le e\le B$. In fact $\ell m/P=1+O(m^{-2})$ and
+$n_0/(\ell-1)=\ell m^2+O(m^2 L)$ by Section~8.
+All extra gaps have zero mean. The bounds on the small-cell
+noise of the slots and gaps in \cite[Section 11]{Q} apply directly.
+The number of intervals of constant mean remains $O(m^2L^3)$.
+Only $O(\log N)$ boundary strips of length $B$ on the main
+intervals and $Y$ can enter products with gap noise through $B$.
+Their \emph{union} has Fourier supremum $O(\sqrt{B L^2})$ by the
+linear bound on the main signs and the conditional bound on $Y$.
+Subintervals or overlapping strips are handled by using each site
+once. Multiplication by the gap noise polynomial of supremum
+$O(\sqrt{T_0L})$ and lag restriction at cost $O(L)$ therefore
+give $o(m^6)$ since $B=O(m^5)$ and $T_0=O(m^5L^3)$.
+Pointwise the cross terms are still $O(\sqrt{T_0L})$ by the
+linear test on the gap noise.
+
+It follows that the same input to the final corrections as in
+\cite[Section 12]{Q} has Fourier supremum $o(m^6)$ through $D_0$.
+In particular the $Y$ fluctuation contributes
+$O(\sqrt{W D_0 L})=o(m^6)$.
+All final correction intervals remain consecutive in the
+prescribed order, with gaps around the group. Thus the update
+rule, strip hypotheses and cutoff accounting in
+\cite[Sections 9, 10 and 12]{Q} yield
+\[
+ H_z(e)\ge cP-O(m^2L^{6/5})\qquad (1\le e\le B).
+\]
+The larger baseline error $O(m^2L)$ is absorbed here.
+\newpage
+\paragraph{Long distances.}
+For $e>B$ the only positive terms in the expectation of the main
+correlation come from two occurrences of the very same source
+site. Denote their number by $q_e$. It is $2t_e$ on $S$ and
+zero otherwise. Any other nonzero contribution to the expectation
+is negative and at most $1/(\ell-1)$ in absolute value per pair.
+Thus
+\[
+ q_e-N/(\ell-1)\le \E R_e(Z)\le q_e .
+\]
+The gap noise, $Y$, all final corrections and their cross terms
+with the main signs admit the same long-lag bounds as in
+\cite[Section 12]{Q}. Choose $Y$ given the main signs, then the gap noise and then
+the final group. The linear subgaussian estimates
+on a new block apply to products with previously fixed entries.
+The mean feedback for $Y$ need not vanish immediately above $B$.
+In the proof in \cite[Section 8]{Q} the coefficient estimate
+for $\mathcal T^k f$ applies through $3B$ by the very same test,
+since only the input support $R<|j|\le 2B$ matters.
+Thus $\max_j |q_j|\le CJP\sqrt L/W$ since $q$ vanishes outside
+$[-2B-R,2B+R]$. The absolute row sums at most two of the
+projections now bound the feedback by $O(JP\sqrt L)=o(Pm)$.
+The final group has zero internal expectation at these lags
+within each correction interval. Products across intervals are
+linear tests on the later block. The profile means have squared
+norm at most $2Pm$.
+
+Consequently, off $S$ the lower bound
+$e-2\sqrt{2ePm}-2Pm-o(Pm)\ge e/3$ holds for $e>B$.
+At $d\in S$ Cauchy--Schwarz in both directions gives
+\[
+ H_z(d)=d-q_d+O\left(\sqrt{NPm}+Pm+N/\ell\right).
+\]
+For these lags the prefix sums of the means admit the
+stronger bound $O(m^5 L^3)$ by their total support and pointwise
+bound one. Using this in place of $\sqrt{NPm}$ gives
+\[
+ H_z(d)=-\sigma_d h+O(m^5L^3)=-\sigma_d h+o(h).
+\]
+Since $|4b-N|=O(P)$, this gives both required signs and the
+distance-to-threshold bound of Lemma~\ref{plant}. The test at one has
+$H_z(1)>4b-N$ for $C$ chosen with slack, so $|A|>b$.
+\newpage
+\paragraph{Size after fixing the exterior.}
+The good main signs have probability at least $1/2$ for large
+$N$ and each such choice admits a completion as above. Choose one.
+By averaging, fix the independent source cells disjoint from the
+core with at least half the settings of the remaining source
+cells still good. The remaining cells are ordinary uncopied cells
+covering $\Core$, with at most $2\ell$ sites outside.
+On each such cell the distribution is uniform on
+$\binom{\ell}{\ell/2}\ge2^\ell/(\ell+1)$ possibilities.
+The loss in the base-two logarithm of the number of assignments
+compared with $M$ is at most $O(1+(N/\ell)\log\ell)$.
+Fix the at most $2\ell$ extra signs and the completion outside
+the main intervals by pigeonholing. These choices cost at most
+\[
+ 2\ell+W+O(m^6+m^5L^3)=o(w_N)
+\]
+further bits. The remaining words are distinct on the core.
+This completes the proof of Lemma~\ref{plant}.
+
+\section{From planting to lower bounds}
+Take $M,S$ from Lemma~\ref{distances} and the common exterior family
+in Lemma~\ref{plant} for $U=\varnothing$.
+In any balanced partition of all $N$ sites, each side contains
+at least $N/3-(N-M)\ge M/10$ core sites. Each rectangle in
+a cover of $G$ therefore meets the family in at most
+\[
+ 2^{M-\Omega(w_N)}
+\]
+words by Lemma~\ref{codec} with positive sign. Thus
+$\log\rho(G)=\Omega(w_N)$. If a fixed balanced partition has
+been specified in advance, use instead the single-distance
+argument of Section~7 and apply Lemma~\ref{plant} to that one
+distance. The same proof then gives $\log\rho_1(G)=\Omega(N)$,
+and singleton rectangles give the reverse bound.
+
+For $T_S$ return to the full $S$ and use $U=S$. Apply
+Lemma~\ref{codec} with negative sign. The strict failure
+condition implies the weak splice bound used there.
+Thus $\log\rho(T_S)=\Omega(w_N)$. In this argument only the
+terminal constraints matter, so the joint short-lag construction
+of Lemma~\ref{plant} is stronger than needed for this particular
+conclusion. All $2^{|S|}$ applications of the lemma may use
+different fixed exteriors.
+\newpage
+\section{The terminal count and the pruned recurrence}
+For the upper bound on $\rho_1(T_S)$ we can use the ordering
+of \cite{S,P}. Here we check the hypotheses directly.
+On all $N$ sites the selected distances
+satisfy
+\[
+ |S|=O(\log N),\qquad
+ \#\{d\in S:d\ge\eta N\}\le1/(1000\eta)
+     \quad (0<\eta\le1)
+\]
+by \eqref{budget}. These are stronger than the size and tail
+conditions of the ordering lemma in \cite{S}.
+It gives an order of the $N$ sites with bandwidth $O(w_N)$
+for the edges of lengths in $S$. At a cut one can retain the
+previous $O(w_N)$ bits, the weight so far and the pair counts
+so far for each $d\in S$. These data determine the final decision
+for every continuation. They give a deterministic program
+of width at most
+\[
+ 2^{O(w_N)}(N+1)^{1+|S|}=\exp(O(w_N)).
+\]
+Splitting at half the sites proves the claimed upper bound.
+
+\paragraph{Why this terminal really occurs.}
+A call has undecided distances $R$ and forced failures $F$.
+It counts the words of size greater than $b$ with
+$F\subseteq\V(A)$ and $\V(A)\cap R=\varnothing$. When $R$ is empty
+this is the count of $T_F$. Otherwise choose a pivot $i\in R$.
+Count first with $i$ removed from $R$. If that count is positive,
+subtract the count with $i$ also inserted into $F$.
+Start with all distances undecided and $F=\varnothing$.
+Follow the first child if $i\notin S$ and the second if $i\in S$.
+Along this path $F=S\setminus R$.
+The word with $\V(A)=F$ from Lemma~\ref{plant} certifies a
+positive first count. Hence every required second child is taken.
+This proves Theorem~\ref{main}.
+
+For decreasing pivots one obtains a more precise criterion.
+After processing through distance $j+1$, a forced set $F$ can occur
+exactly when it consists of already processed distances and for
+every $d\in F$ some word of size greater than $b$ has no failures
+below $d$ and fails every larger member of $F$. Necessity follows
+from the first count at the insertion of $d$. The same witness
+suffices for that insertion on the desired path, proving sufficiency.
+\newpage
+\section{Verification and limitations}
+The following are kernel-checked finite or functional statements
+in the \href{https://github.com/holy-liu/fixed-surplus-golomb}{repository}.
+\begin{itemize}
+\item \texttt{Splice.lean} proves \eqref{splice} in terms of
+\texttt{Exact.hits}. It proves the orientation bound for either
+sign, given the fixed-endpoint condition on other edges.
+\item \texttt{Ternary.lean} proves injectivity of the sequential
+encoding. Its final theorem, \texttt{slice\_size}, gives
+bound $2^{|R|}3^p B_h^{|S|}$ with $R$ the literally transmitted
+sites and $B_h$ the number of subsets of size at most $2h$.
+It assumes the covering and protection conditions on the groups.
+\item \texttt{InnerBoundary.lean} proves the implication from
+a one-sided variance bound to \eqref{one}, the product step,
+and the conclusion at density one half. For general density the
+same functional inequality gives the displayed boundary estimate
+directly.
+\item \texttt{Reach.lean} proves the decreasing-order criterion
+for the actual recurrence of \cite{P}. It also proves that all
+exact patterns force the desired leaf under any admissible pivot
+rule in an abstract traversal with the nonempty-first-child test.
+\end{itemize}
+The graph constructions, the asymptotics and the probabilistic
+parts including Lemma~\ref{plant} are written proofs subject to
+review. In particular the Lean results do not certify the full
+asymptotic lower bound. Faster algorithms that use other pruning
+rules, algebraic cancellation, or direct extremal arguments
+remain possible.
+
+\begin{thebibliography}{9}\small
+\bibitem{AR} N. Alon and Y. Roichman.
+\href{https://doi.org/10.1002/rsa.3240050203}{Random Cayley graphs
+and expanders}. Random Structures \& Algorithms 5 (1994), 271--284.
+\bibitem{BH} S. G. Bobkov and C. Houdr\'e.
+\href{https://doi.org/10.1214/aop/1024404284}{Isoperimetric constants for product
+probability measures}. Annals of Probability 25 (1997), 184--205.
+\bibitem{BCMS} S. Bova, F. Capelli, S. Mengel and F. Slivovsky.
+\href{https://ijcai.org/proceedings/2016/147}{Knowledge compilation
+meets communication complexity}. IJCAI 2016.
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{Maj} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{S} holy-liu. \emph{An exact subexponential algorithm for
+fixed-surplus Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/01fadbc5be3785527ba2d86290a28d8e54b909cb/Subexponential.pdf}{Companion preprint}, 2026.
+\bibitem{P} holy-liu.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/961f9daff9fbdacd1d7b5c4cf5b5765542bd2e33/Pruned.pdf}{A pruned recurrence for exact fixed-surplus Golomb diameters}.
+Companion preprint, 2026.
+\bibitem{Q} holy-liu.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/14e6bbac17a56be5be206adc64538af4f7740981/FourthRoot.pdf}{A fourth-root remainder for fixed-surplus Golomb rulers}.
+Companion preprint, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,8 @@
+14 sites, surplus 4 selected distances [1, 2, 3, 4]
+16 exact failure patterns witnessed.
+G 4831 accepting words, least middle width 104 least worst width 229
+Order [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+Widths after each step [2, 4, 8, 16, 31, 59, 108, 177, 229, 156, 31, 7, 3, 2]
+T 54 accepting words, least middle width 15 least worst width 15
+Order [13, 11, 7, 6, 12, 10, 4, 5, 3, 9, 8, 2, 1, 0]
+Widths after each step [2, 4, 7, 11, 14, 14, 15, 15, 15, 13, 13, 8, 4, 2]
