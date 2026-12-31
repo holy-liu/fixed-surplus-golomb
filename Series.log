@@ -1,0 +1,6 @@
+'ProfileSeries.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileSeries.small_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileSeries.integral_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileSeries.integral_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileSeries.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileSeries.series' depends on axioms: [propext, Classical.choice, Quot.sound]

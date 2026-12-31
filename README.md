@@ -26,13 +26,14 @@ The numerical bounds follow from explicit integer lists and the mathematical red
 | File | Scope |
 |---|---|
 | [Volume.lean](Volume.lean) and [Exact.lean](Exact.lean) | The exact quartic volume criterion and minimum formula for **all** positive integers $b$, from the translated ruler definition. The formal cutoff is $b^2$. |
+| [Series.lean](Series.lean) | Under the explicit finite-dimensional inequalities `ProfileBounds c`, the concrete integrals in Section 3 approximate $2c$ with error at most $14/2^k$ and their telescoping series converges absolutely to $2c$. |
 | [LagDual.lean](LagDual.lean) | Separation into probabilities under the convexity and cap hypotheses, positivity for auxiliary directions, the finite Fourier test and the balance identity. |
 | [SignedWindows.lean](SignedWindows.lean) | The signed window energy inequality under the row and combined lag hypotheses. |
 | [Knots.lean](Knots.lean) and [TwoWindows.lean](TwoWindows.lean) | Integer tests for the lower and upper bounds. These use small batches to limit peak memory. |
 | [Approximation.lean](Approximation.lean) | Taper estimates and convergence assuming the companion paper's two-sided approximation estimates. |
 | [Weights.lean](Weights.lean) and [SquareRoot.lean](SquareRoot.lean) | Earlier numerical certificates and finite identities. |
 
-The Fourier limit, series, asymptotic construction, analytic reductions to the certificates and alternative integral tests have written proofs. The full asymptotic theorem has not been formalized. Each Lean source has a corresponding .log and .replay file. The original checks used Lean 4.33.1 with one Lean thread and the pinned Mathlib revision.
+**Update since the paper.** The integral series now has a formal proof conditional on the finite profile bounds. For every integer $m\ge 2$, these say that every point of the cube has some score at most $c$ and that some point has every score at least $c-6/m$. The module proves the perturbation and volume estimates directly for the stated quadratic scores, then the log-integral bound, truncation error and series identity. The connection of those hypotheses to the original ruler problem, the Fourier limit, asymptotic construction, analytic reductions to the certificates and alternative integral tests still rely on written proofs. The full asymptotic theorem has not been formalized. Each Lean source has a corresponding .log and .replay file. The original checks used Lean 4.33.1 with one Lean thread and the pinned Mathlib revision.
 
 ## Reproduce the checks
 
@@ -53,6 +54,8 @@ lake update
 lake exe cache get
 lake build Volume
 lake env leanchecker --verbose Volume
+lake build Series
+lake env leanchecker --verbose Series
 lake build LagDual
 lake env leanchecker --verbose LagDual
 lake build SignedWindows
