@@ -1,0 +1,682 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Finite upper certificates for the Golomb constant},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Finite upper certificates for the Golomb constant}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}{\widehat}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\la}[1]{\langle #1\rangle}
+\newcommand{\spc}{\operatorname{supp}}
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mz}{\mathcal M}
+\newcommand{\sqb}{\sqrt b}
+\newcommand{\diam}{D}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Finite upper certificates for the\\[4pt]
+fixed-surplus Golomb constant\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 1 January 2027\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+Two finite real rows give upper certificates for the coefficient
+of the square-root term in the minimum fixed-surplus diameter.
+We remove a condition at lag zero and prove completeness, with
+an explicit error bound in terms of the row length.
+At each scale a semidefinite formulation always has a rank-one
+optimum. We prove this by comparing the energies of two causal
+filters on a finite interval. A separate variation gives a
+strict gap at every fixed length. A continuous test with rational
+spline coefficients gives $\kappa<3.099027946$.
+\end{abstract}
+
+\section{Statement}
+
+For a positive integer $b$ let $D(b)$ denote the least diameter
+of a set of $g+b$ distinct integer marks with at most $g$ pairs
+at each positive distance, optimizing over integers $g\ge1$.
+See Gupta and O'Bryant \cite{GO}, Section 7, Problem 1.
+Majchrzak \cite{M} proved the two-term asymptotic
+\[
+ D(b)=4b-\kappa\sqrt b+o(\sqrt b).
+\]
+We study $c=\kappa/2$ via the profile formula of \cite{A}.
+We use $3<\kappa<3.1$, for instance by \cite{D}.
+
+Take two real rows $w,p$ of length $N\ge1$, indexed from zero
+and extended by zero. Require
+\[
+ \sum_i w_i=1,\qquad C_j(w):=\sum_i w_iw_{i+j}\ge0 \quad(j\ge0).
+\]
+Set $\ell_j=\sum_i w_i p_{i+j}$, $J=C_0(w)$ and
+\begin{equation}\label{cost}
+ B=\sum_i(i+1/2)w_i+\sum_i(p_i^2-2p_i)
+   +2\pos{\ell_0}+4\sum_{j\ge1}\pos{\ell_j}.
+\end{equation}
+Here $u_+=\max(0,u)$. In particular, the first positive part has
+half weight and there is no condition on $\ell_0$.
+\newpage
+\begin{thm}\label{main}
+We have $B>0$. Put
+\[
+ U_N=4\min_{w,p}\sqrt{2JB},\qquad
+ U_N(m)=2\min_{w,p}\left(mJ+2B/m\right)\quad (m>0).
+\]
+Both minima are attained and $U_N=\min_{m>0} U_N(m)$.
+The numbers $U_N$ decrease weakly to $\kappa$ with
+\[
+ \boxed{\qquad \frac{3}{256N^2}\le U_N-\kappa\le\frac{150}{N}.\qquad}
+\]
+For $N\ge64$ the upper estimate also holds for
+$U_N(\sqrt{(N-1)/11})$.
+\end{thm}
+
+\begin{thm}\label{rank}
+At any fixed $m>0$, the minimum defining $U_N(m)$ is unchanged by
+allowing $w_i,p_i$ to be vectors in an arbitrary finite-dimensional
+real inner product space. Take the products as inner products,
+replace $1$ in the linear terms by $s=\sum w_i$, and impose
+$\norm s=1$. The resulting semidefinite program has an optimum
+whose Gram matrix has rank one.
+\end{thm}
+
+For clarity, the linear terms become
+$\sum (i+1/2)\la{w_i,s}-2\sum\la{p_i,s}$.
+All inner products are linear in the entries of the joint Gram
+matrix of $2N$ vectors. Each positive part is handled by a variable
+constrained to be nonnegative and at least its argument.
+This describes an ordinary semidefinite program of specified size.
+
+\paragraph{Interpretation.}
+The upper bound of \cite{D} had the extra hypothesis
+$4\ell_0\ge1$. The new test works for any admissible rows.
+Taking the infimum over all lengths gives the exact constant.
+The strict lower estimate rules out attaining that infimum at a
+finite length. It does not rule out a closed expression for the
+number by other means. The two powers of $N$ in Theorem~\ref{main}
+leave open the optimal rate.
+
+\paragraph{Proof plan.}
+We use linear interpolation for the upper test and a shift
+variation for its strict gap. For the converse we separate a
+finite set of lag inequalities. A moment estimate bounds the loss
+when converting the resulting matrix into a finite window. A
+single extra site deals with the half weight. We first prove the
+comparison of vector and scalar certificates needed in the argument.
+\newpage
+\section{A finite energy identity}
+
+Temporarily allow vector rows $W,P$ without normalizing their sum.
+Write $s=\sum W_i$, $Z=\norm{s}^2$ and
+$M(W)=\sum i\la{W_i,s}$. The unnormalized cost is
+\[
+ B(W,P)= M(W)+Z/2 +\sum_t(\norm{P_t}^2-2\la{P_t,s})
+               +2\pos{\ell_0}+4\sum_{j\ge1}\pos{\ell_j},
+ \quad \ell_j=\sum_i\la{W_i,P_{i+j}} .
+\]
+Let $z$ be $-1$ at all negative indices, with
+$-1\le z_0\le0$ and $-1\le z_j\le1$ at $1\le j<N$.
+Form the output
+\[
+ V_t(z)=\sum_i W_i z_{t-i},\qquad 0\le t<N.
+\]
+
+\begin{lem}\label{endpoint}
+For fixed $W$ the minimum over $P$ equals
+\[
+ M(W)+Z/2-\min_z\sum_{t=0}^{N-1}\norm{V_t(z)}^2 .
+\]
+\end{lem}
+\begin{proof}
+The last three terms of $B$ together are
+$\max_z(\norm{P}^2+2\la{P,V(z)})$ in the direct sum of $N$
+copies of the underlying space. Indeed
+\[
+ V_t(z)=-s+\sum_{i\le t} W_i(1+z_{t-i})
+\]
+and the interval for $1+z_0$ is $[0,1]$.
+Let $V_*$ be a shortest output vector. The output set is compact
+and convex. Testing at $V_*$ gives a lower bound $-\norm{V_*}^2$
+on the maximum for every $P$ by completing a square. The segment
+from $V_*$ to any output gives $\la{V_*,V-V_*}\ge0$ by taking
+the derivative at its initial point. Thus $P=-V_*$ attains
+that lower bound.
+\end{proof}
+
+For example, at $N=1$ the mass constraint in the scalar case
+forces $w_0=1$. Then $V_0=z_0$ can vanish, so the minimum
+cost equals $1/2$ and $U_1=4$.
+
+The argument uses just the first $N$ output entries, even when
+the filter has length $N$. This distinction allows the two rows
+to have the same length. The fixed negative tail of $z$ will be
+important in the next argument.
+\newpage
+\section{Compression to one scalar filter}
+
+Suppose $Z=1$. Use polynomial notation $W(z)=\sum W_i z^i$.
+There is a real polynomial $w$ of degree less than $N$, with
+$w(1)=1$ and no roots in the open unit disk, satisfying
+\[
+ |w(z)|^2=\norm{W(z)}^2\qquad(|z|=1).
+\]
+This is the elementary spectral factorization of a nonnegative
+trigonometric polynomial. To see it, let $d$ be the top harmonic
+of the right side. Multiplication of its Laurent polynomial by
+$z^d$ gives a real reciprocal polynomial of degree $2d$ with
+nonzero constant term. Select the roots outside the circle and
+half the multiplicity of every root on it. Those multiplicities
+are even by nonnegativity, and the selection is conjugation
+invariant. The product with the reflected polynomial now has
+the prescribed roots. The normalization at one gives the
+identity, also in the constant case.
+
+The scalar and vector filters have the same autocorrelations.
+The vector quotient $W(z)/w(z)$ is analytic on a neighborhood
+of the closed disk. At a root on the circle each component of
+$W$ vanishes to at least the order of $w$, by the norm identity.
+On the circle the quotient has norm one. Thus convolution by its
+Taylor coefficients is causal and preserves the total squared
+norm of a finitely supported scalar input, by Parseval.
+In particular, for any finite input to the two filters and any
+cutoff, the vector output has no more squared energy through
+the cutoff than the scalar output. Truncate the scalar output
+there before applying the quotient.
+
+Apply this to the input of Lemma~\ref{endpoint}, truncated to
+$-N\le t<N$, with cutoff $N-1$. The negative-time energy is
+\[
+ \sum_{a=0}^{N-1}\left\|\sum_{i\le a}W_i\right\|^2
+ = N-M(W)-\sum_{d>0}d C_d(W).
+\]
+Expand the sum and use
+$2\max(i,j)=i+j+|i-j|$. The scalar formula has $M(w)$ in
+place of $M(W)$ with the same last term. Consequently
+\[
+ M(w)-\sum_{t=0}^{N-1}|V_t^w(z)|^2
+ \le M(W)-\sum_{t=0}^{N-1}\norm{V_t^W(z)}^2 .
+\]
+Maximizing over inputs gives $\min_p B(w,p)\le\min_P B(W,P)$.
+Also $J$ is unchanged. This proves the compression claim of
+Theorem~\ref{rank}. Attainment follows below.
+\newpage
+\section{The continuous upper test}
+
+We recall the profile characterization of $c$ in \cite{A}.
+For finite real rows $x,y$, $|x_i|\le1$, write
+$P_j(x)=\sum_{i<j}x_i$ and $E_j=2C_j(x)+C_j(y)$.
+Then $c$ is the supremum, over these rows and $m>0$, of
+\begin{equation}\label{score}
+  \inf_{j\ge0}\frac{j+2P_j(x)-E_j+m^2\ind_{j=0}}{m}.
+\end{equation}
+
+Take real bounded functions $w,z$ of compact support anywhere
+on the real line with $\int w=1$ and $K(t)=\int w(s)w(s+t)\dd s\ge0$.
+Write $T(t)=\int_t^\infty K$, $g(t)=\int w(s)z(s+t)\dd s$,
+$R=T-g$ and $\mu=\int |t| K(t)\dd t$. Then
+\begin{equation}\label{general}
+ c\le\mathcal F(w,z):=
+ K(0)+\mu+2\norm z_2^2+4\int_0^\infty|R(t)|\dd t .
+\end{equation}
+Indeed, extend the scores in \eqref{score} evenly, interpolating
+linearly at $j/m$. Integrate against $K$, an even probability
+density bounded above by $K(0)$. The diagonal triangle has
+integral one, so it contributes at most $K(0)$.
+For $a$ the step function with values $x_i$ on
+$[i/m,(i+1)/m)$ and zero elsewhere, the interpolated prefix
+and correlation are exactly $\int_0^{|t|}a$ and $C_a(t)$.
+The integrated auxiliary correlation enters with negative sign
+and is a squared norm by Fubini. The end contribution is
+\[
+ 4\int_0^\infty aT-2\norm{w*a}_2^2
+ \le 4\int_0^\infty |R|+2\norm z_2^2
+\]
+by $\int a g=\la{w*a,z}$ and another square.
+
+Now let $w,p$ be supported on $[0,\infty)$ and put
+$Q(t)=\int_t^\infty w$, $z(t)=\ind_{t\ge0}(Q(t)-p(t))$.
+Then $R(t)=\int w(s)p(s+t)\dd s$ for $t\ge0$. Fubini gives
+\[
+ \int_0^\infty Q^2=\int t w(t)\dd t-\mu/2,\qquad
+ \int_0^\infty R=\int p-\int pQ .
+\]
+The first uses $2\min(i,j)=i+j-|i-j|$ for real $i,j\ge0$.
+\newpage
+Define
+\[
+ B_*=\int t w(t)\dd t+\int_0^\infty(p^2-2p)
+                           +4\int_0^\infty \pos{R(t)}\dd t .
+\]
+The identities show that the objective in \eqref{general}
+is $J+2B_*$ with $J=K(0)$. Dilating to $mw(mt),p(mt)$
+gives $mJ+2B_*/m$ at every $m>0$. In particular $B_*>0$
+since $c>0$. Minimizing gives $\kappa^2\le32JB_*$.
+
+For unit step functions with entries $w_i,p_i$ from the theorem,
+$J$ is unchanged and $K$ is nonnegative by linear interpolation.
+The first moment is $\sum (i+1/2)w_i$. The residual interpolates
+$\ell_j$ linearly on the positive half-line. Trapezoidal integration
+bounds its positive part from above by convexity, giving $B_*\le B$.
+This proves the upper test. The Lean proof instead refines the two
+rows and passes from rational to real scales.
+
+\paragraph{Attainment.}
+The admissible set for $w$ is compact because
+$1=J+2\sum_{d>0} C_d(w)$ gives $J\le1$. Also $J\ge 1/N$
+by Cauchy--Schwarz. The expression \eqref{cost} tends uniformly
+to infinity as $\norm p\to\infty$ for fixed $N$.
+Hence the two minima in Theorem~\ref{main} are attained.
+Minimizing in $m$ is now legitimate and gives the asserted
+product formula. A scalar minimizer supplies a rank-one Gram
+matrix and completes the proof of Theorem~\ref{rank}. Padding
+by zeros proves monotonicity.
+
+\paragraph{Rational certificates.}
+One may even take the infimum over rational entries.
+For any admissible $w$, perturb its autocorrelation polynomial
+by mixing it with a small positive proportion of the autocorrelation
+of the uniform row of length $N$. The corresponding outer spectral
+factor has strictly positive autocorrelations through lag $N-1$. To see that
+the cost can be kept close, use the direct sum filter
+\[
+ W_i=(\sqrt{1-\epsilon}\,w_i,\sqrt\epsilon/N),\qquad
+ P_i=(\sqrt{1-\epsilon}\,p_i,0).
+\]
+Its cost tends to the desired one. Compress, then approximate
+the resulting scalar rows by rationals preserving the total mass.
+Strict positivity at the finitely many lags $j<N$ persists.
+\newpage
+\section{A strict gap at every finite length}
+
+Use the step functions just considered, dilated with
+$m=\sqrt{2B/J}$, and define $z$ from the dilated functions.
+Use $K,\mu,g,R$ for the dilated test. Then
+\[
+ K_0=K(0)=mJ=\sqrt{2JB},\qquad \mathcal F(w,z)\le 2K_0 .
+\]
+We need only consider $K_0\le4/5$, since otherwise
+$4K_0-\kappa>1/10$. Also $K_0\ge\kappa/4>3/4$.
+The density bound $K\le K_0$ implies
+$\mu\ge\int_0^{1/(2K_0)}(1-2uK_0)\dd u=1/(4K_0)$.
+Consequently
+\[
+ |g(t)|^2\le K_0\norm z_2^2\le(K_0^2-1/4)/2<1/4.
+\]
+In particular $R(t)>0$ for $t\le0$.
+
+\paragraph{A shift estimate.}
+Following the variation of \cite{Q}, for $h>0$ replace each
+function $v=w,z$ by $(v(t)+v(t+h))/2$. The resulting
+$K,T,g,R$ are the original functions convolved with
+$(\delta_{-h}+2\delta_0+\delta_h)/4$. This preserves admissibility
+in \eqref{general}. Put $I=\int_0^h(h-t)K(t)\dd t$.
+The increments in $K_0$ and $\mu$ are
+$-(K_0-K(h))/2$ and $I$, respectively, by evenness.
+The change in the squared-norm term is
+$-\norm{z(\cdot+h)-z}_2^2/2$. By the triangle inequality the
+last term increases by at most
+\begin{align*}
+ \int_0^h(|R(-t)|-|R(t)|)\dd t
+ &\le 2I+\int_0^h(g(t)-g(-t))\dd t\\
+ &=2I+\int (z(u+h)-z(u))\int_u^{u+h}w(s)\dd s\dd u .
+\end{align*}
+The moving integral of $w$ has squared norm $2I$ by Fubini.
+Completing a square and using \eqref{general} therefore give
+\begin{equation}\label{variation}
+  2K_0-c\ge (K_0-K(h))/2-4I .
+\end{equation}
+\newpage
+\paragraph{The slope on the first cell.}
+Let $P(\theta)=|\sum_j w_j e^{\mathrm{i}j\theta}|^2$, with $w_i$ the
+original undilated entries and the imaginary unit understood in
+the exponential. We have $0\le P\le1$ from nonnegative
+autocorrelations and the mass normalization.
+Its mean is $J$. Hence
+\[
+ J-C_1(w)=\frac1{2\pi}\int_{-\pi}^\pi(1-\cos\theta)P(\theta)\dd\theta
+     \ge \frac{2J^3}{3}.
+\]
+Indeed $1-\cos\theta\ge2\theta^2/\pi^2$ there, and the integral
+of $\theta^2P$ is minimized at the indicator of $[-\pi J,\pi J]$.
+Subtract that indicator and compare the signs of the difference
+with $\theta^2-(\pi J)^2$.
+
+For $0\le\alpha\le1$ set $h=\alpha/m$. Linear interpolation gives
+\[
+ K_0-K(h)=\alpha m(J-C_1(w))\ge 2\alpha K_0J^2/3 .
+\]
+Also $I\le K_0 h^2/2$. Taking $\alpha=K_0^2/12$ in
+\eqref{variation} gives
+\[
+ 2K_0-c\ge J^2\left(\frac{\alpha K_0}{3}
+             -\frac{2\alpha^2}{K_0}\right)
+           =\frac{K_0^3 J^2}{72}.
+\]
+Double this inequality and use $K_0\ge3/4$ and $J\ge1/N$.
+This proves the strict lower estimate in Theorem~\ref{main}.
+
+\paragraph{Scope of the obstruction.}
+The inequality before substituting $J\ge1/N$ also yields
+$4K_0-\kappa\ge K_0^5/(36m^2)$ when $K_0\le4/5$.
+Thus an efficient choice of the scale must tend to infinity
+as the certified value approaches $\kappa$.
+
+The slope estimate concerns certificates using step functions.
+It is independent of whether the underlying extremizer is
+unique. For a smoothing spline the slope at the origin can
+vanish, so the argument does not give the same obstruction.
+In the final section we use smooth interpolation to obtain a
+sharper numerical result with relatively short lists.
+\newpage
+\section{A third moment for the finite dual}
+
+Fix $m>0$ and an integer $n\ge1$. Restrict the rows in
+\eqref{score} to length $n$. Let $S$ be the maximum of
+the minimum of the numerators for $0\le j\le n$.
+Subsequent numerators increase. We have
+$0<S\le cm$, with positivity by the zero rows and existence
+by compactness after the energy bound at zero.
+
+\begin{lem}\label{mom}
+There are nonnegative weights $\lambda_0,\ldots,\lambda_n$
+summing to one such that every profile of length $n$ satisfies
+\begin{equation}\label{separate}
+ \sum_{d=0}^n\lambda_d
+     (d+2P_d(x)-E_d+m^2\ind_{d=0})\le S .
+\end{equation}
+Put $q_0=\lambda_0$, $q_d=\lambda_d/2$ for $d>0$,
+$Q=(q_{|i-j|})_{0\le i,j<n}$, and $M_k=\sum_d d^k\lambda_d$
+for $k>0$. Then
+\[
+ Q\succeq0,\qquad m^2 q_0+M_1\le S,\qquad
+ M_2\le4S^2,\qquad M_3\le16S^3 .
+\]
+\end{lem}
+\begin{proof}
+At zero the numerator is $m^2-2\norm x_2^2-\norm y_2^2$.
+The set of numerator vectors is convex. For a mixture with
+weights $\alpha,1-\alpha$, take the mean end row, and supply
+the missing energy by the extra row $\sqrt{2\alpha(1-\alpha)}$
+times the difference of the end rows. Include both original
+auxiliaries scaled by the square roots of their weights.
+The spectral factorization in Section~3 compresses their
+aggregate autocorrelation to one row of length $n$.
+For zero total mass the same factorization uses a normalizing
+point on the circle where the polynomial is positive, fixing the
+absolute size of the real factor. An identically zero polynomial
+needs only the zero row.
+
+Separate this convex set from the open orthant with all
+coordinates greater than $S$. The separating functional must
+be nonnegative in every coordinate. Normalization gives
+\eqref{separate}. Scaling the auxiliary arbitrarily proves
+$Q\succeq0$, and the zero rows give the first moment bound.
+
+Now fix an optimal profile $x,y$. Every coordinate with positive
+weight equals $S$. The weighted objective is maximized at these
+rows. In particular $y^TQy=0$.
+\newpage
+For $0\le i<n$ put $T_i=\sum_{d>i}q_d$ and
+$r=T-Qx$. The part depending on the end row is
+$4x^T T-2x^TQx$. First-order optimality on the box gives
+$x_i r_i=|r_i|$. Consequently
+\[
+ \sum |r_i|=x^TT-x^TQx\le M_1/2 .
+\]
+For $1\le j\le n$ put $F_j=\sum_{i<j}T_i=\sum_{d>0}q_d\min(j,d)$.
+Then
+\begin{equation}\label{prefix}
+ P_j(x)\ge-3M_1/2 .
+\end{equation}
+Indeed $\sum_{i<j}(Qx)_i\ge F_j-M_1/2$ and its difference from
+$P_j(x)$ in absolute value is at most $3F_j$. To see the latter,
+extend $x$ by zero. The shifts by $d$ and $-d$ change the
+prefix sum in absolute value by at most $2\min(j,d)$ and
+$\min(j,d)$ respectively. Sum with weights $q_d$ and use
+$F_j\le M_1/2$.
+
+For any real $u$ let $b_i=1-\cos(iu)$ and let
+$Q_u$ have entries $Q_{ij}\cos((i-j)u)$. It is positive
+semidefinite by modulation. The weighted equalities give
+\[
+ \sum_d\lambda_d b_d (d+2P_d(x)-S)
+ =2x^T(Q-Q_u)x-y^TQ_u y
+ \le4\sum_{i=0}^{n-1} b_{i+1} x_i T_i .
+\]
+For the inequality apply $Q\succeq0$ to the difference between
+$x$ and the vector with entries $x_i e^{\mathrm{i}(i+1)u}$.
+This yields $x^T(Q-Q_u)x\le2\sum b_{i+1} x_i (Qx)_i$.
+Use $x_i r_i\ge0$ to finish.
+
+Divide by $u^2/2$ and take the limit at zero. The right side is
+\[
+ 2\sum_d\lambda_d\sum_{i<d}(i+1)^2 x_i
+ =2\sum_d\lambda_d\left(d^2P_d(x)
+       -\sum_{1\le j<d}(2j+1)P_j(x)\right).
+\]
+The terms with $d^2P_d$ cancel. By \eqref{prefix},
+$M_3\le(S+3M_1)M_2\le4SM_2$. The remaining claims follow
+from $M_2^2\le M_1 M_3$ and $M_1\le S$.
+\end{proof}
+\newpage
+\section{Conversion into a finite certificate}
+Use Lemma~\ref{mom}. Choose real vectors $v_0,\ldots,v_{n-1}$
+with Gram matrix $Q$. Take the normalized taper
+\[
+ a_i=\sqrt{\frac2{n+1}}\sin\left(\frac{(i+1)\pi}{n+1}\right),
+ \qquad 0\le i<n,
+\]
+extended by zero, and set $\rho_d=C_d(a)$.
+These correlations decrease weakly for $d\ge0$ since $a$ is
+a positive combination of indicators of nested integer intervals
+with common center. Indeed the intersection size of two such
+intervals decreases weakly as they are moved apart.
+The sine addition formula gives
+$\rho_1=\cos(\pi/(n+1))$, by multiplying
+$a_{i-1}+a_{i+1}=2a_i\cos(\pi/(n+1))$ by $a_i$
+and summing. The triangle inequality for shifts in $\ell^2$ gives
+\[
+ 0\le 1-\rho_d\le d^2(1-\rho_1)\le \eta d^2,\qquad
+ \eta=\frac{5}{(n+1)^2}.
+\]
+Define $W_i=a_i v_i$. These vectors have autocorrelations
+$q_d\rho_d\ge0$. With $Z,M(W)$ as before we have
+\[
+ \sum\norm{W_i}^2=q_0,\qquad
+ Z=\sum_d\lambda_d\rho_d\ge1-\eta M_2 .
+\]
+
+\begin{lem}\label{window}
+Take $z_i=-1$ for $i<0$ and $|z_i|\le1$ for $0\le i<n$,
+with no extra restriction on $z_0$. Then
+\[
+ m^2 q_0+2 M(W)-2\sum_{t=0}^{n-1}\norm{V_t(z)}^2
+ \le S+\eta M_3 .
+\]
+\end{lem}
+\begin{proof}
+Writing $x=(z_0,\ldots,z_{n-1})$, expand the last two terms
+on the left as
+\[
+ \sum_d\lambda_d\rho_d(d+2P_d(x))
+ -2\sum_{t=0}^{n-1}\sum_{i,j=0}^{n-1}
+        a_{t-i}a_{t-j} x_i x_j Q_{ij}.
+\]
+Indeed for filter positions $l<k$ there are $l$ products of two
+negative-time inputs and the next $k-l$ products sum to
+$-P_{k-l}(x)$. The products of two nonnegative-time inputs give
+the displayed quadratic sum.
+\newpage
+Project the vector sequence
+$(\sum_i a_{t-i}x_i v_i)_{0\le t<n}$ onto the unit vector
+$(a_t)$ in the time index. The squared norm can only decrease.
+The new squared norm is $(x')^T Q x'$ with $x'_i=\rho_i x_i$.
+Test \eqref{separate} at $x',0$. The error in the linear and
+constant terms at lag $d$ is at most
+\begin{align*}
+ d(\rho_d-1)+2\sum_{i<d}(\rho_d-\rho_i)x_i
+ &\le d(\rho_d-1)+2d(1-\rho_d)\\
+ &\le \eta d^3 .
+\end{align*}
+Summing proves the claim.
+\end{proof}
+
+\paragraph{Paying for the first site.}
+Append one zero vector to the filter, so $N=n+1$.
+For the input of Lemma~\ref{endpoint}, replace $z_0$ by
+$2z_0+1$ or by $-1$, each with probability $1/2$.
+The mean output stays the same. Its expected squared norm
+increases by $(1+z_0)^2 q_0\le q_0$. In the first case apply
+Lemma~\ref{window} to the first $n$ outputs and drop the last
+nonnegative square. In the second case the first output is
+$-s$ and the remaining $n$ are exactly the outputs from the
+input starting at $z_1$, with negative indices filled by $-1$.
+The extra square $Z$ in this case pays for the half weight in
+Lemma~\ref{endpoint}. Explicitly,
+\[
+ m^2 q_0+2M(W)+Z-2\sum_{t=0}^{n}\norm{V_t(z)}^2
+ \le S+\eta M_3+2q_0.
+\]
+If $Z>0$, minimize in the output energy, divide the filter and
+its optimal partner by $\sqrt Z$, and apply Theorem~\ref{rank}.
+By Lemma~\ref{mom} and $S\le cm$ we obtain
+\[
+ U_{n+1}(m)\le \frac{2(S+\eta M_3+2q_0)}{mZ}
+ \le 2c \frac{1+16\eta c^2 m^2+2/m^2}{1-4\eta c^2m^2}
+\]
+when the final denominator is positive.
+Take $m^2=n/11$, $c<31/20$ and $\eta\le5/n^2$.
+For $N\ge64$ the denominator is positive and
+\[
+ U_N(m)-\kappa
+ \le \frac{(31/10)(22+100(31/20)^2/11)}{N-1-20(31/20)^2/11}
+ \le \frac{150}N .
+\]
+For smaller lengths the first unit vector and $p=0$ give
+$U_N\le4$. This finishes Theorem~\ref{main}.
+\newpage
+\section{A numerical test with signed spline coefficients}
+
+We give the certificate for
+\[
+ \boxed{\kappa<3.099027946.}
+\]
+We use the continuous inequality $\kappa^2\le32JB_*$ of
+Section~4 and the integration method of \cite{E}. Here we test
+the entire continuous autocorrelation for nonnegativity, allowing
+individual correlations of coefficient lists to have either sign.
+
+Let $B_j$ be the convolution of $j$ copies of the indicator of
+$[0,1]$. The file \texttt{envelope.json} gives integer lists
+$u,v$ of lengths $800,864$ with $Q=10^{13}$. Set
+\[
+ w(t)=\sum_{i=0}^{799}(u_i/Q) B_3(t-i),\qquad
+ p(t)=\ind_{t\ge0}\sum_{i=-2}^{863}(v_i/Q)B_3(t-i),
+ \qquad v_{-1}=v_{-2}=Q.
+\]
+The mass of $w$ is one. The first moment is
+$\sum (2i+3)u_i/(2Q)$. Put
+$L(t)=\int w(s)p(s+t)\dd s$. For $t\ge0$ the support of $w$
+makes the truncation of $p$ irrelevant. Since $B_3$ is symmetric
+about $3/2$, we have
+\[
+ L(t)=Q^{-2}\sum_{j=-2}^{863}
+       \left(\sum_i u_i v_{i+j}\right) B_6(t+3-j).
+\]
+Replace $v$ by $u$ with zeros prepended to obtain $K$.
+In both cases the right support endpoint equals the length of
+the second original list plus two.
+
+\paragraph{Integer comparisons.}
+For $0\le x\le1$ and an integer $l$ from zero through five,
+the coefficient of $\binom5i x^i(1-x)^{5-i}$ in $120 B_6(l+x)$
+equals
+\[
+ \sum_{j=0}^{l}(-1)^j\binom6j(l-j)^{5-i}(l+1-j)^i .
+\]
+This follows from the truncated-power formula for $B_6$,
+as in \cite{E}. These basis functions are nonnegative, sum
+to one and each integrate to $1/6$.
+For a coefficient vector $a$, substitution of $x/2$ and
+$(1+x)/2$ gives the two vectors below, scaled by 32,
+\[
+ 2^{5-i}\sum_{j\le i}\binom ij a_j,\qquad
+ 2^i\sum_{i\le j\le5}\binom{5-i}{j-i}a_j .
+\]
+\newpage
+For $K$ the program bisects any cell with a negative coefficient.
+On all 802 cells the coefficients become nonnegative by depth
+eight. Integration on the positive half-line gives exactly $1/2$,
+and the value at the origin agrees with direct integration of
+$w^2$. For $L$ the program bisects mixed-sign cells through depth
+ten and bounds the positive part on each final subinterval
+using the positive parts of the coefficients. All 866 cells
+are included. The terms $p^2-2p$ are integrated exactly on the
+quadratic pieces of $p$.
+
+For reproducibility the resulting values are
+\begin{align*}
+ J&=\frac{17258754853410226434812263}{6000000000000000000000000000},\\
+ B_*&\le
+ \frac{1082642437142998110481105069711643579162124853051}
+      {10376293541461622784000000000000000000000000000}.
+\end{align*}
+Direct multiplication gives $32JB_*<(3099027946/10^9)^2$.
+Run \texttt{python verify\_envelope.py} with assertions enabled.
+The script imports the spline integration routines from
+\texttt{verify\_effective.py} and uses the repository data.
+
+\paragraph{Verification status.}
+The Lean file \texttt{Halves.lean} proves that
+$\kappa^2\le32JB$ for every admissible pair of finite scalar rows.
+It also proves the inequality before minimizing, at every positive
+real scale. These refer to the full profile value by
+\texttt{Lag.full\_value}. The rank argument, length estimates
+and passage to continuous splines are written proofs. The
+spline comparisons use exact Python arithmetic. The connection
+with integer rulers uses the separate asymptotic argument.
+These results have not been independently peer reviewed.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5480d09a194632d87d3c0d08c942692e0a485047/Quadratic.pdf}{Companion preprint}, 2026.
+\bibitem{D} holy-liu. \emph{Correcting the diagonal of the Golomb profile problem}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/35b6452b5bbe396d811c5153cf381b376b48bca7/Correction.pdf}{Companion preprint}, 2026.
+\bibitem{E} holy-liu. \emph{An explicit bound for every fixed-surplus Golomb ruler}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/fa24c04cc5e38043807a39425504bf6a6a844d2f/Effective.pdf}{Companion preprint}, 2027.
+\end{thebibliography}
+\end{document}

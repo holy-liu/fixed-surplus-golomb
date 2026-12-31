@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Thirty exact minima](Finite.md) · [Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [All-b lower bound](Effective.pdf) · [Floor obstruction](Overlap.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Thirty exact minima](Finite.md) · [Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [All-b lower bound](Effective.pdf) · [Floor obstruction](Overlap.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Upper certificates](Envelope.pdf) · [Diagonal correction](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -96,7 +96,29 @@ python check_transforms.py
 python transforms.py 2
 ~~~
 
+### A convergent family of finite upper bounds
+
+[Finite upper certificates](Envelope.pdf) ([LaTeX](Envelope.tex)) use two rows of $N$ real numbers. For $\sum_i w_i=1$ with all $C_j(w)\ge0$, write $J=\sum_i w_i^2$, $\ell_j=\sum_i w_i p_{i+j}$ and
+
+$$
+B=\sum_i(i+1/2)w_i+\sum_i(p_i^2-2p_i)+2(\ell_0)_++4\sum_{j\ge1}(\ell_j)_+ .
+$$
+
+The [Lean theorem](Halves.lean) `Lag.half_product` proves $\kappa^2\le32JB$ with no sign assumption on $w_i$ and no initial pairing constraint. For the best such bound $U_N=\min\sqrt{32JB}$ the written proof gives
+
+$$
+\frac{3}{256N^2}\le U_N-\kappa\le\frac{150}{N}.
+$$
+
+Thus the certificates are complete in the limit and a certificate of any fixed length has a strict gap. At each fixed scale $m>0$ the semidefinite relaxation of $\min(mJ+2B/m)$ has a rank-one optimum. This also gives an explicit upper approximation at $m=\sqrt{(N-1)/11}$ for $N\ge64$. The compression, convergence and strictness arguments are written mathematics.
+
 ### Numerical bounds
+
+A continuous version of the product bound in [Section 8](Envelope.pdf) gives **$\kappa<3.099027946$**. The [certificate](envelope.json) uses two quadratic splines. The [integer program](verify_envelope.py) verifies nonnegativity on 802 autocorrelation cells and controls the positive part on all 866 cells of the mixed correlation ([log](envelope_checks.log)). These numerical comparisons run outside Lean. The program also checks the underlying pulse at eighteen exact quadrature points.
+
+~~~sh
+python verify_envelope.py
+~~~
 
 The [corrected diagonal paper](Correction.pdf) ([LaTeX](Correction.tex)) uses coefficients $-1/12,7/6,-1/12$ at lags $-1,0,1$. Two four-site rows realize an exact refinement step. The gain in optimal level at rate $m$ is of order $m^{-2}$. A signed averaging row gives a new upper bound. The theorem `Lag.Narrow.full_bounds` in [Narrow.lean](Narrow.lean) establishes
 
@@ -164,6 +186,7 @@ This excludes all such cubic, quintic and septic splines and the even convolutio
 | [Dyadic.lean](Dyadic.lean), [Corrected.lean](Corrected.lean) | Exact correction by two short rows, passage to the endpoint and the integer lower criterion. |
 | [SignedGram.lean](SignedGram.lean), [SignedBound.lean](SignedBound.lean) | Autocorrelation positivity suffices for signed averaging, including all refined rates. |
 | [PowerCheck.lean](PowerCheck.lean), [Passes.lean](Passes.lean), [Blocks.lean](Blocks.lean) | All signed coefficients are uniquely determined by one integer product per pair of rows, with linear passes to test the scores. |
+| [Halves.lean](Halves.lean) | The signed test with a half weight at zero for all positive real scales and the product inequality after removing the scale. |
 | [Narrow.lean](Narrow.lean) and its six data modules | Both sides of the most recent interval for the unrestricted profile problem. |
 | [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both earlier numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
 | [Values.lean](Values.lean), [MoreValues.lean](MoreValues.lean) and their data | Twenty-nine exact minima between surplus 1 and 30, both bounds at 27 within one unit, and all thirty witnesses. The final exclusion at 27 is checked separately in [two programs](Finite.md). |
@@ -243,6 +266,8 @@ lake env leanchecker --verbose CircularLoss
 lake build Narrow
 lake env leanchecker --verbose SignedGram
 lake env leanchecker --verbose SignedBound
+lake build Halves
+lake env leanchecker --verbose Halves
 lake env leanchecker --verbose PowerCheck
 lake env leanchecker --verbose Passes
 lake env leanchecker --verbose Blocks

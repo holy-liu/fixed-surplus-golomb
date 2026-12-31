@@ -1,0 +1,4 @@
+'Lag.half_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.at_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.half_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.half_product' depends on axioms: [propext, Classical.choice, Quot.sound]
