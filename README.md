@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact algorithm](Subexponential.pdf) · [Python](subexp.py) · [Analytic formulas](Dual.pdf) · [Integral series in Lean](Series.lean) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact algorithm](Subexponential.pdf) · [Python](subexp.py) · [Analytic formulas](Dual.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -50,14 +50,15 @@ The numerical bounds follow from explicit integer lists and the mathematical red
 | File | Scope |
 |---|---|
 | [Volume.lean](Volume.lean) and [Exact.lean](Exact.lean) | The exact quartic volume criterion and minimum formula for **all** positive integers $b$, from the translated ruler definition. The formal cutoff is $b^2$. |
-| [Series.lean](Series.lean) | Under the explicit finite-dimensional inequalities `ProfileBounds c`, the concrete integrals in Section 3 approximate $2c$ with error at most $14/2^k$ and their telescoping series converges absolutely to $2c$. |
+| [FullMesh.lean](FullMesh.lean), [Sharp.lean](Sharp.lean), [Series.lean](Series.lean) | The integrals in Section 3 approximate twice the supremum over all finite profiles at **arbitrary positive real rates** with error at most $14/2^k$. Their telescoping series converges absolutely to this value. |
+| [Scalar.lean](Scalar.lean), [Rows.lean](Rows.lean), [Refine.lean](Refine.lean), [Coarsen.lean](Coarsen.lean), [Windows.lean](Windows.lean) | Real spectral factorization by rotation, averaging, exact refinement, coarsening and finite truncation. |
 | [LagDual.lean](LagDual.lean) | Separation into probabilities under the convexity and cap hypotheses, positivity for auxiliary directions, the finite Fourier test and the balance identity. |
 | [SignedWindows.lean](SignedWindows.lean) | The signed window energy inequality under the row and combined lag hypotheses. |
 | [Knots.lean](Knots.lean) and [TwoWindows.lean](TwoWindows.lean) | Integer tests for the lower and upper bounds. These use small batches to limit peak memory. |
 | [Approximation.lean](Approximation.lean) | Taper estimates and convergence assuming the companion paper's two-sided approximation estimates. |
 | [Weights.lean](Weights.lean) and [SquareRoot.lean](SquareRoot.lean) | Earlier numerical certificates and finite identities. |
 
-**Update since the paper.** The integral series now has a formal proof conditional on the finite profile bounds. For every integer $m\ge 2$, these say that every point of the cube has some score at most $c$ and that some point has every score at least $c-6/m$. The module proves the perturbation and volume estimates directly for the stated quadratic scores, then the log-integral bound, truncation error and series identity. The connection of those hypotheses to the original ruler problem, the Fourier limit, asymptotic construction, analytic reductions to the certificates and alternative integral tests still rely on written proofs. The full asymptotic theorem has not been formalized. Each Lean source has a corresponding .log and .replay file. The original checks used Lean 4.33.1 with one Lean thread and the pinned Mathlib revision.
+**Update since the paper.** The [proof outline](ProfileProof.md) explains how the Lean proof establishes both finite profile bounds directly. Thus `Lag.full_series` requires no profile approximation hypotheses. Identifying this variational value with the square-root coefficient for integer rulers still uses the written asymptotic proof in [Limit.pdf](Limit.pdf). The Fourier limit and the algorithmic time bound also rely on written proofs. Each Lean source has a corresponding .log and .replay file. The original checks used Lean 4.33.1 with one Lean thread and the pinned Mathlib revision.
 
 ## Reproduce the checks
 
@@ -78,8 +79,15 @@ lake update
 lake exe cache get
 lake build Volume
 lake env leanchecker --verbose Volume
-lake build Series
+lake build FullMesh
+lake env leanchecker --verbose Scalar
+lake env leanchecker --verbose Rows
+lake env leanchecker --verbose Windows
+lake env leanchecker --verbose Refine
+lake env leanchecker --verbose Coarsen
 lake env leanchecker --verbose Series
+lake env leanchecker --verbose Sharp
+lake env leanchecker --verbose FullMesh
 lake build LagDual
 lake env leanchecker --verbose LagDual
 lake build SignedWindows

@@ -1,0 +1,4 @@
+'Lag.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.profile_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.integral_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.integral_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

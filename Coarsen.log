@@ -1,0 +1,4 @@
+'Lag.delay_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.phase_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.gap_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]

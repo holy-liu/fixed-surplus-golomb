@@ -1,0 +1,4 @@
+'Lag.real_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.symmetrize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.full_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.full_series' depends on axioms: [propext, Classical.choice, Quot.sound]

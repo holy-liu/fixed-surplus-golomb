@@ -1,0 +1,4 @@
+'Lag.repeat_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.refine_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]

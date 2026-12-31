@@ -1,0 +1,4 @@
+'Lag.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.compress_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

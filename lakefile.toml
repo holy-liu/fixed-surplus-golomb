@@ -1,5 +1,5 @@
 name = "fixed_surplus_golomb"
-defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series"]
+defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh"]
 
 [[require]]
 name = "mathlib"
@@ -35,3 +35,24 @@ name = "Volume"
 
 [[lean_lib]]
 name = "Series"
+
+[[lean_lib]]
+name = "Scalar"
+
+[[lean_lib]]
+name = "Rows"
+
+[[lean_lib]]
+name = "Windows"
+
+[[lean_lib]]
+name = "Refine"
+
+[[lean_lib]]
+name = "Coarsen"
+
+[[lean_lib]]
+name = "Sharp"
+
+[[lean_lib]]
+name = "FullMesh"

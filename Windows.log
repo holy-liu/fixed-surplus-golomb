@@ -1,0 +1,3 @@
+'Lag.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.truncate_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
