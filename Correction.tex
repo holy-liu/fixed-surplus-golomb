@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Correcting the diagonal of the Golomb profile problem},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Correcting the diagonal of the Golomb profile problem}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Correcting the diagonal of the\\[4pt] Golomb profile problem\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+We replace the single diagonal spike in the finite profile formula by
+a three-point stencil. A dyadic refinement argument proves that the
+modified minima still give lower bounds, with a gain of order $m^{-2}$
+in the optimal level at rate $m$. A signed averaging row supplies the
+upper test. The two certificates place the square-root coefficient
+strictly between $3.099021085$ and $3.099029788$. Two further tests
+locate a negative and a positive interval of the optimal residual.
+\end{abstract}
+
+\section{A three-point correction}
+Let $D(b)$ be the least diameter of $g+b$ integer marks having at
+most $g$ pairs at every positive distance, minimized over $g\ge1$.
+We write $D(b)=4b-\kappa\sqrt b+o(\sqrt b)$, with $c=\kappa/2$.
+See \cite{GO,M} for the problem and earlier asymptotic formula.
+Our starting point is the finite profile formulation in \cite{A,Q}.
+
+For finite real rows $x,y$ on the nonnegative integers with zero
+extension and $|x_i|\le1$, write
+\[
+ P_j(x)=\sum_{i<j}x_i,\quad C_j(x)=\sum_{i\ge0}x_i x_{i+j},\quad
+ E_j=2C_j(x)+C_j(y).
+\]
+At rate $m>0$ and parameter $a$ consider
+\begin{equation}\label{level}
+ L_j(m,a)=\frac{j+2P_j(x)-E_j}{m}+m d_j(a),
+ \quad d_j(a)=
+ \begin{cases}
+ 1+a/2 & j=0,\\
+ -a/4 & j=1,\\
+ 0 & j\ge2 .
+ \end{cases}
+\end{equation}
+Let $c_m$ and $\widetilde c_m$ denote the suprema of
+$\min_{j\ge0} L_j(m,a)$ for $a=0$ and $a=1/3$ respectively.
+The original formula is $c=\sup_{m>0}c_m$.
+\newpage
+\begin{thm}\label{values}
+For all $m>0$,
+\[
+ c_m\le\widetilde c_m\le\widetilde c_{2m}\le c .
+\]
+Through positive integer rates,
+\begin{equation}\label{gain}
+ \liminf_{m\to\infty} m^2(\widetilde c_m-c_m)
+ \ \ge\ \frac{(c/2)^3}{3}.
+\end{equation}
+In particular the gain is $\Theta(m^{-2})$.
+\end{thm}
+
+The three coefficients in question are $-1/12,7/6,-1/12$,
+counting lag $-1$ as well as $1$. The proof of the upper comparison
+with $c$ uses only finite rows followed by a scalar limit.
+For the size of the gain we use compactness and the Fourier formula.
+The order of $c-\widetilde c_m$ remains open here.
+
+\begin{thm}\label{number}
+We have
+\[
+ \boxed{3.099021085<\kappa<3.099029788}.
+\]
+For every minimizing pair in the Fourier formula of \cite{A}, its
+residual has successive strict signs $+,-,+,-,+$.
+The last two signs occur in the respective intervals
+\[
+ (223/175,229/175)\quad\text{and}\quad (309/206,346/206).
+\]
+\end{thm}
+
+The variational inequalities for the numerical interval use integer
+lists of lengths 2048 and 2560, with the final 36 entries of the
+upper lists padded by zeros. The width of the interval is
+$0.000008703$. No fitting assumptions on the limiting density or
+its zero set enter these calculations.
+
+\paragraph{Auxiliary rows.}
+We freely replace $C_j(y)$ by a sum of autocorrelations of finite
+rows. The scalar compression lemma in \cite{A} replaces that sum by
+a single autocorrelation. The same observation permits convex
+mixtures of score vectors. For example, take the mean of two end
+rows with weights $\alpha$ and $1-\alpha$, and add the auxiliary
+row $\sqrt{2\alpha(1-\alpha)}$ times their difference. Scale the old
+auxiliaries by the square roots of the mixing weights.
+\newpage
+\section{Exact transfer}
+The correction itself is paid for by the additional auxiliary
+$(m/\sqrt{12})(1,-1)$ if one wants to keep the old scores unchanged.
+This proves $c_m\le\widetilde c_m$.
+
+Suppose $a\ge0$ and $4a=1+b$. Repeat every site in each row twice,
+using rate $2m$ and parameter $b$. Prefix and correlation terms at
+the even lags agree after division by $2m$. At the odd lags they
+are the means of the two adjacent old terms. For example the new
+correlation of $x$ at $2j+1$ is $C_j(x)+C_{j+1}(x)$.
+For $r=0,1$ the excess from the diagonal is
+\[
+ 2m d_{2j+r}(b)
+ -m\frac{(2-r)d_j(a)+r d_{j+1}(a)}{2}
+ =\frac{ma}{8}\,s_{2j+r},
+ \qquad s=(28,-17,2,1,0,\ldots).
+\]
+This follows by checking the first four sites. But
+\[
+ \big(C_j(2,-4,2,0)+C_j(1,-1,-1,1)\big)_{j\ge0}=s .
+\]
+Append these two auxiliaries multiplied by $m\sqrt a/2$.
+Their scores subtract exactly the excess. Thus the new score
+sequence is the linear interpolation of the original one.
+
+Taking $a=b=1/3$ proves the dyadic monotonicity. For the comparison
+with the original constant, put $a_k=(1-4^{-k})/3$. Since
+$4a_k=1+a_{k-1}$ for $k\ge1$, any level for $(m,a_k)$ can be
+attained or exceeded at $(2^k m,0)$. Changing $a=1/3$ to $a_k$
+loses at most $m4^{-k}/6$. Send $k$ to infinity to finish the
+comparison.
+
+\paragraph{Fourier interpretation.}
+At a positive mesh rate $m$ the even linear interpolant of the
+diagonal has Fourier transform
+\[
+ P_m(\xi)=\left(\frac{\sin z}{z}\right)^2
+           \left(1+\frac{\sin^2 z}{3}\right),\qquad z=\xi/(2m).
+\]
+For $|z|\le\pi/2$ use
+$(\arcsin u)^2\ge u^2+u^4/3$ at $u=|\sin z|$. This follows
+by integrating $(1-u^2)^{-1/2}\ge 1+u^2/2$ and squaring.
+For $|z|\ge\pi/2$ use $4/3<(\pi/2)^2$. Thus $P_m\le1$ everywhere.
+\newpage
+\section{The size of the improvement}
+Fix an integer $m\ge2$. Choose $n\ge m^4$ large enough that
+profiles of length at most $n$ attain an original level above
+$c_m-m^{-3}$. This is possible by the definition of $c_m$.
+For both parameters it suffices at this length to test
+$j=0,\ldots,n$, since the later scores increase.
+
+Separate the convex set of modified score vectors from the open
+orthant with every coordinate above $\widetilde c_m$. As in
+\cite[Section 5]{A} the separating functional has nonnegative
+coefficients $\lambda_j$ normalized to sum one. Thus
+\begin{equation}\label{sep}
+ \sum_{j=0}^n\lambda_j L_j(m,1/3)\le\widetilde c_m
+\end{equation}
+for all the profiles of length at most $n$. Scaling arbitrary
+auxiliaries shows $\sum_j\lambda_j C_j(y)\ge0$.
+In particular $\lambda_0-\lambda_1/2\ge0$ by testing $(1,-1)$.
+Applying \eqref{sep} to the chosen original profile gives
+\begin{equation}\label{boost}
+ \widetilde c_m-c_m\ge\frac m6(\lambda_0-\lambda_1/2)-m^{-3}.
+\end{equation}
+Testing zero rows gives $m\lambda_0+\sum j\lambda_j/m\le c$.
+
+Symmetrize the masses $\lambda_j$ placed at $j/m$ to form the even
+probability $\rho_m$. With $d\sigma=d\xi/(2\pi)$, let
+\[
+ q_m(\xi)=\sum_{j=0}^n \lambda_j(1-j/n)\cos(j\xi/m).
+\]
+This is nonnegative by testing length-$n$ sine and cosine
+auxiliaries and adding the results. The difference from
+$\widehat\rho_m$ is at most $cm/n$, and
+$\int_{-\pi m}^{\pi m}q_m\dd\sigma=m\lambda_0$.
+
+Along a subsequence realizing the limit inferior in \eqref{gain},
+extract a further weak limit $\rho$ by the first moment bound.
+Then $q_m\to k=\widehat\rho\ge0$ pointwise, and Fatou's lemma
+gives $\int k\dd\sigma\le\liminf m\lambda_0$. Thus $\rho$ has
+a continuous density $K$ with this upper bound at zero.
+\newpage
+This is an optimal density. Indeed \eqref{sep} also holds with
+$a=0$ on the left and $c$ on the right. Use as the end row the
+cell averages of any continuous compactly supported function $f$
+on the half-line with $|f|\le1$, with zero auxiliary.
+The profiles fit for large $m$ since $n/m\to\infty$. Their step
+functions converge to $f$ in $L^1$, giving uniform convergence of
+the prefix integrals $F_f$ and autocorrelations $C_f$ on the
+half-line. Weak convergence and lower semicontinuity of the first
+absolute moment give
+\[
+ K(0)+\int_\R |t|K(t)\dd t+
+ 2\int_\R\big(F_f(|t|)-C_f(|t|)\big)K(t)\dd t\le c.
+\]
+Taking the supremum over $f$ proves optimality by the end duality
+in \cite[Section 4]{A}. In particular $K(0)=c/2$.
+
+Now
+\begin{align*}
+ &\int_{-\pi m}^{\pi m}m^2(1-\cos(\xi/m))q_m(\xi)\dd\sigma\\
+ &\hspace{40mm}=m^3(\lambda_0-\lambda_1/2)+m^3\lambda_1/(2n).
+\end{align*}
+The last term tends to zero. By Fatou and \eqref{boost} the
+limit inferior in \eqref{gain} is at least $A/12$, with
+$A=\int\xi^2 k\dd\sigma\ge4K(0)^3$ by \cite[Section 8]{O}.
+This proves \eqref{gain}. The matching order from above follows
+from $c-c_m=O(m^{-2})$ in \cite{Q}.
+
+\paragraph{The remaining diagonal loss.}
+For any fixed minimizing density the residual diagonal loss is
+\[
+ D_m^*=\int(1-P_m)k\dd\sigma>0.
+\]
+It satisfies $D_m^*=o(m^{-2})$ by dominated convergence since
+$A<\infty$ and $1-P_m=\xi^4/(90m^4)+O((\xi/m)^6)$ near zero.
+Positivity holds since $k(0)=1$. Other sources of loss remain,
+including approximation of the extremal end. The next section
+explains why $D_m^*$ is a lower bound for $c-\widetilde c_m$.
+\newpage
+\section{Two more sign intervals}
+For any minimizing pair in \cite{A}, put
+\[
+ \Phi(s)=\sqrt k(\cos(s\xi),\sin(s\xi)),\quad
+ R(s)=\int_s^\infty K(t)\dd t-\langle y_*,\Phi(s)\rangle
+\]
+where $y_*$ is its Hilbert space vector. Use $x$ to form
+$f(s)=x_{\lfloor ms\rfloor}$ for $s\ge0$, and let $t$ be the
+minimum of the modified scores. The same square completion as in
+\cite[Section 2]{C} gives
+\begin{equation}\label{relax}
+ c-t\ge D_m^*+4\int_0^\infty(|R|-fR).
+\end{equation}
+Indeed the only change in the interpolated-score identity is the
+diagonal average against $K$, now $\int P_m k\dd\sigma$ by Fourier
+inversion. The discarded squared norms and the integral of the
+excess above $t$ remain nonnegative even without the end cap.
+For the old scores the same bound holds with
+$1+\sin^2(z)/3$ replaced by one in $P_m$.
+
+Suppose $-B\le f\le1$ on an interval $I$ with $B>1$, and
+$|f|\le1$ elsewhere. Then
+\[
+ 2t-\kappa\le8(B-1)\int_I (-R)_+ .
+\]
+For $-1\le f\le B$ use $(R)_+$ in place of $(-R)_+$.
+The following tests use the upper bound of Theorem~\ref{number}
+proved in Sections 5--6. All inputs are integer lists in
+\texttt{further.json} checked by \texttt{verify\_further.py}.
+
+\begin{center}\small
+\begin{tabular}{rrrrcc}
+\toprule
+$m$ & Length & $I$ & Range on $I$ & Parameter & $2t$ exceeds\\
+\midrule
+175 & 1536 & $[223,229)/175$ & $[-12,1]$ & $0$ & $3.099033819$\\
+206 & 2176 & $[309,346)/206$ & $[-1,20]$ & $1/3$ & $3.099031373$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the two integrals exceed $4031/(88\cdot10^9)$ and
+$1585/(152\cdot10^9)$ respectively. Together with the strict signs
+at zero, in $(8/13,3/4)$ and in $(1,61/56)$ from \cite{C}, we
+have five points of alternating strict signs in increasing order.
+Continuity gives open subintervals of both new signs.
+\newpage
+\section{The signed upper test}
+Let $w,p$ be finite real rows, supported in $0,\ldots,h-1$.
+Set
+\[
+ \ell_j=\sum_i w_i p_{i+j},\qquad
+ B(w,p)=\sum_i i w_i+\sum_i(p_i^2-2p_i)+4\sum_{j\ge0}(\ell_j)_+ .
+\]
+All indices here start at zero. For a positive integer $m$,
+\begin{equation}\label{upper}
+ c\le m\sum_i w_i^2+\frac2m B(w,p)
+\end{equation}
+provided that
+\begin{equation}\label{assumptions}
+ \sum_i w_i=1,\qquad C_j(w)\ge0\quad(j\ge0),\qquad
+ 4\ell_0\ge1.
+\end{equation}
+The averaging coefficients $w_i$ themselves may have either sign.
+
+To prove this, first fix a profile of original level $t$ at rate $m$.
+Write $X_i$ for $x$ shifted right by $i$ with $-1$ in the first $i$
+places, and $Y_i$ for $y$ shifted with zeros. For $d=|i-j|$,
+\[
+ i+j-2\langle X_i,X_j\rangle-\langle Y_i,Y_j\rangle
+ +m^2\ind_{i=j}=m L_d(m,0) .
+\]
+To see this, the end inner product equals
+$\min(i,j)-P_d(x)+C_d(x)$. Multiply by $w_i w_j$ and sum.
+The coefficient of the score at $d>0$ is $2C_d(w)$, while the
+one at zero is $C_0(w)$. These are nonnegative and sum to one.
+Hence, putting $V=\sum_i w_i X_i$ and dropping the auxiliary
+squared norm,
+\[
+ mt\le m^2\sum_i w_i^2+2\sum_i i w_i-2\norm V_2^2 .
+\]
+As $V_s=-1+\sum_{i\le s}w_i(1+x_{s-i})$,
+\[
+ -\norm V_2^2\le \norm p_2^2+2\langle p,V\rangle
+ \le\sum_i(p_i^2-2p_i)+4\sum_j(\ell_j)_+ .
+\]
+This gives the desired bound at the chosen rate.
+\newpage
+\paragraph{Passing to every rate.}
+For $q\ge1$, repeat the entries of $w,p$ in blocks of $q$,
+dividing the repeated $w$ by $q$. Denote the new rows by $w',p'$.
+Mass is preserved, $\norm{w'}_2^2=\norm w_2^2/q$, and
+\[
+ \ell'_{jq+r}=(1-r/q)\ell_j+(r/q)\ell_{j+1}
+ \quad(0\le r<q).
+\]
+The same interpolation with a factor $1/q$ applies to
+$C_{jq+r}(w')$, preserving its sign. Convexity of the positive part
+gives
+\[
+ \sum_{d\ge0}(\ell'_d)_+
+ \le q\sum_{j\ge0}(\ell_j)_+-(q-1)(\ell_0)_+/2 .
+\]
+The first moment of $w'$ is $q\sum_i i w_i+(q-1)/2$ and the
+$p$ term in $B$ is multiplied by $q$. Thus $B(w',p')\le qB(w,p)$
+by the last hypothesis of \eqref{assumptions}.
+At rate $mq$ the bound is now at most the original right side
+of \eqref{upper}. Any profile at integer rate $q$ refines exactly
+to this rate by \cite{P}. Integer rates have the full supremum
+by the same reference. This proves \eqref{upper}.
+
+\section{Exact comparisons}
+In \texttt{narrow.json} put $Q=10^{13}$, $D=10^9$. For the
+lower test let $u,v$ be the two integer lists of length $n=2048$
+and take $x=u/Q$, $y=\sqrt2\,v/Q$, $m=193$. Put
+$d=(14,-1,0,\ldots)$ and
+\[
+ H_j=(12j+d_j m^2)Q^2+24Q P_j(u)-24(C_j(u)+C_j(v)).
+\]
+For each $0\le j\le n$ one has
+$12\cdot3099021085\cdot m Q^2<2D H_j$. All subsequent scores
+increase. Together with $|u_i|\le Q$ this proves the lower
+bound by Theorem~\ref{values}. Use the same formula for the
+relaxed tests in Section 4, changing $d$ to $(12,0,\ldots)$
+when the parameter is zero.
+\newpage
+For the upper test let $u,v$ be the two integer lists of length
+$2560$, set $w=u/Q$, $p=v/Q$, $m=1084$ and use
+\[
+ B_* = Q\sum_i i u_i+\sum_i v_i^2-2Q\sum_i v_i
+              +4\sum_{j\ge0}\max\big(0,\sum_i u_i v_{i+j}\big).
+\]
+The lists satisfy $\sum u_i=Q$, all $C_j(u)\ge0$ and
+$4\sum u_i v_i\ge Q^2$. Their final test is
+\[
+ 2D\big(m^2 C_0(u)+2 B_*\big)<3099029788\cdot m Q^2 .
+\]
+Since $Q^2B(w,p)=B_*$, this proves the upper bound.
+The script \texttt{verify\_narrow.py} compares the input rows and
+all coefficients in the following computation with the Lean files.
+
+\paragraph{Packing signed coefficients.}
+For two length-$n$ integer lists $u,v$ the identity
+\[
+ \left(\sum_{i<n}u_i b^{n-i}\right)
+ \left(\sum_{j<n}v_j b^j\right)=\sum_{s<2n}c_s b^s
+\]
+checks all the correlations at once, since
+$c_{n+d}=\sum_i u_i v_{i+d}$ for $0\le d<n$.
+The coefficient at zero is zero and those below $n$ use swapped
+rows. Suppose $|u_i|,|v_i|\le M$ and $2n^2M^2<b$.
+All the true coefficients then have modulus below $b/2$.
+Given any proposed list with this same strict bound, the single
+integer identity forces equality term by term. Subtract and reduce
+modulo $b$. The first difference is divisible by $b$ with modulus
+less than $b$, hence zero. Divide by $b$ and repeat.
+
+For the lower rows use $b=2^{144}$, $M=10^{16}$. For the upper
+rows use $b=2^{112}$, $M=10^{13}$. These choices satisfy the
+strict inequalities above. The implementation combines blocks of
+64 digits using the base $b^{64}$. This changes only the grouping
+of the sums. The tests for the original cap, the modified scores
+and the positive parts use separate passes through the lists.
+\newpage
+\section{What is verified}
+The repository contains the following Lean modules.
+\begin{itemize}
+ \item \texttt{Dyadic} proves the finite transfer and limit at $1/3$.
+ \texttt{Corrected} derives the modified integer comparison.
+ \item \texttt{SignedGram} and \texttt{SignedBound} prove the signed
+ upper test, including the refinement to a common mesh.
+ \item \texttt{PowerCheck}, \texttt{Passes} and \texttt{Blocks}
+ prove the signed coefficient test and the list reductions.
+ \item \texttt{NarrowX}, \texttt{NarrowV}, \texttt{DataW},
+ \texttt{NarrowW}, \texttt{DataP}, \texttt{NarrowP} and
+ \texttt{Narrow} supply the lists and establish the strict
+ numerical interval for twice the unrestricted profile supremum.
+\end{itemize}
+
+The asymptotic gain, Fourier interpretation and sign arguments
+are written proofs. The two relaxed tests have separate integer
+checks in Python. The link from the profile constant to the integer
+diameter uses the asymptotic theory in the companion papers.
+These research results await independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{P} holy-liu. \emph{An elementary proof of the profile bounds}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/ProfileProof.md}{Lean proof guide}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/a2d6c576c0fb17ce1fa97e7eda74a8139fe1bd0d/Quadratic.pdf}{Companion preprint}, 2026.
+\bibitem{C} holy-liu. \emph{Zeros and sign changes for the fixed-surplus
+Golomb optimizer}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/2c07cd788ed7244a3f3fa9f89b1ba99084a6feb9/Contact.pdf}{Companion preprint}, 2026.
+\bibitem{O} holy-liu. \emph{Common zeros in the fixed-surplus Golomb
+variational problem}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/6b3e66f8d27be27b092649e0c444adcea8d79b38/Oscillation.pdf}{Companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

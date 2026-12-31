@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Common zeros](Oscillation.pdf) · [Latest bounds](Quadratic.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Common zeros](Oscillation.pdf) · [Latest bounds](Correction.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -47,7 +47,15 @@ Two orthogonal projections extract both ends from the same word, giving the lowe
 
 The [quadratic approximation paper](Quadratic.pdf) ([LaTeX](Quadratic.tex)) proves that the best profile value $c_m$ at fixed mesh $1/m$ satisfies $c-c_m=\Theta(m^{-2})$ for $c=\kappa/2$. The upper estimate on the error already holds for the finite problem in $64m^2$ real variables. The lower estimate applies even when arbitrarily many sites are allowed. It follows by showing every minimizing Fourier kernel has a finite, strictly positive value of $-K''(0)$. The new integral series has truncation error at most $5.1\cdot 4^{-k}$ at its $2^k$ mesh rate. The unrestricted-length inequality $c_m\ge c\sqrt{1-4/(3m^2)}$ now also has a Lean proof. The new taper, Fourier obstruction and improved integral series estimates are written proofs.
 
-A separate [Lean theorem](VerifiedRange.lean) establishes the following interval directly for twice the full profile supremum, with the [four integer lists](bounds.json) checked by kernel reduction.
+The [corrected diagonal paper](Correction.pdf) ([LaTeX](Correction.tex)) uses coefficients $-1/12,7/6,-1/12$ at lags $-1,0,1$. Two four-site rows realize an exact refinement step. The gain in optimal level at rate $m$ is of order $m^{-2}$. A signed averaging row gives a new upper bound. The theorem `Lag.Narrow.full_bounds` in [Narrow.lean](Narrow.lean) establishes
+
+$
+3.099021085<\kappa<3.099029788.
+$
+
+The [integer data](narrow.json) and [independent Python check](verify_narrow.py) ([output](narrow_checks.log)) cover every input and every correlation. The Lean kernel checks the two inequalities by packing blocks of signed coefficients into integer products. The asymptotic size of the gain uses a written proof.
+
+An earlier [Lean theorem](VerifiedRange.lean) establishes the following interval directly for twice the full profile supremum, with the [four integer lists](bounds.json) checked by kernel reduction.
 
 $$
 3.0989400<\kappa<3.0991266.
@@ -66,6 +74,8 @@ $
 $
 
 distinct zeros. The residual count allows intervals of zeros. It also bounds the number of sign changes from below when a residual is real analytic. No entire density of order below three is optimal. The proof uses joint translation estimates, including a sharp choice of test density for the second estimate. These are written proofs.
+
+Two [further tests](verify_further.py) ([input](further.json), [output](further.log)) in the corrected diagonal paper force a negative residual in part of $(223/175,229/175)$ and a positive one in part of $(309/206,346/206)$. Every minimizing residual has five successive strict signs $+,-,+,-,+$. This conclusion uses exact Python arithmetic and a written analytic argument.
 
 **Earlier work on the same question.** On 28 December 2026 Filip Majchrzak posted [Optimizing the multiplicity of a dense Golomb ruler, Theorem 1](https://doi.org/10.5281/zenodo.25709426). His preprint already gives the two-term asymptotic with remainder $o(\sqrt b)$, computability by finite semidefinite programs, and $1.54891<C<1.55162$ in the normalization $\kappa=2C$. The end decomposition and random correction on a separate interval also overlap. His paper additionally treats a prescribed limiting ratio of multiplicity to size. This reference came to our attention after the first three PDFs were posted. We make no priority claim for the two-term asymptotic or that construction. Here the quantitative remainder, smaller interval, analytic formulas and scope of formal verification should be assessed separately.
 
@@ -86,7 +96,11 @@ distinct zeros. The residual count allows intervals of zeros. It also bounds the
 | [FullMesh.lean](FullMesh.lean), [Sharp.lean](Sharp.lean), [Series.lean](Series.lean) | The integrals in Section 3 approximate twice the supremum over all finite profiles at **arbitrary positive real rates** with error at most $14/2^k$. Their telescoping series converges absolutely to this value. |
 | [Scalar.lean](Scalar.lean), [Rows.lean](Rows.lean), [Refine.lean](Refine.lean), [Coarsen.lean](Coarsen.lean), [Windows.lean](Windows.lean) | Real spectral factorization by rotation, averaging, exact refinement, coarsening and finite truncation. |
 | [PartialCell.lean](PartialCell.lean), [CellSum.lean](CellSum.lean), [GridRate.lean](GridRate.lean) | The partial first-cell construction, exact cancellation at positive lags and quadratic rate bound `Lag.grid_sqrt` for unrestricted lengths. |
-| [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both new numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
+| [Dyadic.lean](Dyadic.lean), [Corrected.lean](Corrected.lean) | Exact correction by two short rows, passage to the endpoint and the integer lower criterion. |
+| [SignedGram.lean](SignedGram.lean), [SignedBound.lean](SignedBound.lean) | Autocorrelation positivity suffices for signed averaging, including all refined rates. |
+| [PowerCheck.lean](PowerCheck.lean), [Passes.lean](Passes.lean), [Blocks.lean](Blocks.lean) | All signed coefficients are uniquely determined by one integer product per pair of rows, with linear passes to test the scores. |
+| [Narrow.lean](Narrow.lean) and its six data modules | Both sides of the most recent interval for the unrestricted profile problem. |
+| [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both earlier numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
 | [LagDual.lean](LagDual.lean) | Separation into probabilities under the convexity and cap hypotheses, positivity for auxiliary directions, the finite Fourier test and the balance identity. |
 | [SignedWindows.lean](SignedWindows.lean) | The signed window energy inequality under the row and combined lag hypotheses. |
 | [Knots.lean](Knots.lean) and [TwoWindows.lean](TwoWindows.lean) | Integer tests for the lower and upper bounds. These use small batches to limit peak memory. |
@@ -100,6 +114,8 @@ distinct zeros. The residual count allows intervals of zeros. It also bounds the
 The standard-library [auditor](audit.py) checks that the actual Lean integers agree with [profile.json](profile.json) and [pair.json](pair.json). It verifies both numerical certificates by independent integer arithmetic. See [recorded output](audit.log). Run from the repository root with Python 3.10 or newer.
 
 ~~~sh
+python verify_narrow.py
+python verify_further.py
 python verify_switches.py
 python verify_bounds.py
 python audit.py
@@ -140,6 +156,21 @@ lake env leanchecker --verbose RowDual
 lake env leanchecker --verbose Dilation
 lake env leanchecker --verbose ExactBounds
 lake env leanchecker --verbose VerifiedRange
+lake build Narrow
+lake env leanchecker --verbose SignedGram
+lake env leanchecker --verbose SignedBound
+lake env leanchecker --verbose PowerCheck
+lake env leanchecker --verbose Passes
+lake env leanchecker --verbose Blocks
+lake env leanchecker --verbose Dyadic
+lake env leanchecker --verbose Corrected
+lake env leanchecker --verbose NarrowX
+lake env leanchecker --verbose NarrowV
+lake env leanchecker --verbose DataW
+lake env leanchecker --verbose NarrowW
+lake env leanchecker --verbose DataP
+lake env leanchecker --verbose NarrowP
+lake env leanchecker --verbose Narrow
 lake build LagDual
 lake env leanchecker --verbose LagDual
 lake build SignedWindows

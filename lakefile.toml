@@ -1,5 +1,5 @@
 name = "fixed_surplus_golomb"
-defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange", "PartialCell", "CellSum", "GridRate", "Adaptive", "Scan", "Visit", "Folded"]
+defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange", "PartialCell", "CellSum", "GridRate", "Adaptive", "Scan", "Visit", "Folded", "SignedGram", "SignedBound", "PowerCheck", "Passes", "Blocks", "Dyadic", "Corrected", "NarrowX", "NarrowV", "DataW", "NarrowW", "DataP", "NarrowP", "Narrow"]
 
 [[require]]
 name = "mathlib"
@@ -89,3 +89,45 @@ name = "Visit"
 
 [[lean_lib]]
 name = "Folded"
+
+[[lean_lib]]
+name = "SignedGram"
+
+[[lean_lib]]
+name = "SignedBound"
+
+[[lean_lib]]
+name = "PowerCheck"
+
+[[lean_lib]]
+name = "Passes"
+
+[[lean_lib]]
+name = "Blocks"
+
+[[lean_lib]]
+name = "Dyadic"
+
+[[lean_lib]]
+name = "Corrected"
+
+[[lean_lib]]
+name = "NarrowX"
+
+[[lean_lib]]
+name = "NarrowV"
+
+[[lean_lib]]
+name = "DataW"
+
+[[lean_lib]]
+name = "NarrowW"
+
+[[lean_lib]]
+name = "DataP"
+
+[[lean_lib]]
+name = "NarrowP"
+
+[[lean_lib]]
+name = "Narrow"

@@ -1,0 +1,2 @@
+'Lag.Narrow.corrwp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Narrow.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

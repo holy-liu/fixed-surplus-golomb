@@ -1,0 +1,3 @@
+'Lag.lag_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.signed_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.signed_window' depends on axioms: [propext, Classical.choice, Quot.sound]

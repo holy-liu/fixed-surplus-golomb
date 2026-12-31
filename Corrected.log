@@ -1,0 +1,3 @@
+'Lag.Dyadic.corrected_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Dyadic.from_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Dyadic.tested' depends on axioms: [propext, Classical.choice, Quot.sound]

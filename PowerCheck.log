@@ -1,0 +1,2 @@
+'Lag.Packing.digits_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Packing.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

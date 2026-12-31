@@ -1,0 +1,4 @@
+'Lag.Packing.quick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Packing.positive_acs' depends on axioms: [propext, Quot.sound]
+'Lag.Packing.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Packing.tested' depends on axioms: [propext, Classical.choice, Quot.sound]

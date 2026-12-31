@@ -1,0 +1,4 @@
+'Lag.Dyadic.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Dyadic.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Dyadic.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Dyadic.limiting' depends on axioms: [propext, Classical.choice, Quot.sound]

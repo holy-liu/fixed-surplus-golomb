@@ -1,0 +1,2 @@
+'Lag.Packing.chunks' depends on axioms: [propext]
+'Lag.Packing.match_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
