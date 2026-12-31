@@ -1,0 +1,650 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The limiting constant for fixed-surplus Golomb rulers},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small\scshape The limiting constant for fixed-surplus Golomb rulers}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The limiting constant for\\[3pt] fixed-surplus Golomb rulers\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+For a ruler of $g+b$ marks with at most $g$ occurrences of each
+positive difference, let $D(b)$ be the least diameter when $g$ is free.
+We give a variational formula for the sharp square-root correction to
+$4b$, prove convergence to it, and give explicit two-sided approximation
+errors. A short auxiliary interval corrects random autocorrelation errors
+at all relevant lags simultaneously. Rational certificates place the
+diameter constant between $3.09808$ and $3.10620$. We also give an
+exponential finite formula for every $b$. A simple closed form for the
+integer sequence remains open here.
+\end{abstract}
+
+\section{Results}
+Write $r_A(d)=|\{i\in A:i+d\in A\}|$. For positive integers $g,n$
+let $G(g,n)$ be the least diameter of $n$ integer marks with
+$r_A(d)\le g$ for all $d>0$. Gupta and O'Bryant \cite[Section 7,
+Problem 1]{GO} ask for the minimum $D(b)=\min_{g\ge1}G(g,g+b)$.
+Put $B(N)=\max_A(|A|-\max_{d>0}r_A(d))$ over subsets of
+$[0,N)\cap\mathbb Z$. For $b\ge2$, the least $N$ with $B(N)\ge b$
+is $D(b)+1$. Indeed such a set has at least two marks, so we can
+take $g=|A|-b\ge1$. The other direction follows by translation.
+
+\begin{thm}\label{main}
+There is a computable real number $c$ such that
+\[
+ 4B(N)=N+c\sqrt N+o(\sqrt N),\qquad
+ D(b)=4b-2c\sqrt b+o(\sqrt b).
+\]
+The finite programs $A_m$ in Section~\ref{program} satisfy
+\[
+ A_m-1/m\le c\le A_m+5/m \qquad(m\ge2).
+\]
+In particular $c=\lim_m A_m$. Our numerical certificates give
+$1.54904<c<1.55310$.
+\end{thm}
+The programs give the optimal constant as an effectively convergent
+limit. The numerical bounds use substantially smaller certificates.
+This note is self-contained and supersedes the order estimates in the
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f1c033b963841f2881234d0d09cfd3731d411ef1/Proof.pdf}{earlier note}.
+Section~\ref{finite} treats finite diameters separately.
+
+\newpage
+\section{Signs and finite profiles}\label{signs}
+Write $P=\sqrt N$. For a word $z$ of length $N$, define
+\[
+ C_z(d)=\sum_{i=0}^{N-1-d}z_i z_{i+d},\qquad
+ E_z(d)=\sum_{i<d}z_i+\sum_{i\ge N-d}z_i,\qquad
+ F_z(d)=d+E_z(d)-C_z(d)
+\]
+for $0\le d\le N$, with both sums over sites in the word. If $z$ consists
+of signs, put $A=\{i:z_i=1\}$. Expansion gives
+\begin{equation}\label{identity}
+ 4(|A|-r_A(d))=N+F_z(d).
+\end{equation}
+Thus $c_N=(4B(N)-N)/P$ is the largest possible minimum of
+$F_z(d)/P$ over $1\le d<N$, for $N\ge2$.
+We have $c_N\le O(1)$. Indeed, sum the squares of
+$2h^{-1}\sum_{i<h}\ind_A(j-i)-1$ over $0\le j<N+h-1$,
+using zero outside the interval. Expanding at an optimizer gives
+$0\le N+h-1-(N+c_NP)(1-1/h)$. Take $h=\lceil P\rceil$.
+
+\paragraph{Profiles.}
+For a finite real vector $a$, extended by zeros, write
+$R_j(a)=\sum_{i\ge0}a_i a_{i+j}$. Choose a fixed width $\delta>0$,
+two finite vectors $f,g$ with entries in $[-1,1]$, and finitely many
+unrestricted finite real vectors $v^\nu$. Set
+\begin{align}
+ H_j&=\delta\left(R_j(f)+R_j(g)+\sum_\nu R_j(v^\nu)\right),\notag\\
+ L_j&=j\delta+\delta\sum_{i<j}(f_i+g_i)+
+       \delta^{-1}\ind_{j=0}-H_j\qquad (j\ge0).\label{score}
+\end{align}
+The values eventually increase linearly.
+
+\begin{thm}\label{realize}
+For every such profile, $\liminf_{N\to\infty}c_N\ge\min_{j\ge0} L_j$.
+\end{thm}
+
+The two end vectors prescribe means of signs at the ends. The other
+vectors contribute only correlations. The positive term at the first
+knot comes from cells with exactly as many plus signs as minus signs.
+At microscopic lags this contribution is essential.
+
+We first prove Theorem~\ref{realize}. Section~\ref{program} gives the reverse
+bound by smoothing an arbitrary word. The proof of realizability requires
+uniform errors $o(P)$ in the final correlations. Direct random sampling
+typically has errors of order $P$ even at one lag. We use the smaller
+size of their Fourier polynomial compared with $N$ to correct them.
+
+\newpage
+\section{A random interior with controlled errors}\label{bulk}
+All constants below may depend on the fixed profile. Let $l$ be an
+even integer within two of $\delta P$, set
+$D=\lceil P\log^3 P\rceil$ and $M=\lfloor P^{19/10}\rfloor$.
+Take an interval of length $n_0\sim N$, $l\mid n_0$, tiled by
+independent cells of length $l$. In each cell uniformly permute
+$l/2$ signs of each kind. Call the resulting word $X$ and set
+$C_X(d)=0$ for $d\ge n_0$. For $d\ge1$ define
+\[
+ e_d=C_X(d)-\E C_X(d),\qquad
+ \E C_X(d)=-\frac{n_0}{l(l-1)}(l-d)_+ .
+\]
+Indeed distinct signs in a cell have product of mean $-1/(l-1)$.
+
+\begin{lem}\label{bulkest}
+There is a choice of $X$ with
+\begin{align}
+ \max_{d\ge1}|e_d|&=O(P\log P),\label{maxe}\\
+ \sup_{\theta\in\R}\left|\sum_{d=1}^D e_d e^{id\theta}\right|
+    &=O(P^{3/2}\log^9 P).\label{maxpoly}
+\end{align}
+\end{lem}
+\begin{proof}
+We use the following elementary concentration rule. For a function
+of independent uniform permutations of a total of $s$ symbols, if a
+transposition changes it by at most $a$, the two-sided tail at $t$
+is at most $2\exp(-t^2/(2sa^2))$. Reveal the symbols successively.
+Coupling two choices by a swap bounds each conditional-mean increment
+by $a$. The inequality follows by iterating the exponential moment
+bound $\E\exp(\lambda Y)\le\exp(\lambda^2a^2/2)$ for a centered
+increment $|Y|\le a$ (convexity on $[-a,a]$). We also use this rule
+for independent bounded coordinates. At one lag a swap changes the
+correlation by at most eight, proving \eqref{maxe} with high probability.
+
+For \eqref{maxpoly} divide the word into blocks of length
+$B=l\lceil D/l\rceil$, with a possibly shorter last block.
+For each block $I$ let $T_I(\theta)$ sum $X_i X_{i+d}e^{id\theta}$
+over $i\in I$, $1\le d\le D$ with $i+d$ in the word. This uses only
+$I$ and its successor. Blocks with starting indices of the same parity
+in the list of blocks give independent variables.
+
+Uniformly in $I,\theta$, except on an event of probability $O(P^{-30})$,
+\[
+ |T_I(\theta)|\ll B\log^3 P .
+\]
+To see this, form the Fourier polynomials of the signs on $I$ and
+on the union of $I$ and its successor, with exponents relative to the
+start of $I$. Each has supremum $O(\sqrt B\log P)$ with failure
+probability $O(P^{-30})$ by the same permutation rule on real and imaginary parts and
+a grid of mesh at most $P^{-10}$. Interpolation costs $O(B^2P^{-10})$
+by the derivative bound.
+
+\newpage
+Multiply the second polynomial by the conjugate of the first and keep
+frequencies $1,\ldots,D$. This gives $T_I$. The projection costs
+$O(\log P)$ in supremum norm by convolution with
+$\sum_{d=1}^D e^{id\theta}$, whose absolute value on $[-\pi,\pi]$
+is at most $\min(D,\pi/|\theta|)$.
+
+Set $T_I$ to zero on the bad event for its two polynomials. This
+preserves independence within each parity class. The change in expectation
+per block is $O(B^2P^{-30})$. Apply the independent-coordinate rule
+at each grid point, separately to both parity classes and both parts
+of the complex numbers. With probability tending to one the centered
+sum is bounded there by
+$O(\sqrt{N/B}\,B\log^4 P)$. With high probability no truncation
+occurred anywhere. Since the derivative of the original centered sum
+has magnitude $O(ND^2)$, the same grid suffices. This proves
+\eqref{maxpoly} with room to spare.
+\end{proof}
+
+\section{Correcting all short lags at once}\label{aux}
+Fix the interior in Lemma~\ref{bulkest}. Reserve $M$ other consecutive
+sites. For $1\le d\le D$ put
+\[
+ b_d=-e_d/(M-d),\qquad \rho_d=\operatorname{arsinh}(\mathrm e\,b_d),
+\]
+where $\mathrm e=\exp(1)$. Set $\rho_d=0$ for $d>D$ and $\rho_0=1$.
+The $M$ by $M$ matrix $\Sigma=(\rho_{|i-j|})$ has eigenvalues
+$1+o(1)$ uniformly. Indeed
+\[
+ \sup_\theta\left|\sum_{d=1}^D\rho_d e^{id\theta}\right|
+ \ll \frac{P^{3/2}\log^9 P}{M}
+ +\frac{D^2 P\log P}{M^2}
+ +D\left(\frac{P\log P}{M}\right)^3=o(1).
+\]
+The three terms come from \eqref{maxpoly}, replacing $1/(M-d)$
+by $1/M$, and the cubic Taylor error. Integrate
+$|\sum x_j e^{ij\theta}|^2$ against
+$1+2\sum_{d\ge1}\rho_d\cos(d\theta)$ with normalized circle measure
+to obtain the eigenvalue assertion.
+
+Let $Y$ be a centered Gaussian vector with covariance $\Sigma$.
+Use $\sin Y_i$ as conditional means of independent signs on the
+reserved sites. For $i\ne j$ the product has mean
+\[
+ \E[\sin Y_i\sin Y_j]=\mathrm e^{-1}\sinh(\rho_{|i-j|})
+\]
+by the Gaussian characteristic function. Each individual mean is zero.
+Thus the contribution within the reserved interval has expectation
+$-e_d$ for $d\le D$ and zero at larger lags. The signs outside the
+interval may be fixed or sampled independently of this procedure.
+
+\newpage
+\paragraph{Concentration for the completion.}
+We record the needed estimate for the whole word. Allow, besides the
+fixed interior and the reserved interval, $O(M)$ other sites with
+prescribed deterministic means in $[-1,1]$. Round these independently
+to signs. For every lag, the total correlation and the sum of the
+two ends differ from their respective expectations by
+$O(\sqrt M\log P)=o(P)$ simultaneously for some outcome.
+
+Indeed, conditional on $Y$, the bounded-coordinate rule gives this
+estimate about the conditional expectations, since changing a site
+affects at most two products and at most two end terms. As functions
+of a standard Gaussian $G$ with $Y=\Sigma^{1/2}G$, the conditional
+expectations have gradient norms at most $2\sqrt M\|\Sigma^{1/2}\|$
+for each statistic. This follows by replacing each factor by its
+conditional mean and differentiating, since $d>0$.
+
+For completeness, if $H$ is smooth with gradient bounded by $L$, take
+independent standard Gaussians $G,G'$ and put
+$G_t=G\cos t+G'\sin t$. The vectors $G_t,\dot G_t$ are independent
+standard Gaussians. Jensen's inequality, first in $G'$ and then along
+$0\le t\le\pi/2$, gives
+\[
+ \E e^{\lambda(H(G)-\E H(G))}
+ \le \E e^{\lambda(H(G)-H(G'))}
+ \le \exp(\pi^2\lambda^2L^2/8).
+\]
+For the second inequality integrate $-\nabla H(G_t)\cdot\dot G_t$
+and condition on $G_t$. Exponential tails and a union bound over
+fewer than $2N$ statistics prove the claim.
+
+\section{Realizing a profile}
+\begin{proof}[Proof of Theorem~\ref{realize}]
+Make each entry of a vector into $l$ consecutive sites with that
+mean. Put $f$ at the left end, $g$ at the right end in reverse order.
+To implement any $v^\nu$ with entries outside $[-1,1]$, use $s^2$
+copies of $v^\nu/s$ for a fixed positive integer $s\ge\|v^\nu\|_\infty$.
+This preserves its total autocorrelation contribution. Place all
+auxiliary vectors strictly inside the word. Separate every two of these
+pieces, the end pieces, the reserved interval and the random interior
+from each other by at least $D$ zero-mean sites. Only a fixed number
+of gaps is required. Fill the remaining space with one interior interval
+of length $n_0$ rounded down to a multiple of $l$, assigning any
+remainder mean zero. Thus $n_0\sim N$, and apart from this interval
+the number of sites is $M+O(D+P)=O(M)$.
+
+\newpage
+For $1\le d\le D$, the end sums do not reach any interior piece.
+Products between different pieces vanish in expectation because of
+separation and the zero means in the gaps. Products inside the fixed
+interior and the reserved interval together contribute exactly
+$\E C_X(d)$ from Section~\ref{bulk}. A vector of means $a$ contributes
+$l((1-u)R_j(a)+uR_{j+1}(a))$ when $d/l=j+u$, $0\le u<1$.
+This follows by counting the $l(1-u)$ and $lu$ possible starting
+offsets. The same interpolation applies to the prefix sums.
+Consequently, uniformly in these lags,
+\[
+ \frac{\E F_z(d)}P=(1-u)L_j+u L_{j+1}+o(1).
+\]
+In particular the interior contributes the interpolant from $1/\delta$
+to zero between knots zero and one, because
+$n_0/((l-1)P)\to1/\delta$. There is no use here of a product of
+independent signs at lag zero. Only positive integer lags are evaluated.
+The discrepancy between $d/P$ and $\delta d/l$ is $O(D/P^2)=o(1)$.
+
+For $d>D$, the part of the correlation internal to $X$ is
+$O(P\log P)$ by \eqref{maxe}. All terms touching the finitely many
+nonzero vector pieces contribute $O(P)$ in absolute value.
+The other products outside $X$ have zero expectation, as do products
+between $X$ and a zero-mean site. Each partial sum in $X$ from either
+end has absolute value at most $l$ since cells are balanced.
+Hence $\E F_z(d)\ge d-O(P\log P)$, much larger than $P$.
+The simultaneous concentration estimate now gives a sign word with
+minimum score at least $P(\min_j L_j-o(1))$.
+\end{proof}
+
+\section{An effective formula for the optimum}\label{program}
+Fix an integer $m\ge2$ and set
+\[
+ \delta=1/m,\quad K=16m^2,\quad L=3m^2K,\quad R=2L.
+\]
+Use real variables $h_0,\ldots,h_{L-1}$ and vectors $f,g$ of length $R$
+with entries in $[-1,1]$, extended by zero at negative indices.
+All matrix indices start at zero. Form
+\[
+ T_{ij}=h_{|i-j|},\qquad
+ U_{ik}=f_{k-i},\qquad V_{ik}=g_{k-(L-1-i)}
+ \quad(0\le i,j<L,\ 0\le k<R).
+\]
+Define $A_m$ as the maximum of $\alpha$ subject to
+\begin{align}
+ T&\succeq\delta(UU^\top+VV^\top),\label{psd}\\
+ \alpha&\le j\delta+\delta\sum_{i<j}(f_i+g_i)+
+       \delta^{-1}\ind_{j=0}-h_j\qquad(0\le j\le K).\label{sdp}
+\end{align}
+
+\newpage
+The first constraint is a linear matrix inequality by the Schur
+complement. We may restrict to $0\le\alpha\le m$ since zero data
+are feasible, $h_0\ge0$ and \eqref{sdp} at zero gives $h_0\le m-\alpha$.
+Also $|h_j|\le h_0$. The maximum is attained by compactness.
+All coefficients are rational. For example, to compute $A_m$ to any
+required tolerance one can bisect $[0,m]$ using real quantifier
+elimination on the constraints written with principal minors.
+The purpose of this very large program is an effective error guarantee.
+
+\subsection{Upper approximation by smoothing}
+Choose a word attaining $c_N$. It suffices to treat $c_N\ge0$.
+On $[0,P)$ make the step function $z(x)$ with the corresponding sign
+on $[i/P,(i+1)/P)$, extending by zero. Define
+\[
+ C(t)=\int_\R z(x)z(x+t)\,dx,\qquad
+ E(t)=\int_0^t z(x)\,dx+\int_{P-t}^{P}z(x)\,dx\quad(t\ge0).
+\]
+At $t=d/P$ these are $C_z(d)/P,E_z(d)/P$, with linear interpolation
+between knots. Since $C(0)=P$ and \eqref{identity} holds for positive
+lags, on each fixed bounded range of $t$ and for sufficiently large $N$,
+\begin{equation}\label{smooth0}
+ C(t)\le |t|+E(|t|)-c_N+(P+c_N)(1-P|t|)_+ .
+\end{equation}
+
+Set $v(x)=\delta^{-1}\int_{x-\delta}^{x}z(y)\,dy$, supported on
+$[0,P+\delta]$. Put $h_j=\int v(x)v(x+j\delta)\,dx$ and take
+$f_i,g_i$ to be averages of $v$ on consecutive cells of length $\delta$
+measured inwards from its two support endpoints.
+The Gram matrix of $v(x-i\delta)$ for $0\le i<L$ is $T$.
+Project these translates onto constants on the first $R$ cells of
+the union interval $[0,P+L\delta]$ and its last $R$ cells. For large
+$N$ these are disjoint. Their projected Gram matrix is the right
+side of \eqref{psd}, proving that constraint.
+
+The numbers $h_j$ are averages of $C$ about $j\delta$ against the
+density $(\delta-|t|)_+/\delta^2$. The first two terms of
+\eqref{smooth0} together have Lipschitz constant three. The last term
+contributes at most $\delta^{-1}+o(1)$ for $j=0$, and $o(1)$ otherwise,
+since the density vanishes at its boundary and $c_N=O(1)$.
+Replacing $E(j\delta)$ by $\delta\sum_{i<j}(f_i+g_i)$ costs at most
+$2\delta$, by averaging shifts of at most $\delta$ at each end.
+It follows that $\limsup_N c_N\le A_m+5/m$.
+
+\newpage
+\subsection{From a feasible matrix back to finite vectors}
+Fix maximizing data. Set $Q=T-\delta(UU^\top+VV^\top)\succeq0$.
+Factor $Q=\delta L\sum_\nu v^\nu(v^\nu)^\top$, possible by the
+spectral theorem. Use these length-$L$ vectors as auxiliary vectors in
+\eqref{score}. Their contribution at $0\le j<L$ is
+$L^{-1}\sum_{i=0}^{L-1-j}Q_{i,i+j}$. For the two end vectors use
+\[
+ f'_n=\sqrt{w_n}f_n,\qquad g'_n=\sqrt{w_n}g_n,\qquad
+ w_n=\min(1,(R-n)_+/L).
+\]
+These agree with the original vectors on the first $K$ cells.
+
+For $0\le j\le K$, direct counting gives
+\[
+ \frac1L\sum_{i=0}^{L-1-j}(UU^\top)_{i,i+j}
+   =\sum_{n\ge0}\min(1-j/L,w_{n+j})f_nf_{n+j}.
+\]
+Indeed, for fixed $n$ in the product $f_nf_{n+j}$ the common column
+is $n+i+j<R$. Reversing the order of the rows gives the identical
+formula for $V$ with $g$. The weight in this expression differs from
+$\sqrt{w_n w_{n+j}}$ by at most $j/L$. To see this, both are at most
+$w_n$ and both are at least $w_n-j/L$. The diagonal constraints
+at rows zero and $L-1$ give $\delta\|f\|^2,\delta\|g\|^2\le h_0$.
+By Cauchy--Schwarz and $|h_j|\le h_0$, the new correlations satisfy
+\[
+ H_0=h_0,\qquad |H_j-h_j|\le3h_0j/L\le1/m\quad(0\le j\le K).
+\]
+The third error is from averaging only $L-j$ copies of $h_j$.
+
+For $j>K$ put $t=j\delta>16m$. We have $|H_j|\le H_0\le m$,
+and the end term in \eqref{score} is bounded below by $-2\sqrt{mt}$.
+Thus $L_j\ge t-2\sqrt{mt}-m\ge m$. This covers all remaining lags.
+Theorem~\ref{realize} shows that $\liminf_N c_N\ge A_m-1/m$.
+
+\paragraph{Conclusion.}
+The gap between the upper and lower limits is at most $6/m$ for
+every $m$. Denote the common limit by $c$. Equivalently, $c$ is the
+supremum of $\min_j L_j$ over all finite profiles in \eqref{score}.
+For fixed $\eps>0$, testing the two lengths
+$\lfloor4b-(2c\pm\eps)\sqrt b\rfloor$ places $D(b)+1$ between them
+up to one site, by monotonicity of $B$. This proves the limiting claims
+of Theorem~\ref{main}.
+
+\newpage
+\section{Numerical bounds with rational certificates}\label{cert}
+The companion file \texttt{weights.json} contains integers only.
+The same vectors are given in \texttt{Weights.lean}. The denominator
+for signed means and test values is $Q_0=10^9$.
+
+\subsection{Lower certificate}
+Let $F,V$ be the two lists \texttt{end} and \texttt{auxiliary} of
+length 160. Use $\delta=1/32$ and $f=g=F/Q_0$, with two copies of
+$V/Q_0$ as auxiliary vectors. The program checks $|F_i|\le Q_0$.
+The minimum in \eqref{score} occurs among $0\le j\le160$, since
+after that the correlations vanish and the prefix sum is constant.
+The smallest value, attained at $j=23$, is
+\[
+ \frac{24784747568548088871}{16000000000000000000}>1.54904.
+\]
+
+\subsection{A dual bound with an end correction}
+Take a nonnegative, symmetric step function $u$ of integral one on
+$[0,h]$ and zero elsewhere. Let $q$ be a bounded step function supported
+on $[0,H]$, with $H\ge h$. Define
+\begin{align*}
+ J&=\int u^2,\qquad r(s)=\int_0^\infty u(t)q(t+s)\,dt,\\
+ B_*&=-\int(q^2+2q)+4\int_0^\infty\min(0,r(s))\,ds .
+\end{align*}
+For every $\lambda>0$ we claim
+\begin{equation}\label{dual}
+ c\le J/\lambda+\lambda(h-2B_*).
+\end{equation}
+We give the argument for unit grid steps as used below. Subdivision
+and rescaling give the same inequality for any common grid.
+
+Let $w=\lfloor\lambda P\rfloor$. Use weights $u_i$ on $hw$ consecutive
+translates, repeating the value of $u$ on each unit cell $w$ times
+and dividing by $w$. These weights sum to one and
+$\sum u_i^2=J/w$. For a maximizing set put
+$W_j=2\sum_i u_i\ind_A(j-i)-1$ on $0\le j<N+hw-1$.
+As in Section~\ref{signs}, nonnegativity of the weights gives
+\[
+ \sum_j W_j^2\le N+hw-1-(N+c_NP)(1-J/w).
+\]
+The right side divided by $P$ tends to
+$\lambda h-c+J/\lambda$. We show that each of the two ends contributes
+at least $\lambda B_*$ on this scale.
+
+\newpage
+On the first $Hw$ sites use $W_j^2\ge 2q(j/w)W_j-q(j/w)^2$,
+taking all steps right-continuous. Sum and divide by $w$. The constant
+terms are $-\int(2q+q^2)$ and the other term is
+\[
+ \frac4w\sum_{k=0}^{Hw-1}\ind_A(k)
+        \sum_{i=0}^{hw-1}u_iq((k+i)/w).
+\]
+The inner sum equals $r(k/w)$ by alignment of the step boundaries.
+Each summand before the factor $4/w$ is at least
+$\min(0,r(k/w))$. Taking a Riemann sum gives the asserted lower bound.
+The argument at the right end is identical by reversing both the set
+and the weights. The ends are disjoint for large $N$.
+This proves \eqref{dual}.
+
+Use the list $a$ named \texttt{window}, of length $h=128$, and the
+list $b'$ named \texttt{test}, of length $H=384$.
+The values are $u_i^{\rm step}=a_i/\sum a_i$ and $q_i=b'_i/Q_0$.
+The list $a$ is symmetric and nonnegative with positive sum.
+Between consecutive integers $r$ is linear. Since $x\mapsto\min(0,x)$
+is concave, the trapezoidal rule gives a lower bound for its integral
+after this truncation. Hence one can replace $B_*$ in \eqref{dual} by
+\[
+ B_0=-\sum_{i=0}^{H-1}(q_i^2+2q_i)
+      +2\min(0,r(0))+4\sum_{j=1}^{H-1}\min(0,r(j)).
+\]
+The certificate gives $h-2B_0>0$. Minimizing the resulting expression
+in $\lambda$ yields
+\[
+ c^2\le4J(h-2B_0)
+ =\frac{15075580717306545657078613623716259}
+        {6250000000000000000000000000000000}<(1.55310)^2.
+\]
+This completes Theorem~\ref{main}. In particular, for the correction
+in $D(b)$ itself we obtain
+\[
+ \boxed{\displaystyle
+ 3.09808<\lim_{b\to\infty}\frac{4b-D(b)}{\sqrt b}<3.10620 .}
+\]
+
+\paragraph{What was checked.}
+The lists were found by numerical optimization. Only the displayed
+rational tests enter the bounds. Both the Python verifier and the Lean
+kernel evaluate these tests with integers. The reductions to the tests,
+including the uniform probability estimates and passage to the limit,
+are proofs in this paper. The Lean files do not formalize those steps.
+
+\newpage
+\section{A fixed number of marks}
+Write $B(N,n)$ for the maximum defining $B(N)$ restricted to
+$n$ marks. The same constant governs the central range.
+
+\begin{thm}\label{size}
+For $n=N/2+o(N/\log N)$ we have
+\[
+ 4B(N,n)=4n(1-n/N)+c\sqrt N+o(\sqrt N).
+\]
+Consequently, if $n=2g+o(g/\log g)$ then
+$G(g,n)=n^2/g-2c\sqrt g+o(\sqrt g)$.
+\end{thm}
+\begin{proof}
+For the lower bound fix any profile. In its construction we may require
+$S=\sum Z_i=O(P)$ for the completed sign word $Z$, by the same
+concentration proof applied also to the total. The deterministic
+nonzero pieces have length $O(P)$ and the interior sums to zero.
+Choose $v\in[-1,1]$, $u=1-|v|$, with
+$uS+vN=T=2n-N$. Continuity gives a choice, and
+$|v|\le (|T|+|S|)/N=o(1/\log N)$. Put $w=uZ+v$. Direct expansion gives
+\[
+ F_w(d)+T^2/N-u^2F_Z(d)=u^2S^2/N+
+ u(1+v-u)(E_Z(d)+2d)+(1+v-u)^2d\ge0.
+\]
+Round $w$ independently to signs of the given means. Each sign flips
+with probability at most $|v|$. For a lag score or the number of plus
+signs, the conditional-mean increments upon revealing flips have
+absolute values at most eight and total conditional variance at most
+$64N|v|$. For a centered increment $Y$ bounded by eight,
+$\E e^{sY}\le\exp(s^2\E Y^2)$ when $|s|\le1/8$, by the Taylor bound on
+$[-1,1]$. Iteration and exponential Markov with
+$s=\min(1/8,t/(128N|v|))$ give simultaneous errors
+$O(\sqrt{N|v|\log N}+\log N)=o(P)$ by a union bound (zero flips are
+trivial). The expectations are $F_w(d)$ at positive lags and $n$ for
+the size. Correct the size by changing $o(P)$ more signs, at cost at
+most eight per change in each score. Use \eqref{identity}, the equality
+$N-T^2/N=4n(1-n/N)$ and the supremum over profiles.
+
+For the upper bound take the optimizing sign word of the prescribed
+size and put $\mu=T/N=o(1)$, $z_i=(Z_i-\mu)/(1+|\mu|)$.
+Let $a_N=(4B(N,n)-N+T^2/N)/P$. Centering gives, for $d>0$,
+\[
+ (1+|\mu|)^2 C_z(d)
+ \le (1-\mu^2)d+(1+\mu)E_Z(d)-a_NP .
+\]
+This follows by expanding the centered product and using
+$F_Z(d)\ge a_NP-T^2/N$.
+
+\newpage
+On each fixed range $d/P=O(1)$, dividing by $P$ reduces the last
+inequality to the positive-lag hypothesis of \eqref{smooth0}
+with $c_N$ replaced by $a_N/(1+|\mu|)^2$ up to $o(1)$, since
+$|E_Z(d)-E_z(d)|=O(|\mu|d)$. At zero $C_z(0)/P\le P$.
+The replacement parameter is bounded above by using the inequality
+at the first $h-1$ lags with $h=\lceil P\rceil$ and the nonnegative
+quantity $\sum_j(\sum_{i<h}z_{j-i})^2$ with zero extension.
+Indeed the diagonal is at most $hN$, and the other terms sum to at most
+$h(h-1)P(3+o(1)-a_N/(1+|\mu|)^2)$.
+The argument of Section~\ref{program} uses only $|z_i|\le1$ and these
+bounds on fixed ranges. It gives $\limsup a_N\le A_m+5/m$ for every
+$m$, proving the upper bound.
+
+Finally test $N=\lfloor n^2/g-(2c\pm\eps)\sqrt g\rfloor$.
+Both values satisfy $N\sim4g$ and $n=N/2+o(N/\log N)$, and
+\[
+ n^2/N-g=\big((2c\pm\eps)/4+o(1)\big)\sqrt g .
+\]
+The criterion $B(N,n)\ge n-g$ fails for the smaller length and holds
+for the larger one, proving the second assertion.
+\end{proof}
+
+\section{An exact finite answer by enumeration}\label{finite}
+For positive $b$ and nonnegative $s$ define the finite family
+\[
+ \cA_b(s)=\{A\subseteq\{0,\ldots,s\}: |A|>b,\quad
+               r_A(d)+b\le |A|\ \ (1\le d\le s)\}.
+\]
+It is nonempty precisely when a ruler of diameter at most $s$ exists
+for the given surplus. Take $g=|A|-b$ in one direction and translate
+the ruler to start at zero in the other. Put
+\[
+ H_b=\min\{b^2,\ 2^{\lceil\log_2(8b)\rceil}-1\}.
+\]
+Then an exact formula using $2^{O(b)}$ bit operations is
+\begin{equation}\label{exact}
+ D(b)=\sum_{s=0}^{H_b-1}\ind_{\cA_b(s)=\varnothing}.
+\end{equation}
+Indeed the family remains nonempty once it becomes nonempty.
+For the $b^2$ cutoff use $[0,b)\cap\mathbb Z$ together with
+$b,2b,\ldots,b^2$. For $d<b$ every start lies in the first group,
+and for $d\ge b$ every target is in the second. Take $g=b$.
+This also proves $D(1)=1$.
+
+\newpage
+\subsection*{A linear cutoff}
+For $M$ a power of two let $t_0,\ldots,t_{M-1}$ be signs defined
+by $t_0=1$, $t_{2i}=t_i$ and $t_{2i+1}=-t_i$.
+For $M\ge2$ they are balanced. Put
+$R_M(d)=M^{-1}\sum_i t_i t_{i+d\bmod M}$, with subscripts interpreted
+cyclically. Splitting even and odd sites gives
+\[
+ R_{2M}(2j)=R_M(j),\qquad
+ R_{2M}(2j+1)=-\tfrac12(R_M(j)+R_M(j+1)).
+\]
+Thus the sum of any two successive values at length $2M$ has absolute
+value at most one, since it equals half a difference at length $M$.
+At length at least four every odd lag has value at most $1/2$.
+Removing factors of two from the lag and the length, and using
+$R_2(1)=-1$, proves $R_M(d)\le1/2$ whenever $0<d<M$.
+For $M=2^{\lceil\log_2(8b)\rceil}$ the $M/2$ positive signs
+give at most $3M/8$ cyclic pairs per nonzero lag, by balance.
+Ordinary multiplicities are no larger. The choice $g=M/2-b$
+therefore works and $M<16b$. This completes \eqref{exact}.
+
+\subsection*{Finite values and the verification boundary}
+The accompanying \texttt{spans.c} checks successive record values
+through 38 sites, giving the following diameters.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ b&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+ D(b)&1&3&6&9&13&16&20&23&26&30&33&37
+\end{array}
+\]
+A new record for $B(N)$ uses both endpoints, and deleting the last
+site lowers surplus by at most one. At lag one the surplus is the
+number of runs of marks, at most $\lceil N/2\rceil$.
+At $d\ge N-g$ there are at most $g$ available pairs.
+These observations justify every pruning rule in the code.
+The finite values are included for reproducibility without a claim
+of priority.
+
+\texttt{Approximation.lean} verifies two taper inequalities and the
+convergence argument conditional on the two approximation estimates.
+\texttt{Exact.lean} proves the exact decision equivalence for every
+positive $b$ using the $b^2$ cutoff. The shorter linear cutoff is proved
+above. Enumeration remains exponential, and a simpler classification of
+the exact minima is open here. This is an AI-assisted research preprint
+without peer review.
+
+\begin{thebibliography}{1}
+\bibitem{GO}
+A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229} (2026).
+Section 7, Problem 1.
+\end{thebibliography}
+\end{document}

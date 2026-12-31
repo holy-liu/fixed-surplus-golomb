@@ -1,0 +1,4 @@
+'Exact.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.allDiameters' depends on axioms: [propext, Classical.choice, Quot.sound]

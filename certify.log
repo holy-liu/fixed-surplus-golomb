@@ -1,0 +1,5 @@
+Lower certificate, length 160 tightest knot 23
+Lower bound on c = 24784747568548088871/16000000000000000000
+Upper certificate, window length 128 test length 384
+Upper bound on c squared = 15075580717306545657078613623716259/6250000000000000000000000000000000
+Certified 19363/12500 < c < 15531/10000 given the analytic reductions.

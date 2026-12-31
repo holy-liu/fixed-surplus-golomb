@@ -1,5 +1,5 @@
 name = "fixed_surplus_golomb"
-defaultTargets = ["SquareRoot"]
+defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,12 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "SquareRoot"
+
+[[lean_lib]]
+name = "Exact"
+
+[[lean_lib]]
+name = "Weights"
+
+[[lean_lib]]
+name = "Approximation"

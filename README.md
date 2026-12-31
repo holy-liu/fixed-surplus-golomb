@@ -1,55 +1,85 @@
-# A square-root saving for Golomb rulers with fixed surplus
+# The limiting constant for fixed-surplus Golomb rulers
 
-[Read the nine-page preprint](Proof.pdf) · [TeX source](Proof.tex) · [Lean lemmas](SquareRoot.lean) · [Independent tests](check.py)
+[Read the 13-page preprint](Limit.pdf) · [TeX](Limit.tex) · [Exact formula in Lean](Exact.lean) · [Numerical certificates in Lean](Weights.lean) · [Integer verifier](certify.py)
 
-Gupta and O'Bryant ask in [Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) how short an integer ruler can be if it has $g+b$ marks, each positive difference occurs at most $g$ times, and we can choose $g$. Let $G(g,n)$ be the minimum diameter for $n$ marks at multiplicity $g$.
+[Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive difference occurs at most $g$ times. Write $G(g,n)$ for the shortest diameter at fixed multiplicity and size, and minimize over positive $g$.
 
-## Result
+## Main result
 
-For every sufficiently large integer $b$, optimizing over $g$ saves a term of order $\sqrt b$ from $4b$. Theorem 1 gives
+The preprint gives a proof of convergence and an effective variational formula for the second-order term.
 
 $$
-D(b)=\min_{g\ge 1}G(g,g+b)=4b-\Theta(\sqrt b).
+D(b)=\min_{g\ge1}G(g,g+b)=4b-\kappa\sqrt b+o(\sqrt b),
+\qquad 3.09808<\kappa<3.10620.
 $$
 
-More precisely, the lower and upper limits of $(4b-D(b))/\sqrt b$ both lie in $[\sqrt 3,4\sqrt{2/3}]$. Corollary 5 gives the same bounds on the limiting ratios for $(n^2/g-G(g,n))/\sqrt g$ whenever $g\to\infty$ and $n=2g+o(g/\log g)$. In particular this applies to $G(g,2g)$.
+The interval problem in the paper uses $c=\kappa/2$. The finite semidefinite programs of Section 6 determine the constant to arbitrary accuracy in principle. For each integer $m\ge2$,
 
-**Scope.** This is an asymptotic partial answer to Problem 1. The exact minimum, the existence of the limiting ratio and the optimal constants remain unresolved here. The proof gives no small numerical threshold for applying its asymptotics. The note was developed with OpenAI Codex and has not undergone peer review.
+$$
+2A_m-2/m\le\kappa\le 2A_m+10/m.
+$$
 
-## Why the square root appears
+These programs are very large. Section 7 uses two smaller rational certificates for the displayed numerical bounds. Section 8 gives the same constant when the number of marks is prescribed and $n=2g+o(g/\log g)$.
 
-A window of length $h$ gives two error terms, of orders $N/h$ and $h$ on an interval of $N$ sites. Balancing them limits the possible saving. The main task is to obtain a saving of that size at all lags at once.
+The key construction reserves a short interval to cancel the errors in the autocorrelations of random balanced cells. For the reverse direction, average an arbitrary ruler on short intervals, then project its translates onto cells at the two ends. The resulting matrix constraint gives the matching limit.
 
-The construction uses rows of length $p$ near $\sqrt N$. Each is a translate of a quadratic character. Doubling the translation parameter controls products across the first few row boundaries. Cutting the resulting cycles into runs prevents long repetitions. A random sign on each run controls products between different runs. Biasing the end sites improves the constant.
+**Scope.** The constant is specified by an effective limit. No elementary closed form is claimed. Section 9 gives a finite exact search for each positive integer $b$, with exponential cost. A simpler formula or structural classification of all minimizing rulers remains open here. This is an AI-assisted preprint developed with OpenAI Codex, pending independent review.
 
-Two points are useful when checking the proof.
+## Exact finite values
 
-- Lemma 2 is deliberately one-sided. A cut can remove a large positive product sum and only an upper bound is needed.
-- Theorem 4 prescribes the number of marks. It changes the mean of each sign, preserves an explicit inequality for every lag, and corrects the remaining random size error.
+| $b$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $D(b)$ | 1 | 3 | 6 | 9 | 13 | 16 | 20 | 23 | 26 | 30 | 33 | 37 |
 
-The construction uses ordinary integer differences. For related modular constructions see [Gupta, arXiv:2607.07931](https://arxiv.org/abs/2607.07931). [OEIS A393905](https://oeis.org/A393905) tabulates small values of the two-parameter function.
+[Exhaustive C search](spans.c) · [Witnesses and run log](spans.log) · [Arbitrary-width Python solver](solve.py)
 
-## Reproducibility
+The first set bit in a hexadecimal witness is site zero. For example, the witness for $b=12$ has 21 marks, diameter 37 and multiplicity at most 9. The log records each new surplus attained through 38 sites. These values are included without a claim of priority. See also [OEIS A393905](https://oeis.org/A393905) for small values with multiplicity prescribed.
 
-**Lean 4.33.1.** The [source](SquareRoot.lean) contains eleven finite lemmas. These prove the energy estimate from incidence hypotheses, boundary and sign algebra, a completed character identity under explicit character axioms, alignment facts, short-lag inequalities and the affine comparison. The asymptotic theorems, character sum bounds and probabilistic construction are proved in the paper and remain outside the Lean development.
+## Verification boundary
 
-Run the following commands in a checkout with Lean and Lake. The dependency revision is pinned in [lakefile.toml](lakefile.toml).
+| File | What is checked |
+|---|---|
+| [Exact.lean](Exact.lean) | For every positive $b$, the finite formula with cutoff $b^2$ gives the minimum diameter. The paper also proves a linear cutoff. |
+| [Weights.lean](Weights.lean) | The kernel evaluates both integer inequalities on the supplied lists. |
+| [Approximation.lean](Approximation.lean) | Two bounds for the taper in Section 6 and convergence **assuming** the stated two-sided estimates. |
+| [SquareRoot.lean](SquareRoot.lean) | Eleven earlier lemmas, including the window estimate and affine score comparison. |
+
+The probabilistic construction, Fourier bounds, passage to and from the matrix constraints and the analytic reductions to the numerical certificates are in the paper. Full formalization of the asymptotic theorems remains open.
+
+Lean 4.33.1 and the Mathlib revision are pinned in [lakefile.toml](lakefile.toml) and [lean-toolchain](lean-toolchain). Each module has corresponding .log and .replay files. The original run used a local Mathlib checkout and one Lean thread. With a configured Lean installation, run the modules one at a time.
 
 ~~~sh
 lake update
 lake exe cache get
+lake build Exact
+lake env leanchecker --verbose Exact
+lake build Weights
+lake env leanchecker --verbose Weights
+lake build Approximation
+lake env leanchecker --verbose Approximation
 lake build SquareRoot
 lake env leanchecker --verbose SquareRoot
 ~~~
 
-The original check used the same Lean version and a local Mathlib checkout with a single Lean thread. See the [axiom report](SquareRoot.log) and [kernel replay log](SquareRoot.replay).
+## Reproduce the checks
 
-**Finite checks.** Run the standard-library program with Python 3.10 or newer.
+The Python scripts need only the standard library, version 3.10 or newer. Numerical optimization was used to discover the [weight lists](weights.json). Both verifiers work with the integers directly.
 
 ~~~sh
-python check.py
+python certify.py
+python solve.py
+python solve.py 6
 ~~~
 
-The [recorded output](check.log) covers all 8,188 binary words of lengths 2 through 12, 324,952 completed column sums, exact cut expectations over a full ten-cycle, alignment tests and 64,548 affine sign comparisons. These tests check finite identities. They cannot certify an asymptotic statement.
+The first command reproduces [the rational bounds](certify.log). The second checks all witnesses by counting pair distances and independently repeats the small searches through $b=7$. The third returns the minimum diameter, multiplicity and a witness for a chosen surplus. Runtime grows exponentially. The full table was obtained with the following commands on x86 with POPCNT.
 
-**Paper.** Run `tectonic Proof.tex` to rebuild the PDF. The [SHA-256 list](SHA256SUMS) covers the files in this snapshot.
+~~~sh
+clang -O3 -mpopcnt spans.c -o spans
+./spans 38
+~~~
+
+Use Tectonic on [Limit.tex](Limit.tex) to rebuild the new PDF. [SHA256SUMS](SHA256SUMS) covers the distributed files.
+
+## Earlier note
+
+The [earlier paper](Proof.pdf) and its [source](Proof.tex) prove order bounds with a different construction. They are retained for reference together with the [earlier tests](check.py) and [test log](check.log). The new proof is self-contained.

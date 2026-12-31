@@ -1,0 +1,3 @@
+'Approximation.taper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approximation.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Approximation.limitFromEstimates' depends on axioms: [propext, Classical.choice, Quot.sound]
