@@ -1,0 +1,6 @@
+Binary words, all lags and all allowed even windows: 8188
+Primes 3 mod 8: [3, 11, 19, 43, 59, 67, 83, 107, 131, 139]
+Completed column identities: 324952 lag profiles: 3288
+Exact means over 1024 cut patterns on a 10-cycle: 86
+Ordered row pairs with unique alignment per offset: 5424
+Affine sign comparisons: 64548

@@ -1,0 +1,4 @@
+* -text
+*.md diff
+*.lean diff
+*.py diff

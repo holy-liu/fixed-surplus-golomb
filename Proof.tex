@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in,top=1.05in,bottom=1.05in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A square-root saving for Golomb rulers with fixed surplus},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small\scshape Golomb rulers with fixed surplus}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A square-root saving for Golomb rulers\\[4pt] with fixed surplus\par}
+\vspace{11pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+Gupta and O'Bryant ask for the minimum diameter of a ruler with $g+b$
+marks and at most $g$ occurrences of each positive difference, with $g$
+free. We show that the minimum is $4b-\Theta(\sqrt b)$. We obtain the
+saving for every sufficiently large $b$ by ordering translates of a
+quadratic character in short runs, separating the runs and adding a small
+bias at both ends. A sliding-window bound limits the possible saving. When
+$n=2g+o(g/\log g)$, we also show that $G(g,n)=n^2/g-\Theta(\sqrt g)$.
+The exact minimum and the sharp asymptotic constant remain open here.
+\end{abstract}
+
+\section{The extremal function}
+For a finite set $A$ of integers put $r_A(d)=|\{x\in A:x+d\in A\}|$.
+Write $G(g,n)$ for the minimum diameter of an $n$-element set with
+$r_A(d)\le g$ for every $d>0$. Problem 1 of \cite[Section 7]{GO} asks for
+\[
+ D(b)=\min_{g\in\mathbb Z_{\ge1}}G(g,g+b).
+\]
+We call $b$ the surplus. In an interval of $N$ sites define
+\[
+ B(N)=\max_{A\subseteq\{0,\ldots,N-1\}}
+ \left(|A|-\max_{d>0}r_A(d)\right).
+\]
+For $b\ge2$, $D(b)+1$ is the least $N$ with $B(N)\ge b$. Indeed a set
+witnessing this inequality has at least two marks, so $g=|A|-b$ is
+at least one and works. The converse follows by translation.
+
+\begin{thm}\label{main}
+As $N\to\infty$,
+\[
+ \left(\frac{\sqrt3}{2}-o(1)\right)\sqrt N
+ \ \le\ 4B(N)-N\ \le\ 2\sqrt{2/3}\,\sqrt N+O(1).
+\]
+Consequently
+\[
+ \sqrt3\ \le\ \liminf_{b\to\infty}\frac{4b-D(b)}{\sqrt b}
+ \ \le\ \limsup_{b\to\infty}\frac{4b-D(b)}{\sqrt b}
+ \ \le\ 4\sqrt{2/3}.
+\]
+\end{thm}
+The distinction between an interval and a circle matters. On a circle of
+$N$ sites, averaging the $N-1$ nonzero differences bounds the surplus of
+$n$ marks by $n(N-n)/(N-1)\le N/4+O(1)$.
+
+\newpage
+\section{The window bound and the sign representation}
+Take any $A$ in the interval and write $n=|A|$, $b=n-\max_{d>0}r_A(d)$.
+For $h=2m\le N$ with $m\ge1$ let $w_j$ count the translates
+$A+i$, $0\le i<h$, containing $j$, for $0\le j\le N+h-2$.
+Their total mass is $hn$. Different translates meet in at most $n-b$
+points. Expanding the square gives
+\begin{align*}
+ \sum_j w_j^2 &\le hn+h(h-1)(n-b),\\
+ \sum_j(w_j-m)^2 &\le (N+2m-1)m^2-2m(2m-1)b.
+\end{align*}
+At each end the first $m-1$ entries are bounded above, in order from
+that end, by $1,\ldots,m-1$. Hence the second sum is at least
+$2\sum_{j=1}^{m-1}j^2=m(m-1)(2m-1)/3$. We obtain the finite estimate
+\begin{equation}\label{upper}
+ 4b-N\le \frac{N}{2m-1}+\frac{4m+2}{3}.
+\end{equation}
+Taking $2m-1$ within one of $\sqrt{3N/2}$ proves the upper bound for $B$.
+
+\subsection*{What the construction must do}
+For a real word $z=(z_0,\ldots,z_{N-1})$ and $1\le d<N$ put
+\[
+ C_z(d)=\sum_{i=0}^{N-1-d}z_i z_{i+d},\qquad
+ E_z(d)=\sum_{i=0}^{d-1}z_i+\sum_{i=N-d}^{N-1} z_i .
+\]
+The two end sums are taken with multiplicity even when they overlap.
+If $z$ is a sign word and $A=\{i:z_i=1\}$, expansion of
+$\ind_A(i)=(1+z_i)/2$ gives
+\begin{equation}\label{sign}
+ 4(|A|-r_A(d))=N+d+E_z(d)-C_z(d).
+\end{equation}
+It suffices to make $d+E_z(d)-C_z(d)$ large for every $1\le d<N$.
+Larger distances have zero multiplicity.
+
+Our starting word has rows of prime length $p\sim\sqrt N$. Each row is
+a translate of a quadratic character. At small $d$ most products stay in
+one row and we want a negative total correlation of order $p$. Products
+that cross a row boundary can erase this gain. Doubling the translation
+parameter at each step makes the crossing contribution computable, with
+a favorable change of sign at $d=p/2$.
+
+Long stretches of this ordering would create large correlations at
+certain later lags. We cut the ordering into runs. Within runs a
+concentration estimate preserves the small-lag calculation. Between runs
+separation and independent signs suffice. A final adjustment at both
+ends improves the constant in \eqref{sign}.
+
+\newpage
+\section{Rows and the two ways to sum their products}
+Write $X=\sqrt N$. For all sufficiently large $X$ choose a prime
+\begin{equation}\label{prime}
+ X-2X/\log^4 X\le p\le X-X/\log^4 X,\quad
+ p\equiv3\pmod8,\quad 2^j\not\equiv1\pmod p\quad(1\le j\le X^{9/20}).
+\end{equation}
+Indeed the prime number theorem for the fixed progression $3\bmod8$,
+with error $O(X/\log^7 X)$ in the prime count \cite[Cor.~11.21]{MV},
+gives $\gg X/\log^5 X$ candidates. The excluded primes divide
+$\prod_{j\le X^{9/20}}(2^j-1)$, whose logarithm is $O(X^{9/10})$.
+Thus enough candidates remain. In particular every cycle of $t\mapsto2t$
+on $\F^\times$ has length greater than $X^{9/20}$.
+
+Let $\chi$ be the quadratic character on $\F$, with $\chi(0)=0$.
+Then $\chi(2)=-1$. For each $t\in\F^\times$ make one row
+\[
+ R_t(x)=\chi(x+t),\qquad 0\le x<p.
+\]
+A complete row sums to zero. We use two elementary reductions.
+
+\paragraph{Summing over rows.}
+For $a\ne0$ and $x,y\in\F$,
+\begin{equation}\label{orth}
+ \sum_{t\in\F}\chi(x+t)\chi(y+at)=
+ \chi(a)\big(p\,\ind_{y=ax}-1\big).
+\end{equation}
+If $y=ax$ this follows by squaring. Otherwise $(x+t)/(y+at)$
+runs bijectively through $\F\setminus\{1/a\}$ as $t$ runs over the
+non-poles. The pole contributes zero.
+
+\paragraph{Summing along a row.}
+Uniformly for any interval $I$ of columns and $u\ne v$ in $\F$,
+\begin{equation}\label{inc}
+ \left|\sum_{x\in I}\chi(x+u)\right|+
+ \left|\sum_{x\in I}\chi(x+u)\chi(x+v)\right|\ll\sqrt p\log p .
+\end{equation}
+For clarity, complete the sums using additive characters. Write
+$e_p(w)=\exp(2\pi i w/p)$. The sum of the absolute values of the
+unnormalized Fourier coefficients of $\ind_I$ is $O(p\log p)$ by
+the geometric sum formula. The first character has Gauss sums of
+magnitude $\sqrt p$ at nonzero frequencies. For the product, the zero
+frequency is $-1$ by \eqref{orth}. At frequency $s\ne0$, replace the
+product by the number of solutions to $z^2=(x+u)(x+v)$ minus one.
+The constant vanishes and
+\[
+ w=2x+u+v+2z,\qquad 4x=w+(u-v)^2/w-2(u+v)
+\]
+parametrizes the solutions by $w\in\F^\times$. Thus the Fourier
+coefficient is a unit phase times
+$\sum_{w\ne0}e_p(sw/4+s(u-v)^2/(4w))$.
+Weil's bound \cite{Weil} gives $2\sqrt p$. Fourier inversion proves
+\eqref{inc}.
+
+\newpage
+\section{Cutting the cycles}
+Set
+\[
+ q=p^{-2/5},\qquad L=\lceil p^{2/5}\log^2 p\rceil,\qquad
+ H=\lceil p^{3/8}\rceil .
+\]
+Cut each directed edge $t\to2t$ independently with probability $q$.
+With probability tending to one there are at most $2pq$ cuts and no
+uncut path of $L$ edges. This follows from the binomial variance bound
+and $p(1-q)^L=o(1)$, since every cycle is longer than $L+1$.
+The remaining paths, including isolated vertices, are called runs.
+Each has at most $L$ rows.
+
+For a lag $d=kp+r$, $0\le r<p$, the products within runs split into
+two segments $(j,I)$,
+\begin{equation}\label{segments}
+ (k,[0,p-r)),\qquad (k+1,[p-r,p)).
+\end{equation}
+The target row lies $j$ rows ahead. Its column is $x+r$ in $\F$.
+For $0\le j\le L$ put
+\[
+ W_t=\sum_{x\in I}\chi(x+t)\chi(x+r+2^jt),\qquad
+ S_j(I,r)=\sum_{t\ne0} W_t .
+\]
+Let $U_j(I,r)$ sum $W_t$ over $t\ne0$ for which the next $j$ edges
+are uncut, including all $t$ if $j=0$. We only use $j=0$ with $r>0$.
+
+\begin{lem}\label{cut}
+The cuts can be fixed with the preceding run bounds and, simultaneously
+for all segments in \eqref{segments} with $j\le L$,
+\[
+ U_j(I,r)\le (1-q)^j S_j(I,r)+o((j+1)p).
+\]
+Here the error is uniform and the estimate is one-sided.
+\end{lem}
+\begin{proof}
+For $j=0$ this is exact. For $1\le j\le L$ at most one row satisfies
+$t=r+2^jt$. For that row $0\le W_t\le p$, so its upward deviation is
+at most $p(1-(1-q)^j)\le pjq$. A cut can cause a large downward
+deviation, which is harmless.
+
+For all other rows \eqref{inc} gives $|W_t|\ll\sqrt p\log p$.
+Changing one cut affects at most $j$ summands, so changes their sum by
+at most $c=O(j\sqrt p\log p)$. Expose the $p-1$ independent bits.
+Each conditional-mean increment is bounded by $c$ and has conditional
+variance at most $qc^2$, since its two possible values differ by at most
+$c$. The exponential estimate below shows that except with probability $O(p^{-6})$ the deviation is
+$O(c\sqrt{pq\log p}+c\log p)=o(jp)$. A union bound over $O(pL)$
+segments suffices.
+\end{proof}
+
+\paragraph{Exponential estimate.}
+If $Y$ has conditional mean zero, $|Y|\le c$ and conditional second
+moment at most $v$, then for $|\lambda|c\le1$ its conditional exponential
+moment is at most $\exp(\lambda^2 v)$, by $e^u\le1+u+u^2$ on $[-1,1]$.
+Iterating with deterministic variance bounds summing to $V$ and using
+$\lambda=\min(t/(2V),1/c)$ bounds either tail at $t$ by
+$\exp(-\min(t^2/(4V),t/(2c)))$. Above we use $V=pqc^2$.
+
+\newpage
+\section{The within-run correlation}
+Fix cuts from Lemma~\ref{cut}. Let $U(d)$ be the sum of the two $U_j$
+from \eqref{segments}, taking $U_j=0$ for $j>L$.
+We claim the following uniform upper bounds, with $s=r/p$,
+\begin{equation}\label{profile}
+ \frac{U(d)}{p}\le
+ \begin{cases}
+ -1+2s+o(1)& k=0,\ s<1/2,\\
+ -2+2s+o(1)& k=0,\ s>1/2,\\
+ -2s+\ind_{s>1/2}+\ind_{s\ge1/4}+o(1)& k=1,\\
+ 2s+o(1)& k=2,\\
+ 2+o(k+1)& k\ge3 .
+ \end{cases}
+\end{equation}
+
+To prove this, first take $r>0$. Let $e_j$ count the $x\in I$ such that
+$(2^j-1)x=r$ in $\F$. It is zero for $j=0$ and at most one for
+$1\le j\le L$. Summing \eqref{orth} over the columns and subtracting
+$t=0$ using \eqref{inc} gives
+\begin{equation}\label{completed}
+ S_j(I,r)=(-1)^j(pe_j-|I|)+O(\sqrt p\log p).
+\end{equation}
+For $r=0$ only the first segment contributes. Here $k\ge1$ and for
+$k\le L$ every pair of rows $t,2^kt$ has distinct parameters. Its
+full scalar product is $-1$ by \eqref{orth} with multiplier one, so
+$U(d)\le0$ directly. This also proves the required bounds at $r=0$.
+
+For fixed $j$, the factor $(1-q)^j$ costs $o(p)$ in \eqref{completed}.
+When $k=0$, the crossing segment has $j=1$ and the exceptional
+column is $x=r$. It occurs precisely when $r\ge p-r$, giving the first
+two lines of \eqref{profile}. For $k=1$, the first segment has that same
+column precisely when $r<p-r$. Its contribution divided by $p$ is
+$-s+\ind_{s>1/2}$ up to the stated error. For the crossing segment
+$j=2$ the exceptional column must satisfy $3x=r$ in $\F$.
+Writing $x=p-h$ with $1\le h\le r$ gives $p\mid 3h+r$ and hence
+$4r\ge p$. This proves the third line.
+
+For $k=2$ each segment contributes at most $r+o(p)$, since
+$e_2\le1$ and $e_3\ge0$. For $k\ge3$ each main term is at most $p$,
+even after multiplication by $(1-q)^j$. This proves \eqref{profile}.
+In particular
+\begin{equation}\label{margins}
+ d-U(d)\ge
+ \begin{cases}
+ p-d-o(p)& 0<d<p/2,\\
+ p/2-o(p)& p/2\le d<3p,\\
+ (k-2-o(k+1))p & d\ge3p .
+ \end{cases}
+\end{equation}
+In the $k=1$ case the three lower bounds after division by $p$ are
+$1+3s$, $3s$ and $3s-1$ on the successive ranges cut at $1/4,1/2$,
+up to $o(1)$.
+
+\newpage
+\section{Contributions between runs}
+Place the runs, in any order, on the $N$ sites. Each run is its rows in
+order, with no spaces inside. Put $H$ full rows of zeros between runs
+and reserve at least $Hp$ zero sites at each end. There is room because
+the rows use $p(p-1)$ sites and
+\[
+ (2pq+2)Hp=O(p^{79/40})=o(N-p^2)
+\]
+by \eqref{prime}. Leave any surplus sites at the right end.
+Multiply all entries of each run by a single independent uniform sign.
+Denote the resulting real word by $z$. The products within a run are
+unchanged, so $C_z(d)=U(d)+V(d)$ where $V(d)$ sums products between
+different runs. In particular $V(d)=0$ for $d\le Hp$.
+
+\begin{lem}\label{cross}
+One can choose the signs so that $\max_{1\le d<N}|V(d)|=o(Hp)$.
+\end{lem}
+\begin{proof}
+Fix a lag $d=kp+r$. Every term of $V(d)$ has expectation zero.
+We bound the effect of changing one run sign. Consider first the
+products starting in that run. For either segment of \eqref{segments},
+the target row indices form an interval of at most $L$ rows, meeting
+at most $O(1+L/H)$ other runs. Fix one target run. For successive
+overlapping pairs the parameters have the form
+\[
+  (t,u),\ (2t,2u),\ (2^2t,2^2u),\ \ldots
+\]
+in $\F$. They have $t\ne u$ since each row appears only once.
+The arguments of the two characters coincide only when
+$2^i(t-u)=r$. This happens at most once in the overlap because the
+powers are distinct through $L$. Such a pair costs at most $p$.
+All other pairs cost $O(\sqrt p\log p)$ each by \eqref{inc}.
+
+The same estimate holds for products ending in the chosen run, by
+looking back $k$ or $k+1$ rows. Thus a sign change costs at most
+\[
+ c=O\big(p(1+L/H)+L\sqrt p\log p\big)
+   =O(p^{41/40}\log^2 p).
+\]
+Expose the at most $2pq$ signs. Each conditional-mean increment is
+bounded by $c$ and its variance by $c^2$. The exponential estimate
+after Lemma~\ref{cut} with $V=2pqc^2$, followed by a union bound over
+$N-1$ lags, gives a simultaneous bound
+\[
+ O\big(c\sqrt{pq\log p}+c\log p\big)
+ = O(p^{53/40}\log^{5/2}p)=o(p^{55/40})=o(Hp)
+\]
+with probability tending to one.
+\end{proof}
+
+Fix such signs. Every prefix or suffix of $z$ contains at most one
+partial row in addition to zero padding and complete rows. Hence
+$E_z(d)=O(\sqrt p\log p)$ uniformly by \eqref{inc}.
+
+\newpage
+\section{The ends and the completion to signs}
+Let $a=(\sqrt3-1)/2$ and $\ell=(p-1)/2$. Replace the first and last
+$\ell$ zeros of $z$ by $a$ to obtain $y$. For $1\le d\le Hp/2$,
+the new entries cannot interact with the character rows or the opposite
+end. Therefore
+\[
+ E_y(d)=2a\min(d,\ell),\qquad
+ C_y(d)=U(d)+2a^2\max(\ell-d,0).
+\]
+When $d<p/2$, \eqref{margins} gives
+\begin{align*}
+ d+E_y(d)-C_y(d)
+ &\ge p-d+2ad-2a^2(p/2-d)-o(p)\\
+ &=(1-a^2)p-o(p)=(\sqrt3/2)p-o(p).
+\end{align*}
+Here $2a+2a^2=1$ cancels the coefficient of $d$. For
+$p/2\le d\le Hp/2$, the second and third cases of \eqref{margins}
+give at least $(1/2+a)p-o(p)$, the same bound. In the third case
+$k-2\ge(k+1)/4$ for $k\ge3$, so the uniform relative error is harmless.
+
+For $d>Hp/2$ we have $k\to\infty$ uniformly. By \eqref{profile} and
+Lemma~\ref{cross}, $C_z(d)\le 2p+o(d)$.
+Changing fewer than $p$ entries affects either $E_z(d)$ or $C_z(d)$
+by $O(p)$. Since $E_z(d)=O(\sqrt p\log p)$, in this range
+$d+E_y(d)-C_y(d)\ge (1-o(1))d$.
+
+\subsection*{Rounding}
+At each site with $|y_i|<1$, independently choose a sign $Z_i$ of
+mean $y_i$. Leave the other entries unchanged. The number of
+random sites, including the single zero in each character row, is
+\[
+ M=N-(p-1)^2=O(p^2/\log^4 p).
+\]
+For each positive lag, independence at distinct sites gives
+$\E(E_Z(d)-C_Z(d))=E_y(d)-C_y(d)$. A single choice changes the
+quantity by at most eight, even for overlapping end sums. The same
+exponential estimate with $c=8$, $V=64M$ and a union bound over all
+lags gives a simultaneous error $O(\sqrt{M\log p}+\log p)=o(p)$
+with probability tending to one.
+
+Fix a successful sign word. By \eqref{sign} its set of positive sites
+satisfies
+\[
+ 4\left(|A|-\max_{d>0}r_A(d)\right)
+ \ge N+\left(\frac{\sqrt3}{2}-o(1)\right)\sqrt N ,
+\]
+since $p\sim\sqrt N$. This completes the construction for every
+sufficiently large $N$.
+
+\subsection*{Returning to diameter}
+For any fixed $0<\eps<\sqrt3$ take
+$N=\lfloor4b-(\sqrt3-\eps)\sqrt b\rfloor$.
+The construction gives
+\[
+ 4B(N)\ge N+(\sqrt3/2-o(1))\sqrt N
+        =4b+(\eps-o(1))\sqrt b .
+\]
+For all sufficiently large $b$ this gives $D(b)+1\le N$.
+Conversely, take $N=D(b)+1$. Then $N\le 4b$ for large $b$ and
+$B(N)\ge b$. The window bound yields
+\[
+ 4b-D(b)\le 1+2\sqrt{2/3}\,\sqrt N+O(1)
+ \le 4\sqrt{2/3}\,\sqrt b+O(1).
+\]
+Letting $\eps$ decrease to zero proves Theorem~\ref{main}.
+\hfill$\square$
+
+
+\newpage
+\section{Prescribing the number of marks}
+Write $B(N,n)$ for the maximum defining $B(N)$ restricted to sets of
+exactly $n$ marks. Here and below the little-oh terms apply along every
+sequence satisfying the specified hypotheses.
+
+\begin{thm}\label{density}
+If $n=N/2+o(N/\log N)$, then
+\[
+ \left(\frac{\sqrt3}{8}-o(1)\right)\sqrt N
+ \le B(N,n)-n(1-n/N)\le
+ \left(\frac1{\sqrt6}+o(1)\right)\sqrt N.
+\]
+\end{thm}
+\begin{proof}
+For the upper bound use the same windows with center $\rho h$ in
+place of $h/2$, where $\rho=n/N$. Expanding gives
+\[
+ \sum_j(w_j-\rho h)^2\le
+ h^2 N\rho(1-\rho)+(h-1)\rho^2h^2-bh(h-1).
+\]
+The end ramps give a lower bound
+$2\sum_{1\le j<\rho h}(\rho h-j)^2=(2/3)\rho^3h^3+O(h^2)$.
+Thus for $h=\sqrt{3N/2}+O(1)$,
+\[
+ b-N\rho(1-\rho)
+ \le \frac{N\rho(1-\rho)}{h-1}
+       +h(\rho^2-2\rho^3/3)+O(1)
+ = (1/\sqrt6+o(1))\sqrt N.
+\]
+
+For the other direction take a successful sign word $Z$ from Section 7.
+We can also require $S=\sum Z_i=O(\sqrt N)$ by the same concentration
+estimate at rounding, since $\sum y_i=2a\ell$.
+Choose $v\in[-1,1]$ and $u=1-|v|$ with
+$uS+vN=T=2n-N$. This is possible by continuity, and
+$|v|\le (|T|+|S|)/N=o(1/\log N)$.
+Form the real word $w=uZ+v$. Write $F_z(d)=d+E_z(d)-C_z(d)$.
+Suppressing $d$ in the notation, expansion gives
+\begin{align*}
+ F_w+T^2/N-u^2F_Z
+ &=u^2 S^2/N+u(1+v-u)(E_Z+2d)+(1+v-u)^2d\\
+ &\ge0 .
+\end{align*}
+Here $E_Z\ge-2d$ and $1+v\ge u$.
+
+Round $w$ to independent signs of the given means. Each original sign
+flips with probability at most $|v|$. For every lag the expected score
+is $F_w$, and the expected number of positive signs is $n$. Exposing
+the independent flips gives increment bound eight and total conditional
+variance at most $64N|v|$ for each statistic. By the exponential
+estimate and a union bound, all errors can be made
+$O(\sqrt{N|v|\log N}+\log N)=o(\sqrt N)$ simultaneously.
+Correct the size by changing $o(\sqrt N)$ signs arbitrarily in the
+required direction. Each change costs at most eight per score.
+Now \eqref{sign} gives
+$4B(N,n)\ge N-T^2/N+(\sqrt3/2-o(1))\sqrt N$, as required.
+\end{proof}
+
+\newpage
+\begin{cor}\label{fixed}
+If $g\to\infty$ and $n=2g+o(g/\log g)$, then
+\[
+ \sqrt3-o(1)\ \le\ \frac{n^2/g-G(g,n)}{\sqrt g}
+ \ \le\ 4\sqrt{2/3}+o(1).
+\]
+\end{cor}
+\begin{proof}
+Take $N=\lfloor n^2/g-(\sqrt3-\eps)\sqrt g\rfloor$
+with $0<\eps<\sqrt3$ fixed. Then $N\sim4g$,
+$n-N/2=o(N/\log N)$ and
+\[
+ n^2/N-g=\big((\sqrt3-\eps)/4+o(1)\big)\sqrt g.
+\]
+The lower bound of Theorem~\ref{density} gives $B(N,n)\ge n-g$.
+This proves the first inequality upon letting $\eps$ decrease to zero.
+
+Now set $N=G(g,n)+1$. The first inequality and $N\ge D(n-g)+1$
+give $N=4g+o(g/\log g)$ by Theorem~\ref{main}.
+Thus Theorem~\ref{density} applies again. Since $B(N,n)\ge n-g$,
+we have $n^2/N-g\le(1/\sqrt6+o(1))\sqrt N$.
+Multiply by $N/g$ and use $N\sim4g$.
+\end{proof}
+
+\subsection*{Scope}
+The theorem determines the order and sign of the first correction to
+$4b$. It leaves several questions. Does $(4b-D(b))/\sqrt b$ have a
+limit? How close to the window bound can a construction come?
+What is the exact value of $D(b)$ for general $b$?
+The proof gives no practical threshold for the asymptotic inequalities.
+All differences in the theorem are ordinary integer differences.
+
+\subsection*{Verification and provenance}
+The accompanying \href{https://github.com/holy-liu/fixed-surplus-golomb}{repository}
+contains a partial Lean formalization and finite tests.
+The Lean results cover the incidence energy estimate under explicit
+array hypotheses, the algebra of the boundary and sign formulas,
+the off-diagonal identity under character hypotheses, two alignment
+facts, the short-lag inequalities and the score comparison in
+Theorem~\ref{density}. The analytic estimates, random
+construction and asymptotic conclusions are arguments in this paper.
+The finite tests check identities independently on small inputs.
+
+This research note was developed with OpenAI Codex. It is a preprint
+and has not undergone peer review. We thank Gupta and O'Bryant for
+posing the problem.
+
+\begin{thebibliography}{9}
+\bibitem{GO}
+A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229} (2026).
+Section 7, Problem 1.
+\bibitem{MV}
+H. L. Montgomery and R. C. Vaughan.
+\emph{Multiplicative Number Theory I. Classical Theory}.
+Cambridge University Press, 2007. Corollary 11.21 (Siegel--Walfisz).
+\bibitem{Weil}
+A. Weil. On some exponential sums.
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{34} (1948), 204--207.
+See also G. Harcos,
+\href{https://www.renyi.hu/~gharcos/weil.pdf}{\emph{Weil's bound for
+Kloosterman sums}}, Theorem 1.
+\end{thebibliography}
+\end{document}
