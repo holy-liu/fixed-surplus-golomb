@@ -1,5 +1,5 @@
 name = "fixed_surplus_golomb"
-defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange"]
+defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange", "PartialCell", "CellSum", "GridRate"]
 
 [[require]]
 name = "mathlib"
@@ -68,3 +68,12 @@ name = "ExactBounds"
 
 [[lean_lib]]
 name = "VerifiedRange"
+
+[[lean_lib]]
+name = "PartialCell"
+
+[[lean_lib]]
+name = "CellSum"
+
+[[lean_lib]]
+name = "GridRate"

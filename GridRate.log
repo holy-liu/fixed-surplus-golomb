@@ -1,0 +1,3 @@
+'Lag.grid_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.grid_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.grid_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]

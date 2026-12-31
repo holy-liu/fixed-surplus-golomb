@@ -1,0 +1,4 @@
+'Lag.prefix_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.first_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.zero_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.exact_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]

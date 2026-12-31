@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact algorithm](Subexponential.pdf) · [Python](subexp.py) · [Latest bounds](Quadratic.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact algorithm](Subexponential.pdf) · [Python](subexp.py) · [Optimizer](Contact.pdf) · [Latest bounds](Quadratic.pdf) · [Remainder](Remainder.pdf) · [Integral series in Lean](FullMesh.lean) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -36,7 +36,7 @@ $$
 
 Two orthogonal projections extract both ends from the same word, giving the lower bound. For the upper bound, intervals of decreasing lengths correct the short correlations, including errors at earlier boundaries. The constants in this theorem have not been made explicit. The proof is mathematical and awaits independent review.
 
-The [quadratic approximation paper](Quadratic.pdf) ([LaTeX](Quadratic.tex)) proves that the best profile value $c_m$ at fixed mesh $1/m$ satisfies $c-c_m=\Theta(m^{-2})$ for $c=\kappa/2$. The upper estimate on the error already holds for the finite problem in $64m^2$ real variables. The lower estimate applies even when arbitrarily many sites are allowed. It follows by showing every minimizing Fourier kernel has a finite, strictly positive value of $-K''(0)$. The new integral series has truncation error at most $5.1\cdot 4^{-k}$ at its $2^k$ mesh rate. These estimates are written proofs.
+The [quadratic approximation paper](Quadratic.pdf) ([LaTeX](Quadratic.tex)) proves that the best profile value $c_m$ at fixed mesh $1/m$ satisfies $c-c_m=\Theta(m^{-2})$ for $c=\kappa/2$. The upper estimate on the error already holds for the finite problem in $64m^2$ real variables. The lower estimate applies even when arbitrarily many sites are allowed. It follows by showing every minimizing Fourier kernel has a finite, strictly positive value of $-K''(0)$. The new integral series has truncation error at most $5.1\cdot 4^{-k}$ at its $2^k$ mesh rate. The unrestricted-length inequality $c_m\ge c\sqrt{1-4/(3m^2)}$ now also has a Lean proof. The new taper, Fourier obstruction and improved integral series estimates are written proofs.
 
 A separate [Lean theorem](VerifiedRange.lean) establishes the following interval directly for twice the full profile supremum, with the [four integer lists](bounds.json) checked by kernel reduction.
 
@@ -45,6 +45,10 @@ $$
 $$
 
 See the [independent integer check](verify_bounds.py) and [output](bounds.log). The identification of this variational value with the square-root coefficient in the integer problem uses a written proof. The research preprints in this repository were developed with OpenAI Codex.
+
+### Necessary conditions for an optimizing density
+
+[Zeros and sign changes](Contact.pdf) ([LaTeX](Contact.tex)) gives the exact boundary identity $R(0)=1/4$ and locates two sign reversals of the residual. There is a **common zero of all optimizing densities** in $(1.39,3.39)$. For large $h$, a common zero lies within $h^{-1}+O(h^{-2})$ of $h$. In particular, no eventually positive or band-limited density works. The proof uses the same limiting end for every minimizing pair. The [additional integer tests](verify_switches.py) use [relaxed end rows](switches.json) and give [these bounds](switches.log). The analytic proof remains subject to review. No elementary closed form for $\kappa$ is known here.
 
 **Earlier work on the same question.** On 28 December 2026 Filip Majchrzak posted [Optimizing the multiplicity of a dense Golomb ruler, Theorem 1](https://doi.org/10.5281/zenodo.25709426). His preprint already gives the two-term asymptotic with remainder $o(\sqrt b)$, computability by finite semidefinite programs, and $1.54891<C<1.55162$ in the normalization $\kappa=2C$. The end decomposition and random correction on a separate interval also overlap. His paper additionally treats a prescribed limiting ratio of multiplicity to size. This reference came to our attention after the first three PDFs were posted. We make no priority claim for the two-term asymptotic or that construction. Here the quantitative remainder, smaller interval, analytic formulas and scope of formal verification should be assessed separately.
 
@@ -63,6 +67,7 @@ See the [independent integer check](verify_bounds.py) and [output](bounds.log). 
 | [Volume.lean](Volume.lean) and [Exact.lean](Exact.lean) | The exact quartic volume criterion and minimum formula for **all** positive integers $b$, from the translated ruler definition. The formal cutoff is $b^2$. |
 | [FullMesh.lean](FullMesh.lean), [Sharp.lean](Sharp.lean), [Series.lean](Series.lean) | The integrals in Section 3 approximate twice the supremum over all finite profiles at **arbitrary positive real rates** with error at most $14/2^k$. Their telescoping series converges absolutely to this value. |
 | [Scalar.lean](Scalar.lean), [Rows.lean](Rows.lean), [Refine.lean](Refine.lean), [Coarsen.lean](Coarsen.lean), [Windows.lean](Windows.lean) | Real spectral factorization by rotation, averaging, exact refinement, coarsening and finite truncation. |
+| [PartialCell.lean](PartialCell.lean), [CellSum.lean](CellSum.lean), [GridRate.lean](GridRate.lean) | The partial first-cell construction, exact cancellation at positive lags and quadratic rate bound `Lag.grid_sqrt` for unrestricted lengths. |
 | [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both new numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
 | [LagDual.lean](LagDual.lean) | Separation into probabilities under the convexity and cap hypotheses, positivity for auxiliary directions, the finite Fourier test and the balance identity. |
 | [SignedWindows.lean](SignedWindows.lean) | The signed window energy inequality under the row and combined lag hypotheses. |
@@ -77,6 +82,7 @@ See the [independent integer check](verify_bounds.py) and [output](bounds.log). 
 The standard-library [auditor](audit.py) checks that the actual Lean integers agree with [profile.json](profile.json) and [pair.json](pair.json). It verifies both numerical certificates by independent integer arithmetic. See [recorded output](audit.log). Run from the repository root with Python 3.10 or newer.
 
 ~~~sh
+python verify_switches.py
 python verify_bounds.py
 python audit.py
 python solve.py
@@ -101,6 +107,10 @@ lake env leanchecker --verbose Coarsen
 lake env leanchecker --verbose Series
 lake env leanchecker --verbose Sharp
 lake env leanchecker --verbose FullMesh
+lake build GridRate
+lake env leanchecker --verbose PartialCell
+lake env leanchecker --verbose CellSum
+lake env leanchecker --verbose GridRate
 lake build VerifiedRange
 lake env leanchecker --verbose RowDual
 lake env leanchecker --verbose Dilation

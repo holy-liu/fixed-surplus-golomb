@@ -1,0 +1,4 @@
+Rate 52, 321 tests, 2 * level > 31025000/10000000.
+Interval [32/52, 39/52], integral > 33734/240000000.
+Rate 112, 761 tests, 2 * level > 30991460/10000000.
+Interval [112/112, 122/112], integral > 194/400000000.

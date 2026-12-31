@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Zeros and sign changes for the fixed-surplus Golomb optimizer},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Zeros and sign changes for the Golomb optimizer}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Zeros and sign changes for the\\[4pt] fixed-surplus Golomb optimizer\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+Consider the attained Fourier minimum for the square-root coefficient
+in the fixed-surplus Golomb problem. We give an exact boundary value
+and locate two changes of sign of the associated residual. Every
+optimizing density has zeros within $(1+o(1))/h$ of every sufficiently
+large point $h$. In particular an eventually positive density, a
+band-limited density and an entire function of order less than two
+are all impossible. The proof uses autocorrelations of nearly
+optimal finite profiles and two integer certificates.
+\end{abstract}
+
+\section{Statement}
+Use the normalization of \cite{A,Q}, with $\kappa=2c$ in
+$D(b)=4b-\kappa\sqrt b+o(\sqrt b)$, where $D(b)$ is the smallest
+diameter of $g+b$ marks among integer rulers with at most $g$ pairs
+at each positive distance, minimized over positive $g$.
+See \cite{GO,M} for the question and the earlier two-term expansion.
+The arguments here concern only the variational constant.
+
+Write $d\sigma=d\xi/(2\pi)$ and let $K$ be an even continuous
+probability density with finite first absolute moment $\mu$ and
+nonnegative integrable Fourier transform
+$k(\xi)=\int e^{-it\xi}K(t)\,dt$. For $y\in L^2(d\sigma;\R^2)$ set
+\begin{align*}
+ \Phi(s)&=\sqrt k(\cos(s\xi),\sin(s\xi)),&
+ g(s)&=\langle y,\Phi(s)\rangle,\\
+ T(s)&=\int_s^\infty K(t)\,dt,& R(s)&=T(s)-g(s).
+\end{align*}
+Fix any minimizing pair in the attained formula \cite{A}
+\begin{equation}\label{dual}
+ c=\min_{K,y}\left(K(0)+\mu+2\norm y_2^2+
+                  4\int_0^\infty |R(s)|\,ds\right).
+\end{equation}
+Write $K_0=K(0)$, $Y=\norm y_2^2$ and $J=\int_0^\infty |R|$.
+By scale balance, $K_0=c/2=\mu+2Y+4J$.
+\newpage
+\begin{thm}\label{main}
+Every minimizing pair in \eqref{dual} satisfies the following properties.
+\begin{enumerate}
+\item $R(0)=g(0)=1/4$. The residual is positive on $[0,1/8]$,
+negative somewhere in $(8/13,3/4)$ and positive somewhere in
+$(1,61/56)$.
+\item Let $h\ge w>0$. If $K>0$ throughout $(h-w,h+w)$, then
+\begin{equation}\label{ineq}
+ h\le w+w^{-1}+\mu-2Y<w+w^{-1}+0.39 .
+\end{equation}
+There is a common zero of all optimizing densities in $(1.39,3.39)$.
+For large $h$, the distance from $h$ to the common zero set is at most $h^{-1}+O(h^{-2})$.
+\item If $K$ is entire it has order at least two. Moreover,
+$\int e^{a\xi^2} k(\xi)\dd\sigma=\infty$ for every $a>1/4$.
+\end{enumerate}
+\end{thm}
+All statements hold simultaneously for all minimizers. No uniqueness
+or monotonicity is assumed. In particular any minimizer that is
+eventually nonincreasing must have compact support. This is an
+obstruction to several simple closed forms, and leaves open an exact
+evaluation of $c$.
+
+\section{A common limiting end}\label{limit}
+We recall the finite definition of $c$ and record a useful exact
+gap identity. For finite real rows $x,v$ on the nonnegative integers
+extended by zeros, and a rate $m>0$, write
+\[
+ L_j=\frac{j+2\sum_{i<j}x_i
+ -2\sum_{i\ge0}x_ix_{i+j}-\sum_{i\ge0}v_iv_{i+j}}{m}
+ +m\ind_{j=0} .
+\]
+The supremum of $t=\min_j L_j$ over these data subject to
+$|x_i|\le1$ is $c$. In this section let the step functions
+$a(s)=x_{\lfloor ms\rfloor}$ and $b(s)=v_{\lfloor ms\rfloor}$
+vanish for $s<0$. Put
+\[
+ F_a(u)=\int_0^u a(s)\dd s,\quad
+ G_a=\int_0^\infty a(s)\Phi(s)\dd s,\quad
+ C_a(u)=\int_{\R} a(s)a(s+u)\dd s
+\]
+and similarly for $b$. In $F_a$ we only use $u\ge0$.
+\newpage
+Interpolate the scores linearly at $j/m$ and reflect evenly.
+The interpolant at $u$ is
+\[
+ W(u)=m(1-m|u|)_++|u|+2F_a(|u|)-2C_a(u)-C_b(u).
+\]
+Indeed each translated cell overlaps at most two cells and the
+lengths of overlap vary linearly. Set
+\[
+ D_m=K_0-\int_{\R}m(1-m|u|)_+K(u)\dd u .
+\]
+Since $\langle\Phi(s),\Phi(t)\rangle=K(s-t)$, Fubini and expansion
+of a square give
+\begin{align}
+ c-t={}&D_m+\int_{\R}(W-t)K+2\norm{G_a-y}_2^2+\norm{G_b}_2^2
+ \notag\\
+ &\quad+4\int_0^\infty (|R|-aR) .\label{gap}
+\end{align}
+This is an identity even if some $|x_i|>1$. With the cap in force
+every term on the right is nonnegative.
+
+Choose a sequence of profiles of levels $t_n\to c$.
+We can take $m_n\to\infty$ by exact integer refinement \cite{P}.
+After passing to a subsequence, $a_n$ converges weak-star in
+$L^\infty(0,\infty)$ to some $a$ with $|a|\le1$ almost everywhere.
+This uses separability of $L^1$. The functions $F_{a_n}$ converge
+uniformly on compact intervals to $F=F_a$ by their common Lipschitz
+bound. For every minimizing pair, \eqref{gap} implies
+\[
+ G_{a_n}\longrightarrow y,\quad
+ \int(W_n-t_n)K\longrightarrow0,\quad
+ aR=|R|\quad\text{almost everywhere on }(0,\infty).
+\]
+For the last assertion use $R\in L^1(0,\infty)$.
+Testing the first limit against $\Phi(s)$ gives
+\begin{equation}\label{response}
+ g(s)=\int_0^\infty a(t)K(s-t)\dd t\quad(s\in\R).
+\end{equation}
+In addition, with $Q(f)=2\int_0^\infty fT-\norm{G_f}_2^2$ for
+compactly supported $|f|\le1$, completing a square gives
+\[
+ Q(f)\le Y+2J,\quad Q(a_n)\to Y+2J,\qquad
+ \int_0^\infty aT=Y+J .
+\]
+Here $T$ is integrable on the positive half-line. We never need
+to define $G_a$ for the limiting function.
+\newpage
+\section{An exact value at the boundary}
+We use $K_0=\kappa/4<31/40$ by \cite{Q}. Since $K\le K_0$,
+integrating the two-sided tail gives $\mu\ge1/(4K_0)$.
+Consequently
+\[
+ |g(s)|^2\le K_0Y\le(K_0^2-1/4)/2<1/4 .
+\]
+Thus $R$ is strictly positive on some initial interval.
+In particular $a_n\to1$ in $L^1$ on every sufficiently short
+fixed initial interval, since $a_n\le1$ and the weak-star limit
+there is one.
+
+For compactly supported $f$, let $B_hf$ prepend an interval
+of length $h$ with value one and shift $f$ right by $h$. Denote by
+$g_f(s)$ the right side of \eqref{response} with $f$ in place of
+$a$. Direct expansion gives
+\begin{equation}\label{shift}
+ Q(B_hf)-Q(f)=h-4\int_0^h(h-s)K(s)\dd s
+                    -4\int_0^h g_f(-s)\dd s .
+\end{equation}
+Indeed the new initial piece contributes $2\int_0^h T$ to the
+linear term and $2\int_0^h(h-s)K(s)\dd s$ to the squared norm.
+The change in the old linear term and the negative of the new
+cross term are each $-2\int_0^h g_f(-s)\dd s$.
+
+First take $f=a_n$. Then $g_f\to g$ uniformly by the Hilbert
+space convergence and $\norm{\Phi(s)}_2^2=K_0$. The left side of
+\eqref{shift} has nonpositive limit superior. Letting $n$ tend to
+infinity, dividing by $h$ and taking $h\downarrow0$ yields
+$1-4g(0)\le0$.
+
+Conversely fix $h$ in the short initial interval and take
+$f_n(t)=a_n(t+h)$ for $t\ge0$. Then $Q(B_hf_n)-Q(a_n)\to0$ since
+the $L^1$ difference tends to zero and $\norm{G_{a_n}}_2$ stays
+bounded. Hence the left side has nonnegative limit inferior.
+For $0\le s\le h$,
+\[
+ |g_{f_n}(-s)-g_{a_n}(h-s)|\le h K_0
+\]
+by dropping only the first $h$ units. Taking the same successive
+limits gives $1-4g(0)\ge0$. This proves $R(0)=g(0)=1/4$.
+\newpage
+\paragraph{Two consequences.}
+From \cite[Theorem 1]{Q},
+$A=\int\xi^2 k\dd\sigma<8K_0$. The derivative of $\Phi$ has
+norm $\sqrt A$, hence
+\[
+ |R'(s)|\le K_0+\sqrt{AY}
+ \le K_0+\sqrt{4K_0^2-1}<2 .
+\]
+Thus $R>0$ through $1/8$, and $J\ge\int_0^{1/8}(1/4-2s)\dd s=1/64$.
+Also $K_0Y\ge g(0)^2=1/16$. We obtain
+\begin{equation}\label{delta}
+ \mu-2Y=K_0-4Y-4J
+ \le K_0-\frac1{4K_0}-\frac1{16}<0.39 .
+\end{equation}
+
+\section{Two more signs from finite tests}
+We use \eqref{gap} without the cap on a single interval. If
+$-B\le a\le1$ there, with $B>1$, and $|a|\le1$ elsewhere, then
+\[
+ 2t-\kappa\le8(B-1)\int_I (-R)_+ .
+\]
+For $-1\le a\le B$ on $I$ we get the same inequality with $(R)_+$.
+Indeed $D_m\ge0$ and the only possibly negative term on the right
+of \eqref{gap} is the last integral. The following bounds are
+strict comparisons of integers.
+\begin{center}
+\begin{tabular}{rrccc}
+\toprule
+$m$ & length & $I$ & cap on $I$ & lower bound on $2t$\\
+\midrule
+52 & 320 & $[32/52,39/52)$ & $[-4,1]$ & $3.1025000$\\
+112 & 760 & $[112/112,122/112)$ & $[-1,6]$ & $3.0991460$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Using $\kappa<3.0991266$ from \cite{Q}, it follows that
+\[
+ \int_{8/13}^{3/4}(-R)_+>\frac{33734}{240000000},\qquad
+ \int_1^{61/56}(R)_+>\frac{194}{400000000}.
+\]
+Continuity gives the asserted signs on nonempty open intervals.
+The common limit $a$ of Section~\ref{limit} equals $-1$ and $1$
+almost everywhere on these intervals, respectively. The argument
+does not count all possible sign changes.
+\newpage
+\paragraph{Reproducing the tests.}
+The file \texttt{switches.json} contains two pairs of integer lists
+$u,v'$ and their common denominator $Q=10^{11}$. Take $x=u/Q$,
+$v=\sqrt2\,v'/Q$. If the row length is $n$, for $j=0,\ldots,n$
+compute
+\[
+ (j+m^2\ind_{j=0})Q^2
+ +2Q\sum_{i<j}u_i-2\sum_{i\ge0}(u_i u_{i+j}+v'_i v'_{i+j}).
+\]
+The minimum divided by $m Q^2$ is $t$, since all later scores
+increase. The script \texttt{verify\_switches.py} checks both
+tables of coefficients and their caps, including every site outside
+$I$. No numerical integration or approximation to $K$ is used.
+
+\section{How far can the limiting prefix fall?}
+We prove an estimate uniform in the length $u\ge0$.
+By \eqref{response} and evenness of $K$,
+\begin{align*}
+ F(u)&=\int_0^u g(s)\dd s+\int_0^u a(t)T(t)\dd t
+   +\int_0^u a(t)T(u-t)\dd t\\
+ &\quad-\int_u^\infty a(t)\big(T(t-u)-T(t)\big)\dd t.
+\end{align*}
+To see this, integrate $K(s-t)$ over $s\in[0,u]$. For $0\le t\le u$
+one gets $1-T(t)-T(u-t)$, and for $t>u$ one gets $T(t-u)-T(t)$.
+
+Put $I_u=\int_0^u T$. The first term is at least $I_u-J$.
+The second is at least $Y+J-(\mu/2-I_u)$ by Section~\ref{limit}.
+The last two terms are each at least $-I_u$, since
+$\int_u^\infty(T(t-u)-T(t))\dd t=I_u$. Adding gives
+\begin{equation}\label{prefix}
+ F(u)\ge Y-\mu/2\qquad(u\ge0).
+\end{equation}
+In particular $2F(u)>-0.39$ by \eqref{delta}. This bound applies
+also in portions of the line where the residual vanishes and the
+pointwise sign condition has no force.
+\newpage
+\section{Where the density must vanish}
+For $v>0$ let $\psi_v(u)=(v-|u|)_+/v^2$, a triangular density.
+For the approaching sequence of profiles in Section~\ref{limit} write
+$E_n=2C_{a_n}+C_{b_n}$. Then
+\begin{equation}\label{positive}
+ (\psi_v*E_n)(h)\le(\psi_v*E_n)(0)
+ \quad(h\in\R).
+\end{equation}
+Indeed $\psi_v$ is an autocorrelation of $v^{-1}\ind_{[0,v]}$.
+Its convolution with any autocorrelation is again an
+autocorrelation by Fubini. Apply Cauchy--Schwarz.
+
+On the other hand the interpolated score inequality gives
+\[
+ E_n(u)\le m_n(1-m_n|u|)_++3|u|-t_n .
+\]
+Since $\psi_v\le1/v$ and $\int |u|\psi_v(u)\dd u=v/3$, the
+right side of \eqref{positive} is at most $1/v+v-t_n$.
+
+Suppose $K>0$ on $(h-w,h+w)$ with $h\ge w>0$ and fix $0<v<w$.
+Then $K$ has a strictly positive minimum on $[h-v,h+v]$. Thus
+$\int(W_n-t_n)K\to0$ and nonnegativity imply
+\[
+ \int_{\R}\psi_v(h-u)(W_n(u)-t_n)\dd u\longrightarrow0 .
+\]
+On this compact interval the diagonal tent eventually vanishes,
+and $F_{a_n}\to F$ uniformly. The left side of \eqref{positive}
+therefore tends to
+\[
+ h+2\int_{\R}\psi_v(h-u)F(u)\dd u-c
+ \ge h+2Y-\mu-c
+\]
+by \eqref{prefix}. Here we use $F$ on the positive support of the
+integrand. Comparison with the bound at zero, and then $v\uparrow w$,
+give \eqref{ineq}.
+
+In fact assume only that at each point of $(h-w,h+w)$ some
+optimizing density is positive. On $[h-v,h+v]$ a finite sum of
+these densities is then bounded below by a positive constant, by
+compactness. Since the same sequence works for every minimizer,
+the argument with this sum gives the very same estimate, using
+\eqref{prefix} for any chosen minimizing pair. Thus $(1.39,3.39)$
+contains a common zero by $h=2.39$, $w=1$. At larger $h$ the
+distance $w_*$ to the common zero set is less than one. If
+$w_*>0$, the estimate with $w=w_*$ gives $w_*\le(h-1.39)^{-1}$.
+\newpage
+\paragraph{Entire functions.}
+Suppose $K$ extends to an entire function. For large $X$ the
+intervals between consecutive positive zeros in $[1,X]$ have
+length at most $2/(h-1.39)$ at their midpoints $h$. Equivalently,
+their lengths in the coordinate $u\mapsto (u-1.39)^2/4$ are at
+most one once their left endpoints exceed a fixed constant.
+The same holds for the last incomplete interval. There are at least
+$X^2/4-O(X)$ distinct positive zeros up to $X$.
+Each has multiplicity at least two since $K\ge0$ on the real
+axis. By evenness the zero count $n(X)$ in the complex disk,
+with multiplicity, satisfies $n(X)\ge X^2-O(X)$.
+
+As $K_0>0$, Jensen's formula gives
+\[
+ \frac1{2\pi}\int_0^{2\pi}\log|K(X e^{it})|\dd t
+ =\log K_0+\int_0^X n(r)\frac{dr}{r}
+ \ge X^2/2-O(X).
+\]
+One may take radii avoiding zeros on the boundary. This proves
+the assertion on order. If $\int e^{a\xi^2}k(\xi)\dd\sigma=C_a$
+were finite, Fourier inversion would give an entire extension with
+$|K(z)|\le C_a\exp((\operatorname{Im}z)^2/(4a))$. The circular
+average of its logarithm is at most $\log C_a+X^2/(8a)$, which
+forces $a\le1/4$. In particular $k$ cannot have compact support.
+This completes the proof of Theorem~\ref{main}.
+
+\paragraph{Scope.}
+These are necessary conditions. They do not prove that an optimizer
+has compact support or that it is unique. The two sign tests use
+integer arithmetic. The analytic arguments are written proofs
+pending independent review.
+\newpage
+\section{Notes on the constants and files}
+The numerical input to the first two sections of the proof is only
+the relatively coarse inequality $\kappa<3.1$. The two later signs
+use the stronger bound $\kappa<3.0991266$ established in \cite{Q}.
+The following files are in the
+\href{https://github.com/holy-liu/fixed-surplus-golomb}{public repository}.
+
+\begin{itemize}
+\item \texttt{VerifiedRange.lean} proves the two-sided numerical
+interval for the profile value. The theorem covering the original
+definition with two possibly different ends, an arbitrary finite
+auxiliary list and real rates is \texttt{Lag.Checked.full\_bounds}.
+\item \texttt{bounds.json} and \texttt{verify\_bounds.py} provide
+an independent arithmetic check of the input lists.
+\item \texttt{switches.json} and \texttt{verify\_switches.py} give
+the additional relaxed lists and integer comparisons for this paper.
+Only their actual values are used, regardless of how they were found.
+\end{itemize}
+
+The distinction between the common limiting end and a finite
+optimizer is important. Weak-star convergence suffices for the
+linear conclusions. No limit of the individual autocorrelations
+in the uniform norm is asserted.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{L} holy-liu. \emph{The limiting constant for fixed-surplus
+Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/Limit.pdf}{Companion preprint}, 2026.
+\bibitem{P} holy-liu. \emph{An elementary proof of the profile bounds}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/ProfileProof.md}{Lean proof guide}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/a2d6c576c0fb17ce1fa97e7eda74a8139fe1bd0d/Quadratic.pdf}{Companion preprint}, 2026.
+\end{thebibliography}
+\end{document}
