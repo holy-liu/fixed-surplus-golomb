@@ -99,7 +99,8 @@ def products(w, v, left):
 def pieces(b):
     # Each list gives the six coefficients of the numerator on one cell.
     # The denominator is 120*Q^2.
-    for j in range(len(b)-2):
+    # The final coefficient reaches two more cells beyond the list of samples.
+    for j in range(len(b)):
         yield [sum(b[j+5-l]*MATRIX[l][i] for l in range(6) if j+5-l < len(b))
                for i in range(6)]
 
@@ -125,7 +126,9 @@ def above(row, remaining=DEPTH):
 
 
 def contribution(w, p):
-    pos = sum(above(row) for row in pieces(products(w, p, Q)))
+    polys = list(pieces(products(w, p, Q)))
+    assert len(polys) == len(p) + 2
+    pos = sum(above(row) for row in polys)
     return F(int_square(p, Q, True), BASE) + F(4*pos, DEN*BASE)
 
 
@@ -159,6 +162,12 @@ def long_test(row, B, u, g):
 
 def main():
     assert Q == 10**13
+    # Correlating two single translates of B3 gives B6 centered at zero.
+    # Its positive half occupies three cells of total mass 1/2.
+    pulse = list(pieces(products([Q], [Q], 0)))
+    assert len(pulse) == 3 and pulse[-1][0] > 0
+    assert 2*sum(above(a) for a in pulse) == BASE*DEN
+    print("The terminal two cells pass the single-pulse integral check.")
     assert floor_value(1) == 1
     short = short_tests()
     medium = (F(3099226,10**6), F(128,1000))

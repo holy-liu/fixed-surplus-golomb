@@ -1,3 +1,4 @@
+The terminal two cells pass the single-pulse integral check.
 b= 2  N=  3  integer cost -81128744611984535477416817
 b= 3  N=  6  integer cost -68142839799935113366825066
 b= 4  N=  9  integer cost -89150059597298203637860198
@@ -25,7 +26,7 @@ b>=21  lengths 200 200 600  m=33701/400
 b>=240  lengths 384 384 4608  m=159137/1000
   coefficient < 1549514409/500000000   correction >= 1311/10000   curvature cells 6
   120 Q^2 J = 58421920860033144306842096
-  120 Q^2 DEN H = 10234553414326710898129577054874764650589201952984
+  120 Q^2 DEN H = 10234553414350007182028239089312473887209440997592
 Extra short test at [46]
 Starting point checked through 4999 and on two large integers.
 All integer checks passed.

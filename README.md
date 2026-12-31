@@ -45,6 +45,8 @@ $$
 
 [One integer square root](starting.py) gives the floor of the right-hand side. This is a starting diameter for the exact algorithm above. For example the lower bound at $b=46$ is 163. The test on a single finite word and all twenty short tables are proved in Lean. The continuous averaging argument uses written mathematics and [integer verification](verify_effective.py) of two spline tables ([data](effective.json), [checks](effective_tests.log)). In combination with the two-term asymptotic, this also gives $\kappa<3.099028818$ by the strict numerical slack in the last table. The best constants for the remainder and an exact rounding rule remain open here.
 
+**Verification correction, 1 January 2027.** The initial checker stopped two cells early when integrating the positive part of a spline correlation. The [corrected code](verify_effective.py) integrates all $P$ cells for a list of $P-2$ coefficients, including the final two. It also checks the exact half-integral of a single pulse and reruns both tables. The large table's integer numerator for $E$ changes. Both stated inequalities and the starting formula hold with the same constants. See the [updated output](effective_tests.log).
+
 ~~~sh
 python starting.py 46
 python starting.py 4 --search
