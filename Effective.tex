@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An explicit bound for every fixed-surplus Golomb ruler},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small An explicit bound for every fixed-surplus Golomb ruler}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}{\widehat}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\la}[1]{\langle #1\rangle}
+\newcommand{\spc}{\operatorname{supp}}
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mz}{\mathcal M}
+\newcommand{\sqb}{\sqrt b}
+\newcommand{\diam}{D}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries An explicit bound for every\\[4pt] fixed-surplus Golomb ruler\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 1 January 2027\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+For every positive integer $b$, a ruler of $g+b$ integer marks using
+each positive distance at most $g$ times has diameter
+\[
+ D>4b-1-3.099028818\sqrt b+\frac{0.1311}{\sqrt b}.
+\]
+We prove this without a limiting argument about the optimal ruler.
+We average signed translates of the mark indicator and estimate
+the resulting squared norm separately at the two ends. Two tables
+of polynomial functions suffice for the large cases, with integer
+certificates for their integrals. Twenty short cases have individual
+certificates verified in Lean. The bound can be used directly to
+cut down the search for the exact diameter.
+\end{abstract}
+
+\section{The bound}
+For $A\subset\{0,\ldots,N-1\}$ put $r_A(j)=\#\{i\in A:i+j\in A\}$.
+Call $A$ feasible at surplus $b$ if $|A|=g+b$ for a positive
+integer $g$ and $r_A(j)\le g$ for every positive integer $j$.
+The minimum diameter $D(b)$ in Problem 1 of Gupta and O'Bryant
+\cite{GO} is one less than the smallest feasible number of sites.
+Set
+\[
+ U=3099028818/10^9,\qquad G=1311/10000,
+ \qquad H_{u,v}(b)=4b-u\sqrt b+v/\sqrt b .
+\]
+
+\begin{thm}\label{main}
+For every integer $b\ge1$,
+\[
+ \boxed{\quad D(b)+1>H_{U,G}(b),\qquad
+              D(b)\ge\floor{H_{U,G}(b)} .\quad}
+\]
+\end{thm}
+The integer bound costs polynomial time in the number of bits
+of $b$. Compare $(4b-j)^2 b$ to $(U b-G)^2$ by integer
+arithmetic for $0\le j\le4b$, and use binary search. Equivalently
+use one integer square root. With $a=3099028818b-131100000$,
+the bound is
+\[
+ 4b-1-\floor{\sqrt{\floor{\frac{a^2-1}{10^{18} b}}}} .
+\]
+The outer floor gives the greatest $j\ge0$ with
+$10^{18} b j^2<a^2$. See
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/starting.py}{\texttt{starting.py}}.
+\newpage
+\paragraph{Context and scope.}
+The two-term expansion of Majchrzak \cite{M} gives
+$D(b)=4b-\kappa\sqrt b+o(\sqrt b)$.
+Theorem~\ref{main} implies $\kappa\le U$. Its proof actually
+gives a strict bound on $\kappa$ since the numerical comparison
+for the last table has strict slack and works for all $b\ge240$.
+The result in \cite{O} uses $\kappa$ itself in the leading
+correction and gives an eventual arithmetic obstruction, with
+no stated threshold. Here we obtain an effective inequality for
+every $b$ at the cost of replacing $\kappa$ by a slightly larger
+number. The correction $G$ in Theorem~\ref{main} is tied to this
+choice of $U$. It does not imply the same correction at $\kappa$.
+
+The signed test in \cite{D} was designed to estimate a limiting
+profile constant. We instead use the entire finite word. A unit
+cell at each mark leads to a correction of known sign measured
+by the curvature of the averaging kernel. A separate test for each
+orientation of the averaging function is important. Those tests
+can have very different lengths.
+
+\section{A test on the finite word}
+Let $w=(w_0,\ldots,w_{h-1})$ be real, with sum one and
+nonnegative autocorrelations
+\[
+ C_d(w)=\sum_i w_i w_{i+d}\ge0\qquad(d\ge0),
+\]
+using zero extension. The entries can be signed.
+For the indicator $a$ of the mark set put
+\[
+ X_t=\sum_i w_i a_{t-i},\qquad V_t=1-2X_t
+ \qquad(0\le t<H),
+\]
+where $H\ge N+h-1$ is an integer. We have
+\[
+ \sum_{t=0}^{H-1} V_t^2
+   =H-4|A|+4\sum_{i,j}w_iw_j r_A(|i-j|)
+   \le H-4b+4b C_0(w) .
+\]
+Indeed the coefficient of $r_A(d)$ for $d>0$ in the double sum
+is $2C_d(w)$, and $r_A(0)=g+b$. The sum of all coefficients
+is one.
+\newpage
+\begin{lem}\label{finite}
+If a set is feasible on $N$ sites then for every such $w,H$
+and every real row $p$ of length $H$,
+\begin{equation}\label{short}
+ 0\le H-4b+4b C_0(w)
+ +\sum_{t=0}^{H-1}(p_t^2-2p_t)
+ +4\sum_{j=0}^{N-1}\left(\sum_i w_i p_{i+j}\right)_+ .
+\end{equation}
+\end{lem}
+\begin{proof}
+Expand $0\le\sum_t(V_t-p_t)^2$ and apply the previous upper
+bound. The linear term involving the marks uses
+\[
+ \sum_t p_t X_t=\sum_{j=0}^{N-1}a_j\sum_i w_i p_{i+j}.
+\]
+Bounding each $a_j$ between zero and one gives \eqref{short}.
+\end{proof}
+
+For later use choose $p=0$, $h=\ceil{2\sqrt b}$ and
+$w_i=1/h$. Setting $H=N+h-1$ gives the simple bound
+\begin{equation}\label{initial}
+ N\ge 4b-h+1-4b/h>4b-4\sqrt b .
+\end{equation}
+
+The lemma works with exact integers if $w,p$ are given with
+common positive denominator $Q$. The integer cost is the right
+side of \eqref{short} times $Q^2$. The Lean files
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/SiteGram.lean}{\texttt{SiteGram.lean}}
+and
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/SiteCost.lean}{\texttt{SiteCost.lean}}
+prove the lemma and deduce that a strictly negative cost implies
+$D(b)>N-1$. The lemma is applied to rulers contained in the
+sites. There is no requirement to use either endpoint.
+
+\paragraph{A second use of the test.}
+For fixed $w,p$ a search with certain sites fixed may replace
+the corresponding positive parts in \eqref{short} by the exact
+terms $a_j\sum_i w_i p_{i+j}$. The proof above gives this
+variant immediately.
+
+\newpage
+\section{Two continuous tests}
+Now let $w$ be a real bounded function supported in $[0,h]$
+with mass one. Its autocorrelation
+$C(t)=\int w(s)w(s+t)\dd s$ must be nonnegative everywhere.
+Write $J=C(0)$, $w^*(t)=w(h-t)$. For a bounded real function
+$p$ supported in $[0,P]$, use
+\begin{align*}
+ L(w,p;t)&=\int w(s)p(s+t)\dd s ,\\
+ B(w,p)&=\int_0^\infty(p^2-2p)
+                +4\int_0^\infty \pos{L(w,p;t)}\dd t .
+\end{align*}
+Use a second function $q$ supported in $[0,R]$ and set
+\[
+ E=h+B(w,p)+B(w^*,q).
+\]
+All functions here are measurable.
+
+\begin{lem}\label{cont}
+For any feasible set on $N$ sites and any $\lambda>0$
+satisfying $\lambda(P+R-h)\le N$,
+\begin{equation}\label{contineq}
+ 4b-N\le\lambda E+\frac{4b}{\lambda}
+                \int_{-1}^1(1-|t|) C(t/\lambda)\dd t .
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $a$ be the indicator of the union of the half-open unit
+intervals $[i,i+1)$ over $i\in A$. Its autocorrelation is
+linear on each unit cell with values $r_A(|j|)$ at integers
+$j$. Hence
+\[
+ C_a(t)\le g+b(1-|t|)_+ .
+\]
+Put $w_\lambda(t)=\lambda^{-1}w(t/\lambda)$ and
+$X=w_\lambda*a$, supported on $[0,N+\lambda h]$. Then
+$\int X=|A|$ and
+\[
+ \int X^2=\int C_{w_\lambda}(t) C_a(t)\dd t
+ \le g+\frac b\lambda\int_{-1}^1 (1-|t|) C(t/\lambda)\dd t .
+\]
+We used $C_{w_\lambda}(t)=C(t/\lambda)/\lambda$ with integral
+one and applied the sign condition after integrating over
+the displacement.
+\newpage
+Use the testing function
+\[
+ V(s)=p(s/\lambda)+q((N+\lambda h-s)/\lambda).
+\]
+The two terms are disjoint up to a null set by hypothesis.
+For the first term,
+\[
+ \int p(s/\lambda)X(s)\dd s
+  =\int_0^N a(x)L(w,p;x/\lambda)\dd x
+  \le\lambda\int_0^\infty\pos{L(w,p;t)}\dd t .
+\]
+For the second term reflect in $[0,N+\lambda h]$, which
+replaces $a$ by $a(N-\cdot)$ and $w$ by $w^*$.
+Expand $\int_0^{N+\lambda h}(1-2X-V)^2\ge0$ and apply these
+bounds, as in the discrete case. This gives \eqref{contineq}.
+\end{proof}
+
+\begin{cor}\label{curvature}
+Suppose $B_0$ is a positive integer and $m,u,v>0$. Assume
+\begin{align}
+ 2\sqrt{B_0}&\ge 2+(P+R-h)/m,\label{fit}\\
+ 2(mJ+E/m)&<u,\label{level}\\
+ m^3(J-C(s))&\ge 12v s^2\quad(0\le s\le m/(2\sqrt{B_0})).
+ \label{bend}
+\end{align}
+Then $D(b)+1>H_{u,v}(b)$ for every $b\ge B_0$.
+\end{cor}
+\begin{proof}
+Take $\lambda=2\sqrt b/m$. By \eqref{initial} and \eqref{fit},
+the length condition of Lemma~\ref{cont} holds. Since
+$\int_{-1}^1(1-|t|)t^2\dd t=1/6$, inequality \eqref{bend}
+subtracts at least
+\[
+ \frac{4b}{\lambda}\cdot\frac{12v}{6m^3\lambda^2}
+       =\frac{v}{\sqrt b}
+\]
+from the upper bound on replacing $C$ by $J$ in
+\eqref{contineq}. Apply \eqref{level} to conclude.
+\end{proof}
+
+\newpage
+\section{Two rational spline tables}
+We give the complete representation and verification procedure.
+All coefficients in
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/effective.json}{\texttt{effective.json}}
+have common denominator $Q=10^{13}$. In this section an entry
+means the corresponding integer divided by $Q$.
+The two long tables have the parameters below, with all
+decimals exact.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$B_0$ & $m$ & $h$ & $P$ & $R$ & $u$ & $v$ \\
+\midrule
+21 & $84.2525$ & 202 & 202 & 602 & 3.099226 & 0.128 \\
+240 & $159.137$ & 386 & 386 & 4610 & 3.099028818 & 0.1311\\
+\bottomrule
+\end{tabular}
+\end{center}
+The integer field for $m$ in the file has denominator $10^4$.
+
+Write $B_j$ for the convolution of $j$ copies of the indicator
+of $[0,1]$. Given a list $(w_i)$ of length $h-2$, use the function
+\[
+ w(s)=\sum_{i=0}^{h-3}w_i B_3(s-i).
+\]
+Reversing the list gives $w^*$ since $B_3$ is symmetric about
+$3/2$. Given the list $(p_i)$ of length $P-2$, prepend
+$p_{-2}=p_{-1}=1$ and put
+\[
+ p(s)=\ind_{s\ge0}\sum_{i=-2}^{P-3}p_i B_3(s-i).
+\]
+Do the same for $q$ with its length $R-2$.
+All lists are zero off their indicated index sets.
+
+For $t\ge0$ we have
+\begin{equation}\label{poly}
+ L(w,p;t)=\sum_{j\ge-2} b_j B_6(t+3-j),\qquad
+ b_j=\sum_i w_i p_{i+j}.
+\end{equation}
+Indeed truncation to $s\ge0$ for $p(s)$ cannot change this
+integral, and $\int B_3(s)B_3(s+t)\dd s=B_6(t+3)$.
+For $C$ use the same formula with the second list replaced
+by $w$, with zeros at its two negative indices. The certificate
+checks $\sum_i w_i=1$ and nonnegativity of the discrete
+autocorrelations. This implies $C(t)\ge0$ for every real $t$.
+\newpage
+\section{Verification by integer arithmetic}
+
+\paragraph{Quadratic pieces.}
+For $s=j+x$, $0\le x\le1$, $j\ge0$, write
+$a=p_{j-2}, b'=p_{j-1}, c'=p_j$. Then
+\[
+ 2p(j+x)=a+b'+2(b'-a)x+(a-2b'+c')x^2 .
+\]
+This follows by integrating the triangular function $B_2$ over
+a unit interval. Integrating the square and linear terms gives
+$J$, $\int_0^\infty(p^2-2p)$ and the analogous term for $q$,
+all with denominator $120Q^2$.
+
+\paragraph{Quintic pieces.}
+Use the degree-five Bernstein basis
+$e_i(x)=\binom5i x^i(1-x)^{5-i}$ on $[0,1]$.
+It is nonnegative with sum one, and $\int_0^1 e_i=1/6$.
+On a unit interval starting at the integer $l$ with $0\le l\le5$,
+the coefficient of $e_i$ in $120 B_6(l+x)$ equals
+\[
+  \sum_{r=0}^l(-1)^r\binom6r (l-r)^{5-i}(l-r+1)^i .
+\]
+Indeed $120 B_6(t)=\sum_{r=0}^6(-1)^r\binom6r(t-r)_+^5$
+by repeated integration. Expand $(l-r+x)^5$ by the binomial
+theorem, writing $l-r+x=(l-r)(1-x)+(l-r+1)x$.
+
+Thus \eqref{poly} gives all needed quintic coefficients over
+$120Q^2$. To check \eqref{bend}, on $s=j+x$ compare the six
+coefficients on the two sides, using
+\[
+ (j+x)^2=\sum_{i=0}^5
+ \left(j^2+2ji/5+i(i-1)/20\right)e_i(x).
+\]
+We include every unit cell with $4B_0 j^2<m^2$. The first
+table needs ten cells and the second six, including the whole
+last cell in each case.
+\newpage
+\paragraph{Integrating the positive part.}
+On a cell with coefficients $a_0,\ldots,a_5$, an upper bound
+on the integral of the positive part is
+\[
+ \frac16\sum_{i=0}^5(a_i)_+ .
+\]
+This is exact when all coefficients have the same weak sign.
+Otherwise bisect, up to depth ten, and then take the upper
+bound. The coefficients on the lower and upper half, respectively,
+after multiplying them by 32, are
+\[
+  2^{5-i}\sum_{t=0}^i\binom it a_t,\qquad
+  2^i\sum_{t=0}^{5-i}\binom{5-i}t a_{i+t}.
+\]
+These are the binomial expansions for the substitutions $x/2$
+and $(1+x)/2$. With the length factor, each bisection therefore
+uses denominator 64. This proves the bound used in the
+integer comparisons of \eqref{level}, with denominator
+$120 Q^2\cdot6\cdot64^{10}$ for the upper estimate of $E$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The checks just described verify \eqref{fit}--\eqref{bend}
+in both rows of the table. For $b\ge240$, apply Corollary~\ref{curvature}
+with the second row of the table. For each integer $21\le b<240$
+we compare the integer floors of $H_{u,v}$ from the two rows.
+Only $b=46$ has a smaller floor for the first row. For every
+other $b$ in this range, the first row suffices by integrality.
+
+For $2\le b\le20$ and $b=46$ the short tables give a negative
+value in \eqref{short} at $N=\floor{H_{U,G}(b)}$. Thus $N$
+sites are impossible, and the desired bound follows. Finally
+$H_{U,G}(1)<2$ and there are at least two marks.
+\end{proof}
+
+For example at $b=46$ the target floor is 163.
+The integer cost in \eqref{short} with $N=163$,
+after multiplication by $Q^2$, equals
+$-463627753885997699108133$. Hence $D(46)\ge163$.
+
+\newpage
+\section{Reproducibility}
+The file
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/verify_effective.py}{\texttt{verify\_effective.py}}
+uses the Python standard library and exact arithmetic. Run
+\begin{verbatim}
+python verify_effective.py
+\end{verbatim}
+from the root of the repository to reproduce the comparisons
+in
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/effective_tests.log}{\texttt{effective\_tests.log}}.
+The two long tables use the keys \texttt{w}, \texttt{p},
+\texttt{q} and \texttt{m}. The short tables use \texttt{b},
+\texttt{N}, \texttt{w} and \texttt{p}. All denominators are
+specified in Section 4. The data were found by numerical
+optimization. The proofs do not need optimality of the
+chosen test functions.
+
+For the twenty uses of \eqref{short},
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/main/SiteCases.lean}{\texttt{SiteCases.lean}}
+also checks each cost in the kernel and proves the corresponding
+inequality on the diameter defined in \texttt{Exact.lean}.
+The Python program matches these inputs to the JSON data.
+The continuous inequalities and their application through the
+two spline tables use a written proof and integer verification
+outside Lean. This preprint is subject to independent review.
+
+\paragraph{Limitations.}
+The result supplies an explicit starting point for the exact
+subexponential algorithms of \cite{S}. It does not supply
+a witness at the starting point. For example the bound gives
+$D(7)\ge19$ whereas the finite value is 20. A general
+polynomial-time formula for $D(b)$ remains open here.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{D} holy-liu. \emph{Correcting the diagonal of the Golomb profile problem}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/35b6452b5bbe396d811c5153cf381b376b48bca7/Correction.pdf}{Companion preprint}, 2026.
+\bibitem{O} holy-liu. \emph{An integer lower bound for fixed-surplus
+Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/aa9b200a920c099f54a8410b16b0027794604ca9/Overlap.pdf}{Companion preprint}, 2027.
+\bibitem{S} holy-liu. \emph{An exact subexponential algorithm for
+fixed-surplus Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/01fadbc5be3785527ba2d86290a28d8e54b909cb/Subexponential.pdf}{Companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Floor obstruction](Overlap.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [All-b lower bound](Effective.pdf) · [Floor obstruction](Overlap.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -33,6 +33,22 @@ python -c "from subexp import minimum, divide; print(minimum(2, engine=divide))"
 ~~~sh
 python check_adaptive.py
 python adaptive.py 4
+~~~
+
+## A directly computable lower bound
+
+[Effective lower bound](Effective.pdf) ([LaTeX](Effective.tex)) gives the following estimate for **every positive integer** $b$.
+
+$$
+D(b)+1>4b-3.099028818\sqrt b+0.1311/\sqrt b.
+$$
+
+[One integer square root](starting.py) gives the floor of the right-hand side. This is a starting diameter for the exact algorithm above. For example the lower bound at $b=46$ is 163. The test on a single finite word and all twenty short tables are proved in Lean. The continuous averaging argument uses written mathematics and [integer verification](verify_effective.py) of two spline tables ([data](effective.json), [checks](effective_tests.log)). In combination with the two-term asymptotic, this also gives $\kappa<3.099028818$ by the strict numerical slack in the last table. The best constants for the remainder and an exact rounding rule remain open here.
+
+~~~sh
+python starting.py 46
+python starting.py 4 --search
+python verify_effective.py
 ~~~
 
 ## Analytic formulas and bounds
@@ -148,6 +164,7 @@ This excludes all such cubic, quintic and septic splines and the even convolutio
 | [PowerCheck.lean](PowerCheck.lean), [Passes.lean](Passes.lean), [Blocks.lean](Blocks.lean) | All signed coefficients are uniquely determined by one integer product per pair of rows, with linear passes to test the scores. |
 | [Narrow.lean](Narrow.lean) and its six data modules | Both sides of the most recent interval for the unrestricted profile problem. |
 | [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both earlier numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
+| [SiteGram.lean](SiteGram.lean), [SiteCost.lean](SiteCost.lean), [SiteCases.lean](SiteCases.lean) | The finite signed test from the definition of a ruler and twenty direct lower bounds for the exact diameter. |
 | [Returns.lean](Returns.lean), [Rounding.lean](Rounding.lean) | `GolombReturn.batch` gives unconditional returns near squares. `GolombReturn.floor_le` and `GolombReturn.arbitrarily_large` use the lower estimate `Lower` for `Exact.diameter`. |
 | [UniformMass.lean](UniformMass.lean) | `AtomMass.moving` proves the asymptotic bound for a moving family of locations under the Gram inequality and uniform decay of the positive off-diagonal parts on each fixed box. |
 | [AtomicMass.lean](AtomicMass.lean) | The sum over any finite set of locations is at most one under the matrix inequality for the atomic masses. |
@@ -235,6 +252,10 @@ lake env leanchecker --verbose NarrowW
 lake env leanchecker --verbose DataP
 lake env leanchecker --verbose NarrowP
 lake env leanchecker --verbose Narrow
+lake build SiteCases
+lake env leanchecker --verbose SiteGram
+lake env leanchecker --verbose SiteCost
+lake env leanchecker --verbose SiteCases
 lake build Rounding
 lake env leanchecker --verbose Returns
 lake env leanchecker --verbose Rounding
