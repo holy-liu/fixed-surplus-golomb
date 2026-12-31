@@ -1,0 +1,7 @@
+'Rulers.upper24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rulers.upper25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rulers.upper26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rulers.upper27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rulers.upper28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rulers.upper29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rulers.upper30' depends on axioms: [propext, Classical.choice, Quot.sound]

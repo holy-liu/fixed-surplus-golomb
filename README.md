@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [All-b lower bound](Effective.pdf) · [Floor obstruction](Overlap.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Thirty exact minima](Finite.md) · [Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [All-b lower bound](Effective.pdf) · [Floor obstruction](Overlap.pdf) · [Spline obstruction](Spectra.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Fourth-root remainder](FourthRoot.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -164,6 +164,7 @@ This excludes all such cubic, quintic and septic splines and the even convolutio
 | [PowerCheck.lean](PowerCheck.lean), [Passes.lean](Passes.lean), [Blocks.lean](Blocks.lean) | All signed coefficients are uniquely determined by one integer product per pair of rows, with linear passes to test the scores. |
 | [Narrow.lean](Narrow.lean) and its six data modules | Both sides of the most recent interval for the unrestricted profile problem. |
 | [VerifiedRange.lean](VerifiedRange.lean), [ExactBounds.lean](ExactBounds.lean), [Dilation.lean](Dilation.lean), [RowDual.lean](RowDual.lean) | Both earlier numerical bounds for the unrestricted profile supremum. This includes the deduction from the integer lists, the weight inequality and the reduction to a common rate. |
+| [Values.lean](Values.lean), [MoreValues.lean](MoreValues.lean) and their data | Twenty-nine exact minima between surplus 1 and 30, both bounds at 27 within one unit, and all thirty witnesses. The final exclusion at 27 is checked separately in [two programs](Finite.md). |
 | [SiteGram.lean](SiteGram.lean), [SiteCost.lean](SiteCost.lean), [SiteCases.lean](SiteCases.lean) | The finite signed test from the definition of a ruler and twenty direct lower bounds for the exact diameter. |
 | [Returns.lean](Returns.lean), [Rounding.lean](Rounding.lean) | `GolombReturn.batch` gives unconditional returns near squares. `GolombReturn.floor_le` and `GolombReturn.arbitrarily_large` use the lower estimate `Lower` for `Exact.diameter`. |
 | [UniformMass.lean](UniformMass.lean) | `AtomMass.moving` proves the asymptotic bound for a moving family of locations under the Gram inequality and uniform decay of the positive off-diagonal parts on each fixed box. |
@@ -256,6 +257,13 @@ lake build SiteCases
 lake env leanchecker --verbose SiteGram
 lake env leanchecker --verbose SiteCost
 lake env leanchecker --verbose SiteCases
+lake build MoreValues
+lake env leanchecker --verbose SiteNext
+lake env leanchecker --verbose Witness
+lake env leanchecker --verbose Seven
+lake env leanchecker --verbose Values
+lake env leanchecker --verbose MoreMarks
+lake env leanchecker --verbose MoreValues
 lake build Rounding
 lake env leanchecker --verbose Returns
 lake env leanchecker --verbose Rounding
@@ -274,9 +282,22 @@ lake env leanchecker --verbose TwoWindows
 
 ## Finite values
 
-| $b$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| $D(b)$ | 1 | 3 | 6 | 9 | 13 | 16 | 20 | 23 | 26 | 30 | 33 | 37 |
+[The finite proof and complete table](Finite.md) give $D(b)$ for **every surplus through 30**. Here are the values in order.
+
+~~~text
+ b       D(b)
+ 1–10    1   3   6   9  13  16  20  23  26  30
+11–20   33  37  40  44  48  51  55  58  62  66
+21–30   69  73  77  80  84  88  92  95  99 103
+~~~
+
+All thirty constructions and 29 matching lower bounds have Lean proofs. For $D(27)=92$, Lean proves $91\le D(27)\le92$. The last exclusion uses overlapping halves in [Python](verify_finite.py) and a separate one-ended [C search](twentyseven.c). [Seven.lean](Seven.lean) gives a fully formal weighted exclusion at surplus seven.
+
+~~~sh
+python verify_finite.py
+clang -O3 -mpopcnt -o twentyseven twentyseven.c
+./twentyseven
+~~~
 
 The [C search](spans.c) records every new surplus through 38 sites. Site zero is the low bit of each mask in the [run log](spans.log). The table is included without a priority claim. [OEIS A393905](https://oeis.org/A393905) lists small examples with multiplicity prescribed.
 

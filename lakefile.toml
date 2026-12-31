@@ -1,5 +1,5 @@
 name = "fixed_surplus_golomb"
-defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange", "PartialCell", "CellSum", "GridRate", "Adaptive", "Scan", "Visit", "Folded", "SignedGram", "SignedBound", "PowerCheck", "Passes", "Blocks", "Dyadic", "Corrected", "NarrowX", "NarrowV", "DataW", "NarrowW", "DataP", "NarrowP", "Narrow", "AtomicMass", "Prefix", "Projection", "Parabola", "Truncate", "FastIntegral", "FastBounds", "FastSeries", "Period", "Circular", "CircularLoss", "Slack", "UniformMass", "Returns", "Rounding", "SiteGram", "SiteCost", "SiteCases"]
+defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange", "PartialCell", "CellSum", "GridRate", "Adaptive", "Scan", "Visit", "Folded", "SignedGram", "SignedBound", "PowerCheck", "Passes", "Blocks", "Dyadic", "Corrected", "NarrowX", "NarrowV", "DataW", "NarrowW", "DataP", "NarrowP", "Narrow", "AtomicMass", "Prefix", "Projection", "Parabola", "Truncate", "FastIntegral", "FastBounds", "FastSeries", "Period", "Circular", "CircularLoss", "Slack", "UniformMass", "Returns", "Rounding", "SiteGram", "SiteCost", "SiteCases", "SiteNext", "Witness", "Seven", "Values", "MoreMarks", "MoreValues"]
 
 [[require]]
 name = "mathlib"
@@ -185,3 +185,21 @@ name = "SiteCost"
 
 [[lean_lib]]
 name = "SiteCases"
+
+[[lean_lib]]
+name = "SiteNext"
+
+[[lean_lib]]
+name = "Witness"
+
+[[lean_lib]]
+name = "Seven"
+
+[[lean_lib]]
+name = "Values"
+
+[[lean_lib]]
+name = "MoreMarks"
+
+[[lean_lib]]
+name = "MoreValues"
