@@ -1,5 +1,5 @@
 name = "fixed_surplus_golomb"
-defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange", "PartialCell", "CellSum", "GridRate", "Adaptive", "Scan", "Visit", "Folded", "SignedGram", "SignedBound", "PowerCheck", "Passes", "Blocks", "Dyadic", "Corrected", "NarrowX", "NarrowV", "DataW", "NarrowW", "DataP", "NarrowP", "Narrow", "AtomicMass", "Prefix", "Projection", "Parabola", "Truncate", "FastIntegral", "FastBounds", "FastSeries"]
+defaultTargets = ["SquareRoot", "Exact", "Weights", "Approximation", "Knots", "TwoWindows", "LagDual", "SignedWindows", "Volume", "Series", "Scalar", "Rows", "Windows", "Refine", "Coarsen", "Sharp", "FullMesh", "RowDual", "Dilation", "ExactBounds", "VerifiedRange", "PartialCell", "CellSum", "GridRate", "Adaptive", "Scan", "Visit", "Folded", "SignedGram", "SignedBound", "PowerCheck", "Passes", "Blocks", "Dyadic", "Corrected", "NarrowX", "NarrowV", "DataW", "NarrowW", "DataP", "NarrowP", "Narrow", "AtomicMass", "Prefix", "Projection", "Parabola", "Truncate", "FastIntegral", "FastBounds", "FastSeries", "Period", "Circular", "CircularLoss"]
 
 [[require]]
 name = "mathlib"
@@ -155,3 +155,12 @@ name = "FastBounds"
 
 [[lean_lib]]
 name = "FastSeries"
+
+[[lean_lib]]
+name = "Period"
+
+[[lean_lib]]
+name = "Circular"
+
+[[lean_lib]]
+name = "CircularLoss"

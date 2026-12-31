@@ -1,6 +1,6 @@
 # Fixed-surplus Golomb rulers
 
-[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Remainder](Remainder.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
+[Exact recurrence](Pruned.pdf) · [Lean](Folded.lean) · [Python](adaptive.py) · [Time bound](Subexponential.pdf) · [Nonanalyticity](Nonanalytic.pdf) · [Latest bounds](Correction.pdf) · [Remainder](Remainder.pdf) · [Finite transforms](Transforms.pdf) · [Fast series in Lean](FastSeries.lean) · [Integral error](Faster.pdf) · [Proof outline](ProfileProof.md) · [Volume theorem in Lean](Volume.lean) · [Integer audit](audit.py)
 
 [Gupta and O'Bryant, Section 7, Problem 1](https://arxiv.org/pdf/2605.14229#page=14) ask how short an integer ruler can be if it has $g+b$ marks and each positive distance occurs at most $g$ times. Let $G(g,n)$ denote the least diameter at fixed multiplicity and size. Write $D(b)=\min_{g\ge1}G(g,g+b)$.
 
@@ -55,6 +55,23 @@ $$
 
 The proof in Lean covers both the earlier schedule $h=32m^2$ and the reduced one. The absolute convergence theorem allows the width to change at each step. This is an error bound for the exact integral. It does not estimate the cost of numerical quadrature.
 
+### A rational approximation with a bit bound
+
+[Finite transforms](Transforms.pdf) ([LaTeX](Transforms.tex)) keep ordinary correlations for the end row and allow the auxiliary to wrap. Repeating that row many times removes the boundary error. With lengths $2m^2,4m^2$ the circular maximum $B$ satisfies
+
+$$
+0\le \kappa/2-B\le\frac{121}{27m^2}.
+$$
+
+A Fourier transform gives a convex program. For dyadic $m\ge2$, the [rational iteration](transforms.py) gives $0\le\kappa-L_m<10/m^2$. To approximate the coefficient to $s$ binary places of absolute accuracy, the bit cost is $2^{3s}s^{O(1)}$ and storage is $2^s s^{O(1)}$. The stopping time is conservative. [Direct checks](check_transforms.py) ([output](transform_checks.log)) compare the updates to unaccelerated Fourier sums and execute the full rate-two computation.
+
+~~~sh
+python check_transforms.py
+python transforms.py 2
+~~~
+
+### Numerical bounds
+
 The [corrected diagonal paper](Correction.pdf) ([LaTeX](Correction.tex)) uses coefficients $-1/12,7/6,-1/12$ at lags $-1,0,1$. Two four-site rows realize an exact refinement step. The gain in optimal level at rate $m$ is of order $m^{-2}$. A signed averaging row gives a new upper bound. The theorem `Lag.Narrow.full_bounds` in [Narrow.lean](Narrow.lean) establishes
 
 $$
@@ -103,6 +120,7 @@ Two [further tests](verify_further.py) ([input](further.json), [output](further.
 |---|---|
 | [Adaptive.lean](Adaptive.lean), [Scan.lean](Scan.lean), [Visit.lean](Visit.lean), [Folded.lean](Folded.lean) | The pruned exact count, merging of states, visited sets, explicit order and the minimum `Adaptive.optimal` for every positive surplus. The packing bound and time analysis use written proofs. |
 | [Volume.lean](Volume.lean) and [Exact.lean](Exact.lean) | The exact quartic volume criterion and minimum formula for **all** positive integers $b$, from the translated ruler definition. The formal cutoff is $b^2$. |
+| [Period.lean](Period.lean), [Circular.lean](Circular.lean), [CircularLoss.lean](CircularLoss.lean) | Circular repetition, both comparisons with the fixed-rate optimum and the additive bound. The final arithmetic is conditional on the optimization and rounding estimates, which have written proofs. |
 | [FastSeries.lean](FastSeries.lean), [FastBounds.lean](FastBounds.lean), [FastIntegral.lean](FastIntegral.lean) | `Lag.Quick.fast_series` and `Lag.Quick.tail_bound` give the full integral series with a quadratic error bound. |
 | [Truncate.lean](Truncate.lean), [Prefix.lean](Prefix.lean), [Parabola.lean](Parabola.lean), [Projection.lean](Projection.lean) | The parabolic window, prefix inequality, energy product and level loss $40m^2/(3h^2)$ for all positive integer widths and rates. |
 | [FullMesh.lean](FullMesh.lean), [Sharp.lean](Sharp.lean), [Series.lean](Series.lean) | The integrals in Section 3 approximate twice the supremum over all finite profiles at **arbitrary positive real rates** with error at most $14/2^k$. Their telescoping series converges absolutely to this value. |
@@ -177,6 +195,10 @@ lake env leanchecker --verbose Truncate
 lake env leanchecker --verbose FastIntegral
 lake env leanchecker --verbose FastBounds
 lake env leanchecker --verbose FastSeries
+lake build CircularLoss
+lake env leanchecker --verbose Period
+lake env leanchecker --verbose Circular
+lake env leanchecker --verbose CircularLoss
 lake build Narrow
 lake env leanchecker --verbose SignedGram
 lake env leanchecker --verbose SignedBound

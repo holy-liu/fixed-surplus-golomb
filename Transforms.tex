@@ -1,0 +1,404 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Computing the fixed-surplus Golomb constant by finite transforms},pdfauthor={holy-liu}}
+\pagestyle{myheadings}
+\markright{\small Computing the fixed-surplus Golomb constant by finite transforms}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\mathbb R/\mathbb Z}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lgstar}{\log_2^*}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Computing the fixed-surplus Golomb\\[4pt] constant by finite transforms\par}
+\vspace{10pt}
+\href{https://github.com/holy-liu}{holy-liu}\quad$\cdot$\quad 31 December 2026\\[2pt]
+{\small Research preprint developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+A finite circular auxiliary row gives a lower bound on the
+fixed-surplus Golomb constant. At mesh $1/m$ a row of length
+$4m^2$ suffices for a two-sided error of order $m^{-2}$.
+Fourier diagonalization gives a convex program with only
+four-dimensional rotated cones and linear constraints.
+We give an explicit sequence of rational lower bounds
+converging to the constant. A projected
+iteration with a radix-two transform uses
+$O(\epsilon^{-3}\log^{O(1)}(1/\epsilon))$ bit operations to
+achieve additive error $\epsilon$. The comparison between
+the periodic problem and the unrestricted profile supremum
+is verified in Lean.
+\end{abstract}
+
+\section{Problem and conventions}
+Gupta and O'Bryant \cite{GO} ask for the minimum diameter of
+$g+b$ integer marks with at most $g$ pairs at each positive
+distance, optimized over $g\ge1$. For the coefficient $\kappa$
+of $-\sqrt b$ after the main term $4b$, Majchrzak \cite{M}
+proved a two-term asymptotic and computability by semidefinite
+programs. Here we give a quantitative construction based on
+circular autocorrelations and the support bound in \cite{F}.
+
+Write $P_j(x)=\sum_{i<j}x_i$ and $R_j(x)=\sum_{i\ge0}x_ix_{i+j}$
+for finite real rows extended by zero. Put
+\[
+ L_j(r,x,y)=\frac{j+2P_j(x)-2R_j(x)-R_j(y)+r^2\ind_{j=0}}r.
+\]
+Let $c_r$ be the supremum of $\min_{j\ge0}L_j$ with
+$|x_i|\le1$ and $y$ arbitrary. In the notation of \cite{L,A},
+$c=\sup_{r>0}c_r=\kappa/2$. Our results can also be read purely
+as statements about the variational value $2c$.
+\newpage
+\section{A periodic auxiliary row}
+
+Let $m,h,q$ be positive integers. Define $B_{m,h,q}$ by
+taking the supremum over rows $x,y$ of lengths $h,q$ respectively
+with $|x_i|\le1$, using the minimum score at $r=m$ over $0\le j<h$
+and replacing only $R_j(y)$ by
+\[
+ C_j(y)=\sum_{i=0}^{q-1} y_i y_{(i+j)\bmod q}.
+\]
+This supremum is a maximum. Zero rows give a nonnegative level
+and the test at zero restricts the search to $\norm y_2\le m$.
+
+\begin{thm}\label{circle}
+If $m\ge2$, $h\ge2m^2$ and $q\ge2h-1$, then
+\[
+ B_{m,h,q}\le c_m\le B_{m,h,q}+\frac{40m^2}{3h^2},
+ \qquad 0\le c-B_{m,h,q}\le\frac{31}{27m^2}+\frac{40m^2}{3h^2}.
+\]
+\end{thm}
+\begin{proof}
+Start with a circular pair at level $t$. Repeat $y$ in $k$
+consecutive copies scaled by $1/\sqrt k$ to form $v$. Then
+\[
+ R_j(v)=C_j(y)+\frac{R_j(y)-C_j(y)}k\qquad (0\le j\le q).
+\]
+Only the last copy sees the right boundary. For each of the
+first $h$ lags the new score is thus at least $t-o(1)$,
+uniformly in this finite set. The lag-zero condition still reads
+$2R_0(x)+R_0(v)\le m^2-mt$. For $j\ge h$ we have $R_j(x)=0$
+and $2P_j(x)\ge-j/2-2R_0(x)$ by completing squares. Hence
+\[
+ j+2P_j(x)-R_j(v)\ge j/2-2R_0(x)-R_0(v)\ge mt .
+\]
+Taking $k$ to infinity gives the first inequality.
+
+Conversely, the parabolic window of \cite{F} reduces arbitrary
+profiles at rate $m$ to length $h$ at cost at most $40m^2/(3h^2)$
+in level. Extend the auxiliary by zeros out to length $q$.
+Since $q\ge2h-1$, no lag below $h$ can pick up a wraparound
+product of two nonzero entries. Finally $0\le c-c_m\le31/(27m^2)$
+by \cite{Q,F}.
+\end{proof}
+\newpage
+\section{Diagonalization and an exact penalty}
+
+Take $h=2m^2$, $N=q=4m^2$ and abbreviate $B=B_{m,h,N}$.
+Let $U$ be the unitary Fourier matrix of order $N$, with entries
+$N^{-1/2}e^{-2\pi i\ell j/N}$. In $UX$ we pad $X\in\R^h$ by
+zeros. Write $C$ for the $h$ by $N$ matrix with entries
+$\cos(2\pi j\ell/N)$, and put $P X=(P_j(X))_{j<h}$.
+Define
+\[
+ X=x/(2m),\quad
+ p_\ell=(2|(Ux)_\ell|^2+|(Uy)_\ell|^2)/m^2,
+ \quad a_j=j/m^2+\ind_{j=0}.
+\]
+The following program has value $B/m$.
+\begin{align}
+ \text{maximize}\quad & \min_{0\le j<h}
+        \big(a+(4/m)PX-Cp\big)_j \label{max}\\
+ \text{subject to}\quad &
+ |X_i|\le(2m)^{-1},\quad p_\ell\ge0,\quad\sum p_\ell\le1,
+ \qquad p_\ell\ge8|(UX)_\ell|^2. \notag
+\end{align}
+Indeed Parseval's identity for a cyclic shift gives the indicated
+cosine coefficients. Since $N\ge2h-1$, the cyclic and ordinary
+end correlations agree for the tested lags. The norm limit is
+the lag-zero condition for a nonnegative level. In reverse,
+average $p$ with its reflection $\ell\mapsto-\ell\bmod N$.
+This leaves $Cp$ invariant and preserves feasibility. Use
+$m\sqrt{p_\ell-8|(UX)_\ell|^2}$ as the Fourier coefficients of
+$y$ to realize the remaining energy by a real row.
+
+Retain just the box and the subprobability constraints
+and write $u=(X,p)$ in this domain $D$. Set
+\[
+ b(u)=a+(4/m)PX-Cp,\qquad r(u)=8|UX|^2-p.
+\]
+All vector squares and positive parts below are coordinatewise.
+Define
+\[
+ H(u)=\min_j b_j(u)-\sum_\ell(r_\ell(u))_+ .
+\]
+Then $\max_D H=B/m$. To see the lower inequality use any
+optimizer in \eqref{max}. For the upper inequality, repair
+$p$ by adding $r_+$. This costs at most $\sum r_+$ in every
+score because $|C_{j\ell}|\le1$. If the new mass exceeds one,
+the repaired zero score is negative and the upper inequality
+holds anyway.
+\newpage
+\section{A projection iteration with a fixed stopping time}
+
+Let $v=(\lambda,z)$ run through
+$D'=\Delta_h\times[0,1/(2m)]^N$, where $\Delta_h$ is the
+probability simplex. Put $W=D\times D'$ and write
+\[
+ F(u,v)=\lambda\cdot b(u)-2m z\cdot r(u),\qquad
+ G=(-\nabla_u F,\nabla_v F).
+\]
+Then $H(u)=\min_{v\in D'}F(u,v)$. The function $F$ is concave
+in $u$ and affine in $v$. Writing $A=(4/m)P$, we have
+\begin{align*}
+ G_X&=-A^t\lambda+32m\Re U^*(z\odot UX), &
+ G_p&=C^t\lambda-2m z,\\
+ G_\lambda&=b(u), &G_z&=-2m r(u).
+\end{align*}
+Here $U^*$ includes restriction back to the first $h$ entries
+when it acts in the formula for $G_X$.
+
+In Euclidean norm $W$ has radius at most 2 and diameter at most
+4. On $W$ the map $G$ is $52m$-Lipschitz. Indeed each linear
+off-diagonal block and its negative transpose together have norm
+at most $8m,2m,2m$ respectively, since $\norm{P}\le h$ and
+$\norm C\le\sqrt N$. The diagonal derivative from the quadratic
+term has norm at most $16$, and the skew pair joining $X$ and
+$z$ has norm at most $32m$ since $\norm{UX}_\infty\le1$.
+This gives $44m+16\le52m$. The same estimates apply on segments
+to the origin. As $\norm a_2\le3m$, we have $\norm G_2\le107m$
+on $W$.
+
+Use the Euclidean nearest-point projection $\Pi$ onto $W$ and set
+\[
+ \gamma=(64m)^{-1},\qquad M=4096m^4,\qquad
+ \delta=(16384m^4)^{-1}.
+\]
+Start at $w_0=(0,0,\ind/h,0)$, with $\ind$ the all-ones vector.
+For $0\le i<M$ take
+\begin{equation}\label{iteration}
+ y_i\simeq\Pi(w_i-\gamma G(w_i)),\qquad
+ w_{i+1}\simeq\Pi(w_i-\gamma G(y_i)).
+\end{equation}
+Here $\simeq$ allows a feasible point within Euclidean
+distance $\delta$ of the indicated projection. This is the
+two-projection or extragradient method of Korpelevich \cite{K}. We prove the bound
+needed here directly, including the effect of rounding.
+\newpage
+\section{An explicit error bound}
+Let $\bar u$ be the average of the $D$ components of $y_i$.
+\begin{lem}\label{error}
+For the choices above,
+\[
+ 0\le B/m-H(\bar u)<1/(4m^3).
+\]
+\end{lem}
+\begin{proof}
+If $x,d\in W$ and $p$ approximates $\Pi(x-\gamma G(d))$ as in
+\eqref{iteration}, the projection inequality gives
+\[
+ \langle x-\gamma G(d)-p,w-p\rangle\le10\delta\qquad(w\in W).
+\]
+Indeed the exact projection has right side zero. Moving it
+by at most $\delta$ costs at most
+$(4+\gamma\cdot107m+4)\delta$ by the diameter bound.
+
+Write $x=w_i$, $y=y_i$, $x'=w_{i+1}$. Apply this inequality
+to the first projection with test point $x'$ and the second
+with test point $w$. Expanding squared norms gives
+\begin{align*}
+ \gamma\langle G(y),y-w\rangle
+ &\le \tfrac12\big(\norm{x-w}^2-\norm{x'-w}^2\big)+20\delta\\
+ &\quad-\tfrac12\big(\norm{x-y}^2+\norm{y-x'}^2\big)
+     +\gamma\langle G(y)-G(x),y-x'\rangle.
+\end{align*}
+The second line is nonpositive by the Lipschitz bound. For any
+$w=(u,v)\in W$ and $y=(u',v')$, concavity and affinity imply
+\[
+ F(u,v')-F(u',v)\le\langle G(y),y-w\rangle .
+\]
+Choose $u$ maximizing $H$ and $v$ minimizing $F(\bar u,\cdot)$.
+Summing, dividing by $M\gamma$ and using concavity gives
+\[
+ \frac Bm-H(\bar u)\le\frac8{M\gamma}+\frac{20\delta}\gamma
+ =\frac{13}{64m^3}<\frac1{4m^3}.
+\]
+\end{proof}
+
+\begin{thm}\label{compute}
+For $m$ a power of two, $m\ge2$, choose any rational $\tilde H$
+within $1/(8m^3)$ of $H(\bar u)$. Then
+\[
+ L_m=2m\left(\tilde H-\frac1{8m^3}\right)
+ \quad\text{satisfies}\quad 0\le\kappa-L_m<10/m^2.
+\]
+\end{thm}
+\begin{proof}
+Theorem~\ref{circle} gives $0\le c-B\le121/(27m^2)$.
+The other two contributions to the error of $L_m$ are at most
+$1/(2m^2)$ each by Lemma~\ref{error} and the final rounding.
+Use $242/27+1<10$.
+\end{proof}
+\newpage
+\section{Bit operations}
+Here are rational choices for every approximation.
+Set $Q=(2m)^{32}$ and $\tau=(2m)^{-20}$. Use a radix-two
+decimation in time for $U$ with the final factor $1/(2m)$.
+Replace each complex twiddle factor by a Gaussian rational with
+denominator $Q$ and absolute error at most $2/Q$. Call the resulting
+matrix $\widetilde U$. Use its adjoint for the reverse transform
+and use $2m\Re\widetilde U$ restricted to the first $h$ rows
+for $\widetilde C$.
+
+Each entry before normalization is a signed product of at most
+$\log_2 N$ factors. Its error is at most
+$(1+2/Q)^{\log_2 N}-1\le4(\log_2 N)/Q$ by the binomial theorem
+and a geometric sum. The Frobenius bound gives
+\[
+ \norm{\widetilde U-U}\le 4\sqrt{N}(\log_2 N)/Q\le\tau,\qquad
+ \norm{\widetilde C-C}\le2m\tau.
+\]
+In particular $\norm{\widetilde U}\le2$. Replace $U,C$ by these
+matrices in the formula for $G$. The errors in its four components
+are bounded in norm by $48\tau,2m\tau,2m\tau,48m\tau$ respectively.
+For the first, expand the difference of the two products and use
+$\norm z_\infty\le1/(2m)$. For the last, use
+\[
+ \norm{|\widetilde UX|^2-|UX|^2}_1\le
+ (\norm{\widetilde UX}_2+\norm{UX}_2)\norm{(\widetilde U-U)X}_2
+ \le3\tau.
+\]
+Thus the total error is at most $76m\tau$.
+
+Perform the projections of the resulting rational inputs exactly.
+Clip to intervals for the boxes. To project onto a simplex subtract
+a common threshold and take positive parts, choosing the threshold
+to make the sum one. For the subprobability simplex, use threshold
+zero if the positive parts already sum to at most one. These formulas
+follow from the projection inequality tested coordinatewise and
+the sum constraint. Sorting locates each threshold by a linear
+scan through the possible active prefixes.
+\newpage
+Round coordinates down to multiples of $1/Q$. For the equality
+simplex add $1/Q$ to as many coordinates with positive fractional
+part as necessary, in index order. All points remain feasible.
+Each rounding changes the vector by at most $4m/Q$ in Euclidean
+norm. The projection is nonexpansive, so the total error in
+each approximate step is at most
+\[
+ \gamma\cdot76m\tau+4m/Q<\delta .
+\]
+Take the exact average of the rounded points. With the same
+approximations to $C,U$, the formula for $H$ at this average
+has error at most $(2m+24)\tau<1/(8m^3)$. This is a valid
+$\tilde H$ for Theorem~\ref{compute}.
+
+For completeness, the twiddles can be computed in
+$\log^{O(1)} m$ bit operations each by rational Taylor expansions.
+For instance obtain $\pi$ from
+$16\arctan(1/5)-4\arctan(1/239)$, verified by the tangent
+addition formula and the angle ranges. Use alternating series
+bounds for the arctangents, then Taylor's remainder bound
+$7^{d+1}/(d+1)!$ for sine and cosine on $[-7,7]$.
+Approximating each real component to $1/(4Q)$ before rounding
+to a nearest multiple of $1/Q$ suffices. Degrees $O(\log Q)$
+suffice throughout.
+
+\begin{cor}
+Given an integer $s\ge1$, a rational approximation to $\kappa$
+with absolute error at most $2^{-s}$ can be computed using
+$O(2^{3s}s^{O(1)})$ bit operations and $O(2^s s^{O(1)})$
+bits of storage.
+\end{cor}
+\begin{proof}
+Take the least dyadic $m\ge2$ with $m^2\ge10\cdot2^s$.
+The cost per step is $O(N\log^{O(1)}m)$. Indeed, the transforms
+and sorting each take $O(N\log N)$ arithmetic operations or
+comparisons. Prefix sums and their transposes cost $O(N)$.
+Within each step the Fourier stages use a common denominator per
+stage, gaining at most $\log_2 Q$ bits per stage. The finite number
+of products, transforms and threshold divisions therefore involve
+only $\log^{O(1)}m$ bits per number. Rounding resets the denominators
+before the next step. A running sum for the average adds $O(\log M)$
+bits. Multiply by $M=4096m^4$ for the time bound and retain only
+a constant number of working vectors and the twiddles.
+\end{proof}
+\newpage
+\section{Interpretation and reproducibility}
+
+Choosing the rational conventions above yields the representation
+\[
+ \kappa=L_2+\sum_{k\ge1}\big(L_{2^{k+1}}-L_{2^k}\big),\qquad
+ 0\le\kappa-L_{2^k}<10\cdot4^{-k}.
+\]
+The differences are absolutely summable. Monotonicity is unnecessary.
+This version involves integer arithmetic, rational comparisons
+and finite sums at every stage. The bound is polynomial in
+the inverse absolute error. It is exponential in the requested number
+of binary digits. This result does not give an elementary closed form.
+
+\paragraph{Code.}
+Run \texttt{python transforms.py 2} to reproduce the smallest
+instance. It executes 65,536 iterations with rational arithmetic
+and gives $2.7701712<L_2<2.7701713$. The program is intended
+to make the bit bound and rounding convention explicit. It is slow
+compared with numerical methods for practical precision. The
+earlier interval in \cite{D} is substantially tighter than the
+example. The independent checks in \texttt{check\_transforms.py}
+compare both projections with direct Fourier sums, test the
+exact adjoint identity of the rational transforms, and run the
+entire computation at rate two.
+
+\paragraph{Formal status.}
+\raggedright
+\texttt{Period.lean} establishes exact finite repetition and zero
+padding. \texttt{Circular.lean} proves the two comparisons with
+$c_m$ and the square-root bound for $c$ in
+\texttt{Lag.Circle.sandwich}. The additive bound is
+\texttt{Lag.Circle.loss} in \texttt{CircularLoss.lean}. That
+file also checks the final error arithmetic given the optimization
+and rounding estimates.
+The Fourier and algorithmic arguments are written proofs. Identifying $2c$ with the coefficient for
+integer rulers uses \cite{L}. This preprint awaits independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{GO} A. Gupta and K. O'Bryant.
+\emph{Optimal Diameters of High Multiplicity $g$-Golomb Rulers}.
+\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}, 2026.
+\bibitem{M} F. Majchrzak. \emph{Optimizing the multiplicity of a dense
+Golomb ruler}. Zenodo, 28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25709426}{doi:10.5281/zenodo.25709426}.
+\bibitem{A} holy-liu. \emph{Analytic formulas for the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/f2f4c9ff9119cf37fbc9fcc5b40e50dd3d7397c5/Dual.pdf}{Companion preprint}, 2026.
+\bibitem{L} holy-liu. \emph{The limiting constant for fixed-surplus
+Golomb rulers}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/Limit.pdf}{Companion preprint}, 2026.
+\bibitem{P} holy-liu. \emph{An elementary proof of the profile bounds}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/5cc800c2779f41be104fdd115ef508b40212b339/ProfileProof.md}{Lean proof guide}, 2026.
+\bibitem{Q} holy-liu. \emph{Quadratic approximation of the fixed-surplus
+Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/a2d6c576c0fb17ce1fa97e7eda74a8139fe1bd0d/Quadratic.pdf}{Companion preprint}, 2026.
+\bibitem{F} holy-liu. \emph{Lower-dimensional integrals for the
+fixed-surplus Golomb constant}. \href{https://github.com/holy-liu/fixed-surplus-golomb/blob/109ac1d90e79ead56057755b098d6ce708b077e0/Faster.pdf}{Companion preprint}, 2026.
+\bibitem{D} holy-liu. \emph{Correcting the diagonal of the Golomb profile problem}.
+\href{https://github.com/holy-liu/fixed-surplus-golomb/blob/35b6452b5bbe396d811c5153cf381b376b48bca7/Correction.pdf}{Companion preprint}, 2026.
+\bibitem{K} G. M. Korpelevich. \emph{The extragradient method for finding
+saddle points and other problems}. Ekonomika i Matematicheskie Metody
+12 (1976), 747--756. \href{https://cs.uwaterloo.ca/~y328yu/classics/extragrad.pdf}{English translation}.
+\end{thebibliography}
+\end{document}

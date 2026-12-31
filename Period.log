@@ -1,0 +1,3 @@
+'Lag.Circle.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Circle.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Circle.scale_copies' depends on axioms: [propext, Classical.choice, Quot.sound]

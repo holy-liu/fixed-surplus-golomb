@@ -1,0 +1,3 @@
+'Lag.Circle.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Circle.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lag.Circle.step_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
