@@ -136,11 +136,19 @@ Thus the certificates are complete in the limit and a certificate of any fixed l
 
 ### Numerical bounds
 
-The current bounds, combining the lower theorem in Lean with the continuous upper certificate below, are
+The tightest interval here combines the two integer certificates described below. The difference between the endpoints is $0.00000090734$.
 
 $$
-3.09902581772<\kappa<3.099027946 .
+3.09902703866<\kappa<3.099027946 .
 $$
+
+The [4,096-entry certificate](finer.json) has rate 294. The [Python checker](check_4096.py) computes both autocorrelations and tests every hypothesis on the rows in `Lag.Dyadic.from_corrected` from [Corrected.lean](Corrected.lean), including the strict integer inequality at each lag from 0 through 4,096 ([output](checks_4096.log)). The general implication is proved in Lean. The numerical checks on this larger input ran outside Lean. A kernel attempt at the first packed product exceeded the local memory limit.
+
+~~~sh
+python check_4096.py
+~~~
+
+The strongest lower endpoint verified end to end in Lean for the unrestricted profile supremum is $3.09902581772$.
 
 The [lower theorem](DeepV.lean) `Lag.Deep.lower_full` uses 3,072 entries at rate 253. Its conclusion concerns the supremum over **all** finite rates and lengths. [Block size and product checks](BlockID.lean) let the kernel verify the [first row](DeepX.lean) and the auxiliary row separately. The [independent checker](verify_deep.py) matches both rows against [the data](deep.json), recalculates every autocorrelation by ordinary dot products and tests all 3,073 lags ([log](deep_checks.log)). This check needs only Python. Checking the two large Lean modules can take tens of minutes.
 
